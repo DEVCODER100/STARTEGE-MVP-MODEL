@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#064b39"/></marker></defs>
+<rect width="1600" height="1000" fill="#fbfaf6"/>
+<rect x="0" y="0" width="1600" height="115" fill="#064b39"/>
+<text x="64" y="58.0" font-family="Inter,Arial,sans-serif" font-size="20px" font-weight="700" fill="#ffffff" text-anchor="start">STRATEGE / MIND MAP</text>
+<text x="64" y="90.0" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="400" fill="#d9eee5" text-anchor="start">Product, memory, AI, image flow, operations, and next plan</text>
+<rect x="650" y="455" width="300" height="90" rx="12" fill="#064b39" stroke="#064b39" stroke-width="2"/>
+<text x="800.0" y="493.84" font-family="Inter,Arial,sans-serif" font-size="22px" font-weight="600" fill="#ffffff" text-anchor="middle">STRATEGE</text>
+<text x="800.0" y="522.0" font-family="Inter,Arial,sans-serif" font-size="22px" font-weight="600" fill="#ffffff" text-anchor="middle">founder strategy desk</text>
+<rect x="90" y="210" width="350" height="120" rx="12" fill="#e7f4ee" stroke="#064b39" stroke-width="2"/>
+<text x="265.0" y="254.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Product</text>
+<text x="265.0" y="276.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Chat | Studio | Brand | Library</text>
+<text x="265.0" y="297.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Campaigns | Posts</text>
+<path d="M440,270 L650,500" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="90" y="430" width="350" height="120" rx="12" fill="#fffaf1" stroke="#c58a4d" stroke-width="2"/>
+<text x="265.0" y="474.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Memory / RAG truth</text>
+<text x="265.0" y="496.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">brand_profiles | chats | voice</text>
+<text x="265.0" y="517.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">brain.md | no vector RAG</text>
+<path d="M440,490 L650,500" fill="none" stroke="#c58a4d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="90" y="650" width="350" height="120" rx="12" fill="#eef1f7" stroke="#556070" stroke-width="2"/>
+<text x="265.0" y="694.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">AI system</text>
+<text x="265.0" y="716.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Claude Sonnet/Haiku</text>
+<text x="265.0" y="737.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Ideogram + Sharp/canvas</text>
+<path d="M440,710 L650,500" fill="none" stroke="#556070" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1160" y="210" width="350" height="120" rx="12" fill="#fff0e8" stroke="#e8793b" stroke-width="2"/>
+<text x="1335.0" y="254.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Image flow</text>
+<text x="1335.0" y="276.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Plan -&gt; parse/merge -&gt; prompt</text>
+<text x="1335.0" y="297.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">background -&gt; final text</text>
+<path d="M950,500 L1160,270" fill="none" stroke="#e8793b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1160" y="430" width="350" height="120" rx="12" fill="#fffaf1" stroke="#c58a4d" stroke-width="2"/>
+<text x="1335.0" y="474.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Data + operations</text>
+<text x="1335.0" y="496.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Neon | Blob | auth | usage</text>
+<text x="1335.0" y="517.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">security | events | PostHog</text>
+<path d="M950,500 L1160,490" fill="none" stroke="#c58a4d" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1160" y="650" width="350" height="120" rx="12" fill="#e7f4ee" stroke="#064b39" stroke-width="2"/>
+<text x="1335.0" y="694.36" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Next plan</text>
+<text x="1335.0" y="716.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Unify legacy paths</text>
+<text x="1335.0" y="737.88" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">transparent memory | billing</text>
+<path d="M950,500 L1160,710" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="64" y="875.0" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="400" fill="#706d65" text-anchor="start">Editable source: docs/stratege-mind-map.mmd</text>
+</svg>

@@ -1,0 +1,73 @@
+flowchart LR
+  %% Stratège active architecture — code-verified 2026-09-09
+  U[Founder browser]
+  AUTH[NextAuth JWT\ncredentials + optional Google]
+  UI[Next.js pages + React UI\nDashboard / Studio / Brand / Library]
+  API[Next.js route handlers\nZod + auth + rate limits]
+  DB[(Neon Postgres)]
+  BRAND[(brand_profiles\nstructured brand memory)]
+  CHATDB[(chats + chat_messages\nconversation + render state)]
+  ASSETDB[(brand_assets + generated_images\nreusable assets + library)]
+  BRAIN[brain.md\nstatic product handbook]
+  ORCH[lib/ad-imagegen.ts\nimage orchestration]
+  BRIEF[Brief interpreter\nSonnet → ResolvedBrief plan]
+  PARSE[Description parser + merger\nHaiku → concrete defaults]
+  COPY[Copy + vision\nSonnet / Haiku]
+  OPEN[OpenRouter\nClaude Sonnet 4.5 + Haiku 4.5]
+  IDEO[Ideogram 4.0 Turbo\ngenerate / remix]
+  RENDER[Sharp + napi canvas\ntext, logo, screenshot, safe zone]
+  BLOB[Vercel Blob\nproduction image storage]
+  LOCAL[Local dev\npublic/generated]
+  EVENTS[Events / usage / security logs]
+  PLAN[User confirms plan\nsummary + assumptions + archetype]
+  OUT[JSON response\nimage / copy / caption / debug]
+
+  U --> AUTH
+  AUTH --> UI
+  UI --> API
+  API --> DB
+  DB --> BRAND
+  DB --> CHATDB
+  DB --> ASSETDB
+  API --> EVENTS
+
+  API -->|ordinary text chat| BRAIN
+  BRAIN -. appended to chat system prompt .-> OPEN
+  BRAND -->|brand profile fields| OPEN
+  CHATDB -->|client replay + owned history| OPEN
+
+  UI -->|non-screenshot Studio brief| BRIEF
+  BRIEF --> OPEN
+  BRIEF --> PLAN
+  PLAN --> API
+  API --> PARSE
+  PARSE --> OPEN
+  API --> ORCH
+  BRAND --> ORCH
+  COPY --> ORCH
+  PARSE --> ORCH
+  ORCH --> COPY
+  COPY --> OPEN
+  ORCH -->|background / exact remix| IDEO
+  IDEO --> RENDER
+  ORCH -->|screenshot path: flat Sharp field| RENDER
+  ASSETDB -->|role-tagged uploads| RENDER
+  RENDER --> BLOB
+  RENDER --> LOCAL
+  BLOB --> OUT
+  LOCAL --> OUT
+  OUT --> ASSETDB
+  OUT --> CHATDB
+
+  classDef user fill:#f5f1e8,stroke:#064b39,color:#171713,stroke-width:2px;
+  classDef app fill:#e7f4ee,stroke:#087a55,color:#171713;
+  classDef data fill:#fffaf1,stroke:#c58a4d,color:#171713;
+  classDef ai fill:#eef1f7,stroke:#556070,color:#171713;
+  classDef render fill:#fff0e8,stroke:#e8793b,color:#171713;
+  classDef output fill:#064b39,stroke:#064b39,color:#ffffff;
+  class U user;
+  class AUTH,UI,API,ORCH,BRIEF,PARSE,PLAN app;
+  class DB,BRAND,CHATDB,ASSETDB,BRAIN,EVENTS data;
+  class OPEN,COPY,IDEO ai;
+  class RENDER,BLOB,LOCAL render;
+  class OUT output;

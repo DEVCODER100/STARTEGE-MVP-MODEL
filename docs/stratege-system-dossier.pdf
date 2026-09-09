@@ -1,0 +1,1637 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 2257 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (01) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (01) Tj ET Q
+q 0.985 0.980 0.965 rg 0.0 0.0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 rg 0.0 560.0 595.0 282.0 re f Q
+q 0.910 0.475 0.230 rg 46.0 720.0 92.0 5.0 re f Q
+q 1.000 1.000 1.000 rg BT /F2 12.0 Tf 46.0 685.0 Td (STRATEGE) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 30.0 Tf 46.0 618.0 Td (Complete system) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F3 30.0 Tf 46.0 578.0 Td (dossier) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F1 12.0 Tf 46.0 520.0 Td (Architecture, memory, image models, plan output,) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F1 12.0 Tf 46.0 501.0 Td (data, security, current status, and next steps.) Tj ET Q
+q 1.000 1.000 1.000 rg 0.840 0.820 0.770 RG 0.80 w 46.0 422.0 503.0 66.0 re B Q
+q 0.910 0.475 0.230 rg BT /F2 8.0 Tf 62.0 466.0 Td (NO VECTOR RAG) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 10.0 Tf 62.0 449.0 Td (Brand profile + chat history + brain.md) Tj ET Q
+q 1.000 1.000 1.000 rg 0.840 0.820 0.770 RG 0.80 w 46.0 340.0 503.0 66.0 re B Q
+q 0.910 0.475 0.230 rg BT /F2 8.0 Tf 62.0 384.0 Td (IMAGE ENGINE) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 10.0 Tf 62.0 367.0 Td (Ideogram background/remix + Sharp/canvas) Tj ET Q
+q 1.000 1.000 1.000 rg 0.840 0.820 0.770 RG 0.80 w 46.0 258.0 503.0 66.0 re B Q
+q 0.910 0.475 0.230 rg BT /F2 8.0 Tf 62.0 302.0 Td (PLAN OUTPUT) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 10.0 Tf 62.0 285.0 Td (ResolvedBrief shown before generation) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F2 8.0 Tf 46.0 132.0 Td (Code-verified date) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 15.0 Tf 46.0 113.0 Td (2026-09-09 UTC) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 8.0 Tf 46.0 78.0 Td (Repository: DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 7.4 Tf 46.0 56.0 Td (Prepared from the checked-out source tree; runtime secrets and production DB were not inspected.) Tj ET Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4002 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (02) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (02) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 24.0 Tf 46.0 780.0 Td (At a glance) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 11.0 Tf 46.0 752.0 Td (Strate?ge is a founder marketing workspace. It turns brand context and everyday business) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 11.0 Tf 46.0 736.8 Td (moments into strategy, content, campaigns, and finished visual work.) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 0.80 w 46.0 627.6 116.0 76.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 18.0 Tf 56.0 678.6 Td (2) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.5 Tf 56.0 660.6 Td (Claude tiers) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 56.0 646.6 Td (Sonnet + Haiku via) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 56.0 638.3 Td (OpenRouter) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 0.80 w 170.0 627.6 116.0 76.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 18.0 Tf 180.0 678.6 Td (5) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.5 Tf 180.0 660.6 Td (layout archetypes) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 180.0 646.6 Td (Deterministic canvas) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 180.0 638.3 Td (geometry) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 0.80 w 294.0 627.6 116.0 76.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 18.0 Tf 304.0 678.6 Td (9) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.5 Tf 304.0 660.6 Td (image palettes) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 304.0 646.6 Td (Brand + eight curated pairs) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 0.80 w 418.0 627.6 116.0 76.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 18.0 Tf 428.0 678.6 Td (10/day) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.5 Tf 428.0 660.6 Td (text cap) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 428.0 646.6 Td (Images are unlimited in MVP) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 6.7 Tf 428.0 638.3 Td (code) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 15.0 Tf 46.0 595.6 Td (Contents) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 572.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 572.6 Td (1. Executive answer and product surface) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 556.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 556.5 Td (2. System architecture and API inventory) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 540.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 540.4 Td (3. Memory / RAG truth) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 524.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 524.3 Td (4. Image Studio plan and image engine) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 508.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 508.2 Td (5. Chat, editing, outputs, and data model) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 492.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 492.1 Td (6. Security, limits, current status, and next plan) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.5 Tf 54.0 476.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.5 Tf 65.0 476.0 Td (Separate diagram files: architecture.mmd/.svg and mind-map.mmd/.svg) Tj ET Q
+q 1.000 0.940 0.900 rg 0.910 0.475 0.230 RG 0.90 w 46.0 341.9 503.0 104.0 re B Q
+q 0.910 0.475 0.230 rg BT /F2 10.0 Tf 62.0 420.9 Td (Direct answer to the RAG question) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 10.5 Tf 62.0 401.9 Td (There is no vector RAG pipeline today. The app uses a cached static handbook \(brain.md\),) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 10.5 Tf 62.0 387.9 Td (structured brand data from Neon, and conversation/artifact state from Neon/client replay.) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 4791 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 842.0 595.0 re f Q
+q 0.025 0.294 0.224 RG 46 553.0 m 796.0 553.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 566.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 760.0 566.0 Td (03) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 796.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 760.0 21.0 Td (03) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 20.0 Tf 36.0 548.0 Td (Architecture graph - active request path) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 9.0 Tf 36.0 528.0 Td (Browser -> Next.js routes -> memory + models -> deterministic render -> storage + JSON) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F2 7.5 Tf 36.0 495.0 Td (BROWSER / APP) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F2 7.5 Tf 235.0 495.0 Td (MEMORY / ROUTES) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F2 7.5 Tf 440.0 495.0 Td (AI PROVIDERS) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F2 7.5 Tf 654.0 495.0 Td (RENDER / OUTPUT) Tj ET Q
+q 0.985 0.980 0.965 rg 0.025 0.294 0.224 RG 1.10 w 36.0 405.0 145.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 9.0 Tf 43.0 427.6 Td (Founder browser) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 1.10 w 36.0 320.0 145.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.2 Tf 43.0 342.9 Td (Next.js pages + React UI) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 1.10 w 36.0 235.0 145.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 43.0 258.0 Td (API routes: auth, Zod, limits) Tj ET Q
+q 1.000 0.980 0.930 rg 0.910 0.475 0.230 RG 1.10 w 235.0 405.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 242.0 433.0 Td (Neon: brand_profiles chat history +) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 242.0 423.0 Td (artifacts) Tj ET Q
+q 1.000 0.980 0.930 rg 0.910 0.475 0.230 RG 1.10 w 235.0 320.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.2 Tf 242.0 342.9 Td (brain.md static product handbook) Tj ET Q
+q 1.000 0.980 0.930 rg 0.910 0.475 0.230 RG 1.10 w 235.0 235.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 242.0 262.9 Td (Brief plan + renderState pending brief) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 242.0 253.2 Td (+ usage) Tj ET Q
+q 0.930 0.945 0.970 rg 0.340 0.380 0.480 RG 1.10 w 440.0 405.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.2 Tf 447.0 427.9 Td (Claude Sonnet / Haiku OpenRouter) Tj ET Q
+q 0.930 0.945 0.970 rg 0.340 0.380 0.480 RG 1.10 w 440.0 320.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.2 Tf 447.0 342.9 Td (Ideogram 4.0 Turbo generate / remix) Tj ET Q
+q 0.930 0.945 0.970 rg 0.340 0.380 0.480 RG 1.10 w 440.0 235.0 165.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 447.0 262.9 Td (Copy, vision, parser, interpreter,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 447.0 253.2 Td (classifier) Tj ET Q
+q 1.000 0.940 0.900 rg 0.910 0.475 0.230 RG 1.10 w 654.0 405.0 150.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 661.0 432.9 Td (Sharp + napi canvas text / logo /) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.8 Tf 661.0 423.2 Td (screenshot) Tj ET Q
+q 1.000 0.940 0.900 rg 0.910 0.475 0.230 RG 1.10 w 654.0 320.0 150.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 661.0 343.0 Td (Vercel Blob or local generated/) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 1.10 w 654.0 235.0 150.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 661.0 263.0 Td (JSON response + Library / chat) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 8.0 Tf 661.0 253.0 Td (image) Tj ET Q
+q 0.025 0.294 0.224 RG 1.40 w 108.0 405.0 m 108.0 372.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 108.0 320.0 m 108.0 287.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 181.0 261.0 m 235.0 431.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 400.0 431.0 m 440.0 431.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 400.0 346.0 m 440.0 346.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 400.0 261.0 m 440.0 261.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 605.0 346.0 m 654.0 431.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 605.0 346.0 m 654.0 346.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 729.0 405.0 m 729.0 372.0 l S Q
+q 0.025 0.294 0.224 RG 1.40 w 729.0 320.0 m 729.0 287.0 l S Q
+q 0.910 0.475 0.230 rg BT /F2 9.0 Tf 36.0 170.0 Td (Key distinction) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 36.0 154.0 Td (The active ad engine generally asks Ideogram for a text-free background. Sharp/canvas owns final copy placement. Screenshot ads use a flat Sharp brand field and skip) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 36.0 142.0 Td (Ideogram in the current path.) Tj ET Q
+q 0.910 0.475 0.230 rg BT /F2 9.0 Tf 36.0 91.0 Td (Memory is not vector RAG) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 36.0 75.0 Td (brain.md is static prompt context; brand_profiles and chat/artifact tables are relational memory; there is no embedding or similarity-search node.) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 842.0 595.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3814 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 842.0 595.0 re f Q
+q 0.025 0.294 0.224 RG 46 553.0 m 796.0 553.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 566.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 760.0 566.0 Td (04) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 796.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 760.0 21.0 Td (04) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 20.0 Tf 36.0 548.0 Td (Mind map - what Strate?ge contains) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F1 9.0 Tf 36.0 528.0 Td (Product surface, memory, AI, image flow, operations, and the next plan) Tj ET Q
+q 0.025 0.294 0.224 rg 0.025 0.294 0.224 RG 1.10 w 343.0 269.0 156.0 54.0 re B Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 350.0 298.5 Td (STRATEGE founder strategy) Tj ET Q
+q 1.000 1.000 1.000 rg BT /F2 10.0 Tf 350.0 286.0 Td (desk) Tj ET Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 1.10 w 60.0 452.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 67.0 470.9 Td (Product) Tj ET Q
+q 0.025 0.294 0.224 RG 1.20 w 208.0 474.0 m 343.0 296.0 l S Q
+q 1.000 0.980 0.930 rg 0.910 0.475 0.230 RG 1.10 w 60.0 365.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 67.0 383.9 Td (Memory / RAG truth) Tj ET Q
+q 0.910 0.475 0.230 RG 1.20 w 208.0 387.0 m 343.0 296.0 l S Q
+q 0.930 0.945 0.970 rg 0.340 0.380 0.480 RG 1.10 w 60.0 278.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 67.0 296.9 Td (AI system) Tj ET Q
+q 0.340 0.380 0.480 RG 1.20 w 208.0 300.0 m 343.0 296.0 l S Q
+q 1.000 0.940 0.900 rg 0.910 0.475 0.230 RG 1.10 w 634.0 452.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 641.0 470.9 Td (Image flow) Tj ET Q
+q 0.910 0.475 0.230 RG 1.20 w 499.0 296.0 m 634.0 474.0 l S Q
+q 1.000 0.980 0.930 rg 0.910 0.475 0.230 RG 1.10 w 634.0 365.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 641.0 383.9 Td (Data + operations) Tj ET Q
+q 0.910 0.475 0.230 RG 1.20 w 499.0 296.0 m 634.0 387.0 l S Q
+q 0.900 0.960 0.930 rg 0.025 0.294 0.224 RG 1.10 w 634.0 278.0 148.0 44.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 8.3 Tf 641.0 296.9 Td (Next plan) Tj ET Q
+q 0.025 0.294 0.224 RG 1.20 w 499.0 296.0 m 634.0 300.0 l S Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 42.0 405.0 184.0 30.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 49.0 417.4 Td (Chat | Studio | Brand | Library | Campaigns) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 42.0 318.0 184.0 34.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 49.0 336.8 Td (brand_profiles | chats | voice | brain.md No) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 49.0 328.0 Td (embeddings / vector DB) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 42.0 231.0 184.0 34.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 49.0 245.4 Td (Claude Sonnet/Haiku Ideogram + Sharp/canvas) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 616.0 405.0 184.0 34.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 423.8 Td (Plan -> parse/merge -> prompt background ->) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 415.0 Td (deterministic text) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 616.0 318.0 184.0 34.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 336.8 Td (Neon | Blob | auth | usage security | events |) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 328.0 Td (PostHog) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 1.10 w 616.0 231.0 184.0 42.0 re B Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 253.8 Td (Unify legacy paths transparent editable memory) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 7.0 Tf 623.0 245.0 Td (billing + global limits) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 8.5 Tf 266.0 91.0 Td (Separate editable Mermaid source: docs/stratege-mind-map.mmd) Tj ET Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 842.0 595.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3967 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (05) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (05) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 23.0 Tf 46.0 780.0 Td (Memory: the exact answer) Tj ET Q
+q 1.000 0.940 0.900 rg 0.910 0.475 0.230 RG 1.00 w 46.0 634.0 503.0 116.0 re B Q
+q 0.910 0.475 0.230 rg BT /F2 10.0 Tf 64.0 723.0 Td (NOT CONVENTIONAL VECTOR RAG) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 12.0 Tf 64.0 701.0 Td (There is no embedding model, vector index, similarity search, chunk retrieval,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 12.0 Tf 64.0 685.0 Td (or citation layer in the checked-out code.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 14.0 Tf 46.0 600.0 Td (What the app actually uses) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 0.60 w 46.0 518.0 503.0 57.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 8.7 Tf 60.0 557.0 Td (brain.md) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 558.0 Td (Static product knowledge. Read once per server instance, capped at 60k chars,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 547.5 Td (appended to ordinary chat system prompt.) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 0.60 w 46.0 454.0 503.0 57.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 8.7 Tf 60.0 493.0 Td (brand_profiles) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 494.0 Td (User-owned structured brand memory. Loaded from Neon per request and passed into) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 483.5 Td (chat, brief, copy, and image decisions.) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 0.60 w 46.0 390.0 503.0 57.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 8.7 Tf 60.0 429.0 Td (chats / messages) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 430.0 Td (Conversation replay. Stored in Neon; the browser reloads history and sends it back on) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 419.5 Td (the next chat request.) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 0.60 w 46.0 326.0 503.0 57.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 8.7 Tf 60.0 365.0 Td (pending_brief / renderState) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 366.0 Td (Structured workflow state: unanswered mode/color, image background URL, copy, mood,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 355.5 Td (archetype, logo and pending edits.) Tj ET Q
+q 0.985 0.980 0.965 rg 0.840 0.820 0.770 RG 0.60 w 46.0 262.0 503.0 57.0 re B Q
+q 0.025 0.294 0.224 rg BT /F2 8.7 Tf 60.0 301.0 Td (voice_profiles) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 302.0 Td (Founder voice samples used by the build-in-public post generator; not vector) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.4 Tf 172.0 291.5 Td (retrieval.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 14.0 Tf 46.0 244.0 Td (If you want true RAG later) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.2 Tf 54.0 220.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 65.0 220.0 Td (Keep brain.md as static product documentation, separate from private user memory.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.2 Tf 54.0 204.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 65.0 204.3 Td (Add user-editable memory_items with source, timestamp, confidence, and visibility.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.2 Tf 54.0 188.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 65.0 188.6 Td (Add embeddings/pgvector only for a scoped retrieval use case and retrieve a small top-k set.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 9.2 Tf 54.0 172.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.2 Tf 65.0 172.9 Td (Show the user why a memory was used instead of silently injecting unrelated history.) Tj ET Q
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 481 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (06) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (06) Tj ET Q
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 6724 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (07) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (07) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (1. Executive answer) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (What Strate?ge is) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 714.0 Td (Strate?ge is a founder-facing marketing workspace. A founder supplies business context and an everyday business) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 701.8 Td (moment; Strate?ge turns that into strategy, written content, campaign tasks, and ready-to-post visual ads. The) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 689.6 Td (intended product feeling is a calm strategy desk rather than a generic chatbot.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 667.4 Td (The active stack is:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 645.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 645.2 Td (**Next.js 14 App Router + React 18 + TypeScript** for the website and server routes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 629.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 629.9 Td (**Tailwind CSS** and a warm editorial design system.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 614.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 614.6 Td (**NextAuth v5** with email/password and optional Google OAuth.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 599.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 599.4 Td (**Neon Postgres** for users, brand memory, conversations, assets, outputs, usage, and events.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 584.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 584.1 Td (**Claude Sonnet 4.5 and Haiku 4.5 through OpenRouter** for interpretation, vision, copy, classification,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 571.8 Td (strategy, and chat.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 556.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 556.5 Td (**Ideogram 4.0 Turbo** for most non-screenshot image backgrounds and product remixes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 541.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 541.2 Td (**Sharp and `@napi-rs/canvas`** for resizing, compositing, safe-zone text, logos, device frames, and final) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 528.9 Td (JPG rendering.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 513.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 513.7 Td (**Vercel Blob** for production image storage; local development can use `public/generated/`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 498.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 498.4 Td (**PostHog** for optional client analytics.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 476.1 Td (The most important truth about RAG) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 449.1 Td (There is no conventional vector RAG system in the current code. There is no embedding model, vector database,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 436.9 Td (chunking pipeline, similarity search, or retrieved citation list.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 414.7 Td (The product has three kinds of memory instead:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 392.5 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 392.5 Td (**Static product knowledge:** `brain.md` is read from disk, cached once per server instance, capped at) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 380.5 Td (60,000 characters, and appended to the chat system prompt for ordinary text chat.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 365.5 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 365.5 Td (**Relational brand memory:** the signed-in user's `brand_profiles` row is loaded from Neon on each) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 353.5 Td (relevant request and interpolated into prompts or passed into image/brief functions.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 338.5 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 338.5 Td (**Conversation and artifact state:** chats, messages, pending briefs, voice samples, image metadata, and) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 326.5 Td (render state are stored in Neon and/or sent by the client as conversation context.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 304.5 Td (This is best described as prompt-injected product context plus relational memory, not vector RAG.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 282.3 Td (The image model truth) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 255.3 Td (For the active Image Studio and Chat ad engine, the image model is Ideogram 4.0 Turbo, but it normally) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 243.1 Td (generates a text-free background. The application then draws the headline, subhead, CTA, checklist, price, and) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 230.9 Td (optional logo itself using canvas. This gives the app deterministic spelling, placement, and safe-zone control.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 208.7 Td (The codebase also contains older and separate image paths that send more of the creative prompt directly to) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 196.5 Td (Ideogram. Those paths should not be confused with the current lib/ad-imagegen.ts engine.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 174.3 Td (What the user receives) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 147.3 Td (Depending on the path, the output is one of the following:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 125.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 125.1 Td (**Chat:** assistant reply, optional generated image URL, image metadata, recommended caption, usage, debug) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 112.8 Td (information, and chat ID.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 97.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 97.5 Td (**Image Studio:** final image URL, generated copy, fallback flag, usage, and optional debug prompt/decision) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 85.3 Td (payload.) Tj ET Q
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 1547 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (08) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (08) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 780.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 780.0 Td (**Campaign generator:** structured campaign row containing platform, post type, best time, idea, hook,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 767.7 Td (caption, hashtags, rationale, WhatsApp copy, and three image URLs.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 752.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 752.4 Td (**Post generator:** three angles - behind-the-scenes, lesson, and outcome - each with hook, body, and why) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 740.2 Td (it works.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 724.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 724.9 Td (**Brief interpreter:** a plan shown before generation: product source, copy, mood, platform, aspect ratio,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 712.6 Td (layout archetype, uploaded-image roles, and assumptions.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 690.3 m 549.0 690.3 l S Q
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 6881 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (09) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (09) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (2. Product surface and user journey) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Public website) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 714.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 714.0 Td (`/` - marketing landing page.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 698.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 698.7 Td (`/pricing` - pricing and beta explanation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 683.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 683.4 Td (`/styleguide` - visual/design reference.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 668.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 668.2 Td (`/login` and `/signup` - authentication entry points.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 645.9 Td (First-run journey) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 618.9 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 618.9 Td (User creates an account using email/password or Google if Google credentials are configured.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 603.9 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 603.9 Td (Middleware protects the application routes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 588.9 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 588.9 Td (The dashboard layout checks `brand_profiles.onboarding_complete`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 573.9 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 573.9 Td (If onboarding is incomplete, the user is sent to `/onboarding`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 558.9 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 558.9 Td (Onboarding can read a website URL, scrape basic metadata and a dominant brand color, then let the founder) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 546.9 Td (correct the result.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 531.9 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 531.9 Td (The founder fills product/service, USP, goal, audience, platforms, tone, and colors.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 516.9 Td (7.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 516.9 Td (The data is saved to the user's single `brand_profiles` row.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 501.9 Td (8.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 501.9 Td (The user enters the strategy desk.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 479.9 Td (Authenticated application) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 452.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 452.9 Td (`/dashboard` - the main chat workspace, called "the desk".) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 437.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 437.6 Td (`/task` - Image Studio: palette/style cards, natural-language description, image uploads, brief plan) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 425.3 Td (confirmation, and final image.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 410.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 410.0 Td (`/library` - gallery combining Image Studio creations and chat-generated images.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 394.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 394.7 Td (`/brand` - Brand Book: brand fields, logo, and reusable screenshot/assets.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 379.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 379.5 Td (`/upgrade` - currently explains private beta/free access; paid plans are not active.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 364.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 364.2 Td (`/coach` and `/shipped` - currently redirect to `/dashboard`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 348.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 348.9 Td (`/admin` - allowlisted activity dashboard.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 326.6 Td (Main user mental model) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 263.6 503.0 36.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 289.6 Td (Brand context -> conversation or brief -> structured decision -> artifact) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 281.6 Td (?                                               ?) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 273.6 Td (??????? stored history, feedback, assets, and reusable memory) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 250.6 Td (API route inventory) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 223.6 Td (Route | Method\(s\) | Purpose | Current state) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 212.1 Td (`/api/auth/[...nextauth]` | NextAuth handlers | Credentials/Google session flow | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 200.6 Td (`/api/auth/register` | POST | Register or attach a password | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 189.1 Td (`/api/brand` | GET | Read current brand profile | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 177.6 Td (`/api/brand/update` | POST | Whitelisted atomic profile update | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 166.1 Td (`/api/brand/scrape` | POST | Read website metadata/colors | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 154.6 Td (`/api/brand/create` | POST | Placeholder response | Stub) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 143.1 Td (`/api/brief/interpret` | POST | Founder text/uploads -> plan | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 131.6 Td (`/api/chat` | POST | Text chat, ad brief, image generation, edits | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 120.1 Td (`/api/chats` | GET/POST | List/create chats | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 108.6 Td (`/api/chats/[id]` | GET/DELETE | Read/delete owned chat | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 97.1 Td (`/api/image/studio` | POST | Main dual-input Studio engine | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 85.6 Td (`/api/image/generate` | POST | Raw Ideogram generation, optional campaign update | Legacy/direct) Tj ET Q
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 3139 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (10) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (10) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 780.0 Td (`/api/image/regenerate` | POST | Older ad regeneration endpoint | Legacy/direct) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 768.5 Td (`/api/image/overlay` | POST | Older text re-overlay endpoint | Legacy) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 757.0 Td (`/api/upload` | POST | Authenticated image upload to Blob/local storage | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 745.5 Td (`/api/brand-assets/list` | GET | List reusable screenshot/assets | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 734.0 Td (`/api/brand-assets/upload` | POST | Store reusable asset + thumbnail | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 722.5 Td (`/api/brand-assets/[id]` | PATCH/DELETE | Edit/delete owned asset | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 711.0 Td (`/api/brand-assets/[id]/use` | POST | Increment asset usage | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 699.5 Td (`/api/campaign/generate` | POST | Structured campaign + 3 raw image URLs | Legacy/active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 688.0 Td (`/api/campaign/history` | GET | Last 30 campaigns | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 676.5 Td (`/api/campaign/feedback` | POST | Posted flag and outcome feedback | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 665.0 Td (`/api/post/generate` | POST | Three build-in-public angles | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 653.5 Td (`/api/post/image` | POST | Raw image for a post | Legacy/direct) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 642.0 Td (`/api/usage` | GET | Daily usage snapshot | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 630.5 Td (`/api/events` | POST | Client copy/download events | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 619.0 Td (`/api/voice` | GET/POST | Read/save voice profile | Active) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 607.5 Td (`/api/credits` | GET | Placeholder response | Stub) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 596.0 Td (`/api/payment/create-order` | POST | Placeholder Razorpay endpoint | Stub) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 584.5 Td (`/api/payment/verify` | POST | Placeholder Razorpay endpoint | Stub) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 573.0 Td (`/api/payment/webhook` | POST | Placeholder Razorpay endpoint | Stub) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 561.5 Td (`/api/whatsapp/reminder` | POST | Placeholder response | Stub) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 543.0 m 549.0 543.0 l S Q
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 4656 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (11) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (11) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (3. System architecture graph) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 741.0 Td (The visual architecture graph is supplied separately:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 718.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 718.8 Td (`docs/stratege-architecture.mmd` - Mermaid source.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 703.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 703.5 Td (`docs/stratege-architecture.svg` - standalone visual graph.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 688.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 688.2 Td (The graph is also reproduced as a vector page in the PDF.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 666.0 Td (The high-level request path is:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 569.8 503.0 74.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 633.8 Td (Browser) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 625.8 Td (-> Next.js page or API route) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 617.8 Td (-> NextAuth identity + Zod validation + rate limit + SSRF/security checks) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 609.8 Td (-> Neon brand/profile/history reads) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 601.8 Td (-> Claude/OpenRouter for reasoning, parsing, vision, or copy) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 593.8 Td (-> Ideogram for a background/remix when the path needs one) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 585.8 Td (-> Sharp/canvas for deterministic composition) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 577.8 Td (-> Vercel Blob or local generated storage) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 569.8 Td (-> Neon persistence + Library/event record) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 562.8 Td (Main service boundaries) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 535.8 Td (Boundary | Code | Responsibility) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 524.3 Td (Web/UI | `app/**`, `components/**`, `hooks/useChat.ts` | Pages, forms, chat state, plan confirmation, previews, downloads) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 512.8 Td (Auth | `auth.ts`, `middleware.ts`, `app/api/auth/**` | Sessions, credentials, Google OAuth, route protection) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 501.3 Td (Database | `lib/db.ts`, `lib/schema.sql`, `scripts/db-*.mjs` | Neon connection, retry, schema, migrations) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 489.8 Td (Product context | `lib/prompts.ts`, `lib/brain.ts`, `brain.md` | Chat behavior and static product knowledge) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 478.3 Td (Brief interpretation | `lib/brief-interpreter.ts`, `/api/brief/interpret` | Founder request -> `ResolvedBrief`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 466.8 Td (Image engine | `lib/ad-imagegen.ts` | Orchestration, paths, render state, edits) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 455.3 Td (Prompt decisions | `lib/ad-brief-parser.ts`, `lib/ad-brief-merger.ts`, `lib/ad-prompt-builder.ts` | Parse, default, resolve) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 445.8 Td (colors/levers, build background prompt) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 434.3 Td (Copy/vision | `lib/ad-copy.ts`, `lib/claude.ts` | Claude calls for copy and image understanding) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 422.8 Td (Rendering | `lib/text-overlay.ts`, `lib/device-frames.ts`, `sharp` | Final pixel composition) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 411.3 Td (Image provider | `lib/ideogram.ts` | Ideogram generate/remix and placeholder fallback) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 399.8 Td (Storage | `lib/storage.ts` | Blob/local storage, image loading, URL allowlist) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 388.3 Td (Usage/security | `lib/usage.ts`, `lib/security.ts`, `lib/events.ts` | Limits, inspection, rate limiting, analytics events) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 369.8 m 549.0 369.8 l S Q
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 6256 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (12) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (12) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (4. Memory and "RAG" - exact implementation) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (4.1 Static product knowledge \(`brain.md`\)) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 714.0 Td (The file lib/brain.ts does this:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 691.8 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 691.8 Td (On the first call in a running server instance, read `brain.md` from `process.cwd\(\)`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 676.8 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 676.8 Td (Slice it to the first 60,000 characters.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 661.8 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 661.8 Td (Cache that string in a module variable.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 646.8 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 646.8 Td (Wrap it in an internal instruction block.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 631.8 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 631.8 Td (Append that block to `buildSystemPrompt\(brand, mode\)` in the **ordinary text path** of `/api/chat`.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 609.8 Td (The knowledge base is intended to let Strate?ge answer questions about its own pages, features, image workflow,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 597.6 Td (limits, and pricing state. It is not dynamically queried by topic; the whole available block is injected.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 575.4 Td (Important limitations:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 553.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 553.2 Td (The cache is per running server process, not a shared memory service.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 537.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 537.9 Td (A deployment/server restart reloads the file.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 522.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 522.6 Td (Updates to `brain.md` may not be visible until the process is restarted, depending on the runtime.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 507.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 507.4 Td (It is appended to ordinary text chat, not automatically to every image-specific Claude call.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 492.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 492.1 Td (It is product documentation, not a user's private memory.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 469.8 Td (4.2 Brand memory \(`brand_profiles`\)) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 442.8 Td (The onboarding and Brand Book write to one row per user. Relevant fields include:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 420.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 420.6 Td (brand name, product/service, audience, USP;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 405.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 405.3 Td (platforms, goal, tone/content style;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 390.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 390.0 Td (language, city, country, budget, website;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 374.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 374.7 Td (industry and role;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 359.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 359.5 Td (brand colors and saved logo URL;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 344.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 344.2 Td (onboarding completion and WhatsApp flag.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 321.9 Td (The row is read on each relevant request:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 299.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 299.7 Td (dashboard greeting/chips;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 284.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 284.4 Td (ordinary chat prompt construction;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 269.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 269.1 Td (Image Studio generation;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 253.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 253.9 Td (brief interpretation;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 238.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 238.6 Td (campaign generation;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 223.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 223.3 Td (brand page and asset workflows.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 201.0 Td (This is the main personalization source for image and text output.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 178.8 Td (4.3 Conversation memory) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 151.8 Td (The UI stores an active conversation in React state. On each /api/chat call it sends up to 40 messages from the) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 139.6 Td (client state. The route also persists the latest user and assistant messages into:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 117.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 117.4 Td (`chats` - title, mode, timestamps, `pending_brief`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 102.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 102.1 Td (`chat_messages` - role, content, image URL, image metadata, actions, timestamp.) Tj ET Q
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 4611 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (13) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (13) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 780.0 Td (When a chat is reopened, /api/chats/[id] fetches the full message history in chronological order and useChat) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 767.8 Td (restores it to the browser. The next request then sends that history back to the chat route.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 745.6 Td (This is history replay, not retrieval-augmented search. The route does not embed messages or search for) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 733.4 Td (semantically similar past turns.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 711.2 Td (4.4 Structured artifact memory) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 684.2 Td (The system stores more than plain chat text:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 662.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 662.0 Td (`chats.pending_brief` keeps a mode/color ad brief between chat turns.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 646.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 646.7 Td (`chat_messages.actions` stores quick-reply chips.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 631.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 631.4 Td (`chat_messages.image_meta` stores old editable-ad metadata.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 616.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 616.2 Td (`chat_messages.image_meta.renderState` stores the v3 render state: background URL, palette, copy, mood,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 603.9 Td (archetype, side, logo, product, and pending edit.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 588.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 588.6 Td (`voice_profiles.voice_samples` stores pasted voice examples used by `/api/post/generate`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 573.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 573.3 Td (`brand_assets` stores reusable screenshots/assets and use counts.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 558.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 558.0 Td (`events` stores behavior and layout-pick history.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 542.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 542.7 Td (`daily_usage` stores post/image counters.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 520.5 Td (4.5 What is not present) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 493.5 Td (The current repository has no evidence of:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 471.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 471.3 Td (an embedding API call;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 456.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 456.0 Td (a vector index or vector column;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 440.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 440.7 Td (Pinecone, pgvector, Weaviate, Qdrant, Chroma, or similar;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 425.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 425.4 Td (chunk IDs or document IDs used for retrieval;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 410.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 410.1 Td (similarity ranking;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 394.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 394.9 Td (RAG citations or source snippets;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 379.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 379.6 Td (a scheduled memory-consolidation job.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 357.3 Td (Correct explanation to a user: "Strate?ge remembers your structured brand profile and saved conversations in) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 345.1 Td (its database, and it injects its own static product handbook into chat. It does not currently use vector RAG.") Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 322.9 m 549.0 322.9 l S Q
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 6099 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (14) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (14) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (5. The Image Studio plan/output flow) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Step A - Founder input) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 714.0 Td (The Image Studio has two conceptual inputs:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 691.8 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 691.8 Td (**Starting-point controls:** nine color palettes and four styles append descriptive text to the textarea.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 676.8 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 676.8 Td (**Free-form description:** the textarea is the source of truth.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 654.8 Td (Quick actions include brand colors, optional saved logo, today's date, and nearest festival. Upload roles are:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 632.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 632.6 Td (`product_photo` - physical product hero;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 617.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 617.3 Td (`screenshot` - SaaS/app/site screenshot path;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 602.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 602.0 Td (`logo` - composited logo, never sent to Ideogram;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 586.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 586.8 Td (`reference_style` - Claude vision extracts palette/mood hints only; the reference image is not composited.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 564.5 Td (Step B - Interpretation and plan confirmation) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 537.5 Td (For a non-screenshot role-tagged image, the UI calls /api/brief/interpret before spending an image generation.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 515.3 Td (That route:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 493.1 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 493.1 Td (authenticates the user;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 478.1 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 478.1 Td (applies generation rate limiting;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 463.1 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 463.1 Td (filters uploaded URLs through the Blob/local allowlist;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 448.1 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 448.1 Td (loads the user's `brand_profiles` row;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 433.1 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 433.1 Td (optionally sends a resized style-reference image to Claude Sonnet for a short palette/mood note;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 418.1 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 418.1 Td (sends founder text, brand context, upload roles, and reference notes to Claude Sonnet;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 403.1 Td (7.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 403.1 Td (parses and validates the JSON;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 388.1 Td (8.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 388.1 Td (enforces hard product-source rules in code;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 373.1 Td (9.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 373.1 Td (chooses a layout archetype and can avoid the last recent archetype;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 358.1 Td (10.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 358.1 Td (returns `ResolvedBrief` plus a human summary.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 336.1 Td (The plan contains:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 239.9 503.0 74.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 303.9 Td (brand: name, palette, isStratege) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 295.9 Td (product: uploaded | named | none, optional name/imageId) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 287.9 Td (uploadedImages: role-tagged image URLs) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 279.9 Td (copy: headline, subhead, benefits, CTA, price, discount) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 271.9 Td (mood: energetic | premium | minimal | warm | bold) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 263.9 Td (platform: Instagram post/story, LinkedIn, Twitter, Facebook) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 255.9 Td (aspectRatio: derived platform ratio) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 247.9 Td (archetype: HERO_TYPE | HERO_LEFT | BANNER_BOTTOM | SPLIT_DIAGONAL | TEXT_HEAVY) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 239.9 Td (assumptions: every gap the interpreter filled) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 232.9 Td (The UI shows "Here's the plan", the summary, layout label, assumptions, and the message "Nothing is charged) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 220.7 Td (until you confirm".) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 198.5 Td (Step C - Confirmed generation request) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 171.5 Td (On confirmation the browser calls /api/image/studio with the original description, role-tagged images, selected) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 159.3 Td (logo option, and the structured brief.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 137.1 Td (The route returns:) Tj ET Q
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 2691 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (15) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (15) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 706.0 503.0 74.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 770.0 Td ({) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 762.0 Td ("url": "final public image URL",) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 754.0 Td ("copy": { "headline": "...", "subhead": "...", "cta": "..." },) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 746.0 Td ("fallback": false,) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 738.0 Td ("usage": { "posts": {}, "images": {} },) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 730.0 Td ("debug": {) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 722.0 Td ("prompt": "background prompt",) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 714.0 Td ("parsedFields": "optional legacy parser result",) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 706.0 Td ("mergedFields": "optional defaults",) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 699.0 Td (The final image is inserted into generated_images and appears in /library.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 676.8 Td (Step D - Legacy/direct studio compatibility) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 649.8 Td (/api/image/studio still accepts older fields \(photoUrl, mode, screenshotUrl, frameType\) and can run the older) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 637.6 Td (description parser path:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 563.4 503.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 605.4 Td (free text) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 597.4 Td (-> parseDescription \(Claude Haiku, structured nulls\)) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 589.4 Td (-> mergeWithDefaults \(brand + deterministic seed defaults\)) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 581.4 Td (-> writeAdCopy \(usually Haiku\)) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 573.4 Td (-> renderFullCanvasAd) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 550.4 Td (This compatibility is why the codebase has both ResolvedBrief and the older AdBrief/ParsedBrief contracts.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 528.2 m 549.0 528.2 l S Q
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 6693 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (16) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (16) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (6. Image-generation engine - step by step) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (6.1 Entry points) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 714.0 Td (The current main engine in lib/ad-imagegen.ts has these paths:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 691.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 691.8 Td (`generateAd\(brand, brief, seed\)` - Chat ad flow.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 676.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 676.5 Td (`generateFromDescription\(brand, options, seed\)` - Image Studio full-canvas flow.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 661.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 661.2 Td (`generateScreenshotAd\(brand, options, seed\)` - screenshot/SaaS flow.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 646.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 646.0 Td (`rerenderOverBackground\(state\)` - free text/logo/layout edit.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 630.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 630.7 Td (`regenerateFromState\(state\)` - background edit that needs another model generation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 615.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 615.4 Td (`editAd\(...\)` - legacy v2 regeneration path.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 593.1 Td (Separate legacy/raw routes also call lib/ideogram.ts directly:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 570.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 570.9 Td (`/api/campaign/generate`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 555.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 555.6 Td (`/api/post/image`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 540.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 540.3 Td (`/api/image/generate`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 525.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 525.1 Td (legacy `/api/image/overlay` and older `lib/imagegen.ts` helpers.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 502.8 Td (6.2 Model roles) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 475.8 Td (Task | Model/path | What it does) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 464.3 Td (Ordinary chat | Claude Haiku via OpenRouter | Fast answer using brand prompt + `brain.md` context) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 452.8 Td (Campaign plan | Claude Sonnet via OpenRouter | Structured campaign JSON) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 441.3 Td (Build-in-public post | Claude Haiku via OpenRouter | Three post angles) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 429.8 Td (Brief interpretation | Claude Sonnet via OpenRouter | Messy request -> `ResolvedBrief`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 418.3 Td (Legacy description parser | Claude Haiku via OpenRouter | Text -> `ParsedBrief`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 406.8 Td (Product vision | Claude Sonnet via OpenRouter | Describe physical product only) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 395.3 Td (Screenshot vision | Claude Sonnet via OpenRouter | Describe SaaS screenshot category/UI/style) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 383.8 Td (Ad copy | Claude Haiku via OpenRouter | Headline, subhead, CTA, sometimes color) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 372.3 Td (Strate?ge self-marketing copy | Claude Haiku + validators/fallbacks | On-brand copy and CTA restrictions) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 360.8 Td (Background generation | Ideogram 4.0 Turbo | Text-free background or generated product) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 349.3 Td (Exact-photo product remix | Ideogram 4.0 Turbo remix | Keeps real uploaded product with `image_weight = 68`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 337.8 Td (Screenshot ad | Sharp/canvas | No Ideogram call in current path; flat brand field + frame + text) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 319.3 Td (6.3 Prompt decisions) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 292.3 Td (pickLever\(seed\) uses an FNV-1a hash to deterministically choose:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 270.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 270.1 Td (text/product side: left, right, or center;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 254.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 254.8 Td (render style: 3D, studio photo, or editorial;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 239.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 239.5 Td (font descriptor;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 224.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 224.2 Td (background descriptor.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 202.0 Td (mergeWithDefaults fills missing fields using:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 179.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 179.8 Td (explicit colors if provided;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 164.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 164.5 Td (named palette if recognized;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 149.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 149.2 Td (one explicit color plus cream;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 133.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 133.9 Td (a brand color from the profile;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 118.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 118.6 Td (otherwise a seeded non-brand palette;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 103.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 103.3 Td (brand/category-based render style;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 88.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 88.1 Td (selected or seeded side/background/mood.) Tj ET Q
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 7612 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (17) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (17) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 780.0 Td (The prompt builder then produces a background-only instruction. The prompt includes:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 757.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 757.8 Td (selected `bg` and `accent` colors;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 742.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 742.5 Td (mood-specific cinematic treatment;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 727.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 727.2 Td (text-side negative space;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 712.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 712.0 Td (explicit product rules;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 696.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 696.7 Td ("no text, no letters, no numbers, no logos, no UI" rules;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 681.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 681.4 Td ("no fake dashboards/charts" rules;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 666.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 666.1 Td (Strate?ge-specific banned colors and hero treatments when self-marketing.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 643.8 Td (6.4 Product source behavior) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 616.8 Td (User input | Current behavior) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 605.3 Td (No product image and no named product | Ideogram receives an abstract-background prompt; the engine must not invent a product) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 593.8 Td (Named product | Ideogram generates that named product on the hero side) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 582.3 Td (Uploaded product photo, Chat `exact` mode | Ideogram remix receives the uploaded image; `image_weight = 68` tries to preserve it) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 570.8 Td (Uploaded product photo, Image Studio role `product_photo` | Ideogram makes an abstract background; Sharp composites the real) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 561.3 Td (uploaded image as a floating hero) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 549.8 Td (Uploaded product photo, Chat `lookalike` mode | Claude vision describes it; the generated description is used as a lookalike) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 540.3 Td (subject) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 528.8 Td (SaaS/site screenshot | Screenshot is framed/composited pixel-perfect; current screenshot path uses a flat Sharp brand-color) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 519.3 Td (field and does not call Ideogram) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 507.8 Td (Logo | Loaded from Blob/local storage and drawn by canvas in a small archetype slot; never delegated to Ideogram) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 496.3 Td (Style reference | Claude vision extracts hints; the reference itself is never placed into the final image) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 477.8 Td (6.5 Ideogram client behavior) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 450.8 Td (lib/ideogram.ts:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 428.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 428.6 Td (model/API is locked to Ideogram v4 endpoints;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 413.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 413.3 Td (generation uses multipart `text_prompt`, `rendering_speed=TURBO`, aspect ratio, and 1-3 images;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 398.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 398.1 Td (remix uses multipart `image`, `text_prompt`, `image_weight`, aspect ratio, and one image;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 382.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 382.8 Td (default aspect mapping is `4x5` unless a path supplies another ratio;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 367.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 367.5 Td (no `IDEOGRAM_API_KEY` returns deterministic `picsum.photos` placeholders with `fallback: true`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 352.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 352.2 Td (non-2xx, empty responses, timeout, or other errors also return placeholders instead of crashing the image) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 339.9 Td (call.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 317.7 Td (6.6 Deterministic final rendering) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 290.7 Td (After Ideogram returns a background:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 268.5 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 268.5 Td (`loadImageBuffer` loads the remote/local image.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 253.5 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 253.5 Td (Sharp cover-resizes it to the requested canvas.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 238.5 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 238.5 Td (An explicitly uploaded product image can be framed and composited into the hero half.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 223.5 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 223.5 Td (The pre-text background is stored first as `backgroundUrl`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 208.5 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 208.5 Td (The logo is loaded if opted in.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 193.5 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 193.5 Td (`drawSplitAdText` from `lib/text-overlay.ts` draws all copy with `@napi-rs/canvas`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 178.5 Td (7.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 178.5 Td (The renderer resolves one of five archetypes:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 65.0 163.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 76.0 163.5 Td (`HERO_TYPE`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 65.0 148.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 76.0 148.2 Td (`HERO_LEFT`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 65.0 132.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 76.0 132.9 Td (`BANNER_BOTTOM`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 65.0 117.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 76.0 117.6 Td (`SPLIT_DIAGONAL`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 65.0 102.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 76.0 102.3 Td (`TEXT_HEAVY`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 87.0 Td (8.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 87.0 Td (Headline casing, line wrapping, maximum lines, CTA pill, benefits/checks, price, logo slot, and side) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 75.0 Td (mirroring come from `lib/layout-archetypes.ts`.) Tj ET Q
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 3847 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (18) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (18) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 780.0 Td (9.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 780.0 Td (A sampled background luminance check adds a feathered scrim when text contrast is below WCAG 4.5:1.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 765.0 Td (10.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 765.0 Td (The final buffer is encoded as JPG and stored.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 743.0 Td (This is why the current active engine can guarantee spelling and placement better than asking an image model to) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 730.8 Td (render a long poster in one shot.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 708.6 Td (6.7 Self-marketing brand locks) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 681.6 Td (If the brand is named "Strate?ge"/"Stratege" or has a self-marketing flag, the code applies locks only to that) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 669.4 Td (generation:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 647.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 647.2 Td (weighted palette: cream 60%, green 25%, noir 15%;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 631.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 631.9 Td (no purple, violet, indigo, neon, bright-blue, rainbow, or generic SaaS gradients;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 616.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 616.6 Td (no fake dashboards, graphs, charts, robot/AI imagery, or abstract data visuals;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 601.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 601.4 Td (concrete founder moments and editorial warmth;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 586.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 586.1 Td (banned headline-pattern validators plus curated fallbacks;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 570.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 570.8 Td (Strate?ge-specific CTA vocabulary;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 555.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 555.5 Td (strict composition: one focal point, one support element, negative space, safe zone.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 533.2 Td (A normal user brand is not forced into these colors or voice rules.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 511.0 Td (6.8 Prompt visibility) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 484.0 Td (Prompts and decisions can be inspected through:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 461.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 461.8 Td (server console marker from `logPromptConsole`;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 446.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 446.5 Td (local-only `logs/image-prompts.log` when not on Vercel;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 431.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 431.3 Td (API `debug` response;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 416.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 416.0 Td (`/task?debug=true` or development mode debug panel.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 393.7 m 549.0 393.7 l S Q
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 5691 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (19) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (19) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (7. Chat flow and conversational editing) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Normal text turn) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 714.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 714.0 Td (Browser sends the current messages to `/api/chat`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 699.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 699.0 Td (User identity is loaded from NextAuth.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 684.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 684.0 Td (Rate limit: 20 chat messages per minute per process/user bucket.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 669.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 669.0 Td (Latest user text is checked for jailbreak patterns.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 654.0 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 654.0 Td (Chat row and latest message are persisted.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 639.0 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 639.0 Td (Brand row is loaded.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 624.0 Td (7.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 624.0 Td (If it is not an image request, the route reserves one daily post slot atomically.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 609.0 Td (8.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 609.0 Td (`buildSystemPrompt` injects brand fields and `brainContext` appends the static product handbook.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 594.0 Td (9.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 594.0 Td (Claude Haiku is called through OpenRouter.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 579.0 Td (10.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 579.0 Td (Assistant response is stored and returned.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 557.0 Td (Image request in Chat) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 530.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 530.0 Td (Keyword detection looks for image nouns plus creation verbs.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 515.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 515.0 Td (Ambiguous follow-ups use a small Claude Haiku classifier.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 500.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 500.0 Td (The route starts/resumes an `AdBrief` in `chats.pending_brief`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 485.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 485.0 Td (For an uploaded photo it asks exact vs lookalike.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 470.0 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 470.0 Td (It asks for a color choice if missing.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 455.0 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 455.0 Td (Claude vision describes the product if needed.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 440.0 Td (7.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 440.0 Td (Claude writes on-image copy.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 425.0 Td (8.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 425.0 Td (`generateAd` calls the active image engine.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 410.0 Td (9.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 410.0 Td (A caption is generated separately.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 395.0 Td (10.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 395.0 Td (`image_url` and v2 metadata plus v3 `renderState` are saved on `chat_messages`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 373.0 Td (Editing an existing generated ad) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 346.0 Td (The route looks up the most recent image message and its render state.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 323.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 323.8 Td (**Text/headline/subhead/CTA/layout/logo-slot edit:** re-draws over the stored `backgroundUrl`; no Ideogram) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 311.5 Td (call and no image generation count.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 296.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 296.2 Td (**Mood/background edit:** proposes the change, asks for "yes", then regenerates the background and consumes) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 284.0 Td (one image generation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 268.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 268.7 Td (**Legacy v2 image without render state:** falls back to the older re-generation path and may consume an) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 256.4 Td (image generation.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 234.1 Td (Each edit becomes a fresh assistant image message while the prior state is cleared of pending edits.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 211.9 m 549.0 211.9 l S Q
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 5604 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (20) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (20) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (8. Plan output and artifact contracts) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Image Studio plan object) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 714.0 Td (Returned by /api/brief/interpret:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 671.8 503.0 20.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 681.8 Td ({ brief: ResolvedBrief, summary: string }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 658.8 Td (The user-visible plan explains:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 636.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 636.6 Td (which brand is being used;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 621.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 621.3 Td (whether the hero is an uploaded product, named product, or abstract/no product;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 606.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 606.0 Td (mood and platform;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 590.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 590.8 Td (chosen visual layout;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 575.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 575.5 Td (assumptions filled in by the interpreter;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 560.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 560.2 Td (that generation has not happened yet.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 537.9 Td (Image Studio final response) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 510.9 Td (Returned by /api/image/studio:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 436.7 503.0 52.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 478.7 Td (url       final JPG URL) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 470.7 Td (copy      { headline, subhead, cta }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 462.7 Td (fallback  whether Ideogram was replaced by placeholder output) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 454.7 Td (usage     posts/images counters) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 446.7 Td (debug    exact prompt and parser/merger/lever decisions) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 423.7 Td (The app inserts the URL and headline into generated_images and the Library unions it with chat image messages.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 401.5 Td (Chat image response) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 374.5 Td (Returned by /api/chat after generation:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 284.3 503.0 68.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 342.3 Td (reply       ready-to-post explanation plus optional recommended caption) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 334.3 Td (imageUrl    final visual URL) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 326.3 Td (imageMeta   v2 copy/mode/color/lever + message id) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 318.3 Td (fallback    placeholder status) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 310.3 Td (usage       daily post/image snapshot) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 302.3 Td (chatId      persistent conversation id) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 294.3 Td (debug       prompt and image decisions) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 271.3 Td (Campaign response) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 244.3 Td (/api/campaign/generate is a separate, older structured campaign path. It asks Claude Sonnet for:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 222.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 222.1 Td (platform;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 206.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 206.8 Td (post type;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 191.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 191.5 Td (best local time plus reason;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 176.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 176.3 Td (specific idea;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 161.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 161.0 Td (hook;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 145.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 145.7 Td (ready-to-copy caption;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 130.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 130.4 Td (hashtags;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 115.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 115.1 Td (why the idea works;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 99.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 99.9 Td (optional WhatsApp status and broadcast;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 84.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 84.6 Td (an image prompt.) Tj ET Q
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 3031 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (21) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (21) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 780.0 Td (Then it calls Ideogram for three image URLs, saves a campaigns row, and returns:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 737.8 503.0 20.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 747.8 Td ({ campaign, model, fallback, imageFallback }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 724.8 Td (The campaign UI can mark a campaign posted and store feedback: orders, likes, or nothing.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 702.6 Td (Build-in-public post response) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 675.6 Td (/api/post/generate uses voice_profiles plus lib/prompts-v2.ts. Full generation returns three JSON angles:) Tj ET Q
+q 0.965 0.960 0.930 rg 0.840 0.820 0.770 RG 0.40 w 46.0 617.4 503.0 36.0 re B Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 643.4 Td (bts:     { hook, body, why }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 635.4 Td (lesson:  { hook, body, why }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F4 6.7 Tf 53.0 627.4 Td (outcome: { hook, body, why }) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 604.4 Td (A later request can regenerate only one angle for an existing post. Full generations count against the 10/day) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 592.2 Td (post cap; angle regeneration is designed to be free.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 570.0 Td (Generated image file) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 543.0 Td (The active full-canvas renderer returns a JPG with one of these exact target sizes:) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 520.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 520.8 Td (`1:1` -> 1080 x 1080;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 505.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 505.5 Td (`4:5` -> 1080 x 1350;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 490.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 490.2 Td (`9:16` -> 1080 x 1920;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 475.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 475.0 Td (`1.91:1` -> 1200 x 628;) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 459.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 459.7 Td (`16:9` -> 1200 x 675.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 437.4 Td (Ideogram receives the nearest supported aspect; Sharp cover-crops to the exact target canvas.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 415.2 m 549.0 415.2 l S Q
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 3701 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (22) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (22) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (9. Data model and persistence) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 741.0 Td (The fresh schema is in lib/schema.sql; historical upgrades are in scripts/db-migrate-*.mjs.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 718.8 Td (Table | Role) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 707.3 Td (`users` | Local identity, plan enum, credits, reminder flags) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 695.8 Td (`auth_accounts` | OAuth provider links) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 684.3 Td (`brand_profiles` | One per user; core brand memory, logo, onboarding state) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 672.8 Td (`voice_profiles` | Founder voice samples and audience/building context) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 661.3 Td (`posts` | Three-angle build-in-public outputs and posted state) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 649.8 Td (`chats` | Conversation container, mode, pending brief) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 638.3 Td (`chat_messages` | History, generated image URL, image metadata, quick actions) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 626.8 Td (`campaigns` | Structured campaign output, images, posting state, feedback) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 615.3 Td (`daily_usage` | Per-user/date post and image counts) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 603.8 Td (`brand_assets` | Reusable screenshots/assets, thumbnails, frame defaults, usage) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 592.3 Td (`generated_images` | Image Studio gallery rows) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 580.8 Td (`credit_transactions` | Future/legacy credit ledger) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 569.3 Td (`subscriptions` | Future/legacy plan/subscription rows) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 557.8 Td (`events` | Behavior, generation, limit, login and layout events) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 546.3 Td (`security_logs` | Logged blocked/jailbreak inputs) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 527.8 Td (Storage) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 500.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 500.8 Td (Production image uploads and outputs use Vercel Blob when `BLOB_READ_WRITE_TOKEN` exists.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 485.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 485.5 Td (Local development writes generated output to `public/generated/`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 470.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 470.2 Td (On Vercel, missing Blob configuration fails clearly because the filesystem is read-only.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 455.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 455.0 Td (Server-side image fetching accepts only local generated paths or Vercel Blob hostnames, which is the main) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 442.7 Td (URL allowlist for image routes.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 420.4 m 549.0 420.4 l S Q
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 6375 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (23) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (23) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (10. Security, limits, and operations) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Authentication and authorization) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 714.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 714.0 Td (NextAuth JWT sessions.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 698.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 698.7 Td (Email/password uses bcrypt hashes in `users.password_hash`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 683.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 683.4 Td (Google provider is registered only if both Google environment variables are present.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 668.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 668.2 Td (All protected API routes use `getOrCreateUser\(\)` and parameterized Neon queries.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 652.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 652.9 Td (Per-user ownership checks protect chats, assets, campaigns, and images.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 630.6 Td (Input/security controls) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 603.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 603.6 Td (Zod schemas validate route bodies.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 588.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 588.3 Td (Jailbreak inspection detects common role-change/prompt-leak patterns and logs blocked attempts.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 573.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 573.0 Td (Uploads sniff JPG/PNG/WebP magic bytes and enforce 8 MB or 10 MB caps depending on endpoint.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 557.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 557.7 Td (Website scraping uses DNS/IP private-range checks, manual redirect validation, timeouts, and `cheerio`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 545.5 Td (parsing.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 530.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 530.2 Td (Image URL loading is allowlisted to local generated paths and Vercel Blob URLs.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 514.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 514.9 Td (Response headers include `nosniff`, `DENY` framing, strict referrer policy, HSTS, and a restrictive) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 502.6 Td (permissions policy.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 480.3 Td (Current MVP usage behavior) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 453.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 453.3 Td (**Text posts/chat generations:** 10 per day through `daily_usage.post_count`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 438.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 438.1 Td (**Images:** `MVP_LIMITS.images` is `null`, and `canGenerateImage\(\)` currently always returns true. Image) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 425.8 Td (counts are still tracked in `daily_usage.image_count`.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 410.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 410.5 Td (**Rate limiting:** in-memory token buckets: chat 20/min, generation 10/hour, login 5/15min. The code) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 398.2 Td (explicitly warns that serverless instances do not share this state, so it is best-effort rather than a) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 385.9 Td (global security boundary.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 370.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 370.6 Td (**Payments:** Razorpay client/signature helper exists, but payment API route handlers currently return) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 358.4 Td (placeholder messages. Payments are not active.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 343.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 343.1 Td (**Credits:** campaign code can deduct/refund `users.credits`; the current private-beta product path does) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 330.8 Td (not rely on paid image credits.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 308.5 Td (External configuration) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 281.5 Td (Service | Environment variable | Used for) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 270.0 Td (Neon | `DATABASE_URL` | Postgres connection) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 258.5 Td (OpenRouter | `OPENROUTER_API_KEY` | Claude chat/vision/copy) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 247.0 Td (Ideogram | `IDEOGRAM_API_KEY` | Image generation/remix) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 235.5 Td (Vercel Blob | `BLOB_READ_WRITE_TOKEN` | Production image storage) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 224.0 Td (NextAuth | `NEXTAUTH_URL`, `NEXTAUTH_SECRET` | Session configuration) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 212.5 Td (Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional OAuth) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 201.0 Td (Razorpay | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Future payments) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 189.5 Td (PostHog | `NEXT_PUBLIC_POSTHOG_KEY`, optional host | Client analytics) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 178.0 Td (Runtime | `NODE_ENV`, `VERCEL` | debug/storage behavior) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 159.5 Td (Secrets are expected in .env.local and deployment environment settings, not Git.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 137.3 m 549.0 137.3 l S Q
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 7016 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (24) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (24) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (11. Status: built, partial, and not active) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Built in the checked-out code) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 714.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 714.0 Td (Landing, pricing, login, signup, onboarding, dashboard, Brand Book, Image Studio, Library.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 698.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 698.7 Td (NextAuth credentials and optional Google sign-in.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 683.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 683.4 Td (Website scrape/import for basic brand metadata.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 668.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 668.2 Td (Brand profile editing and logo upload.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 652.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 652.9 Td (Role-tagged image uploads and reusable Brand Book screenshot assets.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 637.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 637.6 Td (Brief interpretation with assumptions and pre-generation confirmation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 622.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 622.3 Td (9 palettes, 4 styles, 5 rendering archetypes, deterministic levers, repeat guard.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 607.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 607.0 Td (Ideogram generate/remix client with placeholder fallback.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 591.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 591.7 Td (Sharp/canvas deterministic text and logo overlay.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 576.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 576.5 Td (Screenshot/device-frame path with pixel-perfect screenshot compositing.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 561.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 561.2 Td (Chat image generation, captions, stored render state, natural-language edits.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 545.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 545.9 Td (Text content, campaign, and build-in-public post routes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 530.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 530.6 Td (Library union of Image Studio and chat-generated images.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 515.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 515.3 Td (Daily usage tracking, event logging, security logs, and optional PostHog.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 493.1 Td (Partial or legacy) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 466.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 466.1 Td (`brain.md`, `IMAGE-WORKFLOW.md`, and `RICH-AD-WORKFLOW.md` contain historical statements that say Ideogram) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 453.8 Td (renders all text. The active `lib/ad-imagegen.ts` + `lib/text-overlay.ts` path now draws the final text in) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 441.5 Td (code. Those docs need a future cleanup pass.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 426.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 426.2 Td (`lib/imagegen.ts`, `image-brief.ts`, `image-prompt-builder.ts`, `overlay.ts`, and `/api/image/overlay` are) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 413.9 Td (retained legacy paths.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 398.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 398.6 Td (`/api/campaign/generate`, `/api/post/image`, and `/api/image/generate` use the older direct Ideogram client) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 386.4 Td (rather than the full render-state engine.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 371.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 371.1 Td (Some UI components are placeholders or redirects \(`GuidedEditor`, question components, Coach/Shipped) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 358.8 Td (pages\).) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 343.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 343.5 Td (The `ResolvedBrief` plan is interpreted in `/api/brief/interpret` and passed back by the browser; the) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 331.2 Td (Studio route itself still supports legacy parsing for compatibility.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 308.9 Td (Not active or still to build) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 281.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 281.9 Td (Conventional vector RAG / semantic memory retrieval.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 266.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 266.7 Td (Payment order creation, payment verification, and webhook implementation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 251.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 251.4 Td (Password reset and email verification.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 236.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 236.1 Td (Global distributed rate limiting.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 220.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 220.8 Td (Production verification of every authenticated screen in this workspace.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 205.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 205.5 Td (Stronger lifecycle cleanup for all intermediate background blobs.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 190.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 190.3 Td (True model-cost accounting and user-facing image credit enforcement.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 175.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 175.0 Td (A single unified image pipeline for every legacy route.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 159.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 159.7 Td (Additional user-facing controls for editing a confirmed plan instead of discarding it.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 137.4 m 549.0 137.4 l S Q
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 51 0 R >>
+endobj
+53 0 obj
+<< /Length 6912 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (25) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (25) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (12. Recommended next plan) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 741.0 Td (Phase 1 - Make the current source of truth obvious) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 714.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 714.0 Td (Update the historical image workflow docs to state that the active engine is text-free Ideogram background) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 702.0 Td (+ deterministic Sharp/canvas overlay.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 687.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 687.0 Td (Mark campaign/post/image legacy routes explicitly in the UI or consolidate them behind) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 675.0 Td (`lib/ad-imagegen.ts` where appropriate.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 660.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 660.0 Td (Align all user copy with real limits: image generation is currently unlimited in MVP even though some) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 648.0 Td (screens say "uses 1 credit".) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 633.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 633.0 Td (Add a small in-app "How this was made" debug/decision view for the plan, model path, and whether an image) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 621.0 Td (generation was spent.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 599.0 Td (Phase 2 - Make memory a real product feature) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 572.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 572.0 Td (Keep `brand_profiles` as the authoritative structured profile.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 557.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 557.0 Td (Add a `memory_items` table for durable user facts, preferences, corrections, and outcomes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 542.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 542.0 Td (Store source, timestamp, confidence, and user-editability for every memory item.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 527.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 527.0 Td (Add embeddings only when there is a clear retrieval need; use pgvector or another shared store, not) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 515.0 Td (in-memory maps.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 500.0 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 500.0 Td (Retrieve only a small top-k set relevant to the current request and show "why Strate?ge knows this" in the) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 488.0 Td (UI.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 473.0 Td (6.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 473.0 Td (Keep `brain.md` as static product documentation, separate from private user memory.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 451.0 Td (Phase 3 - Make generation reliable and economical) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 424.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 424.0 Td (Standardize all image requests on one orchestrator and one response contract.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 409.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 409.0 Td (Keep screenshot and logo compositing outside the image model.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 394.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 394.0 Td (Store model name, provider, prompt hash, fallback reason, duration, and cost estimate with each) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 382.0 Td (generation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 367.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 367.0 Td (Make generation idempotent where possible and clean up intermediate `backgroundUrl` files.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 352.0 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 352.0 Td (Enforce image quotas atomically when billing is activated.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 330.0 Td (Phase 4 - Complete the business layer) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 303.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 303.0 Td (Implement Razorpay order, signature verification, webhook idempotency, subscription state, and ledger) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 291.0 Td (reconciliation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 276.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 276.0 Td (Replace in-memory rate limiting with shared atomic storage.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 261.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 261.0 Td (Add password reset/email verification.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 246.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 246.0 Td (Add admin dashboards for latency, provider errors, fallbacks, costs, and retention rather than only) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 234.0 Td (counts.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 13.5 Tf 46.0 212.0 Td (Phase 5 - Make the plan/output experience the signature feature) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 185.0 Td (1.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 185.0 Td (Let users edit the interpreted plan directly: product source, platform, mood, layout, copy, assumptions.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 170.0 Td (2.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 170.0 Td (Show the final plan beside the final artifact.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 155.0 Td (3.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 155.0 Td (Let users regenerate one block \(copy, background, product treatment, logo\) rather than the whole asset.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 140.0 Td (4.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 140.0 Td (Persist versions and compare outcomes.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 125.0 Td (5.) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 70.0 125.0 Td (Capture feedback back into structured memory only after the user confirms it.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 103.0 m 549.0 103.0 l S Q
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 53 0 R >>
+endobj
+55 0 obj
+<< /Length 2738 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (26) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (26) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (13. Source map for future maintenance) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 741.0 Td (Topic | Primary files) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 729.5 Td (Product knowledge | `brain.md`, `lib/brain.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 718.0 Td (Chat orchestration | `app/api/chat/route.ts`, `components/chat/**`, `hooks/useChat.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 706.5 Td (Brand prompt | `lib/prompts.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 695.0 Td (Brief plan | `app/api/brief/interpret/route.ts`, `lib/brief-interpreter.ts`, `lib/resolved-brief.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 683.5 Td (Studio route | `app/api/image/studio/route.ts`, `app/\(dashboard\)/task/page.tsx`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 672.0 Td (Image engine | `lib/ad-imagegen.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 660.5 Td (Image API | `lib/ideogram.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 649.0 Td (Image prompt | `lib/ad-prompt-builder.ts`, `lib/prompt-constants.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 637.5 Td (Copy and vision | `lib/ad-copy.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 626.0 Td (Deterministic overlay | `lib/text-overlay.ts`, `lib/layout-archetypes.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 614.5 Td (Screenshot frames | `lib/device-frames.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 603.0 Td (Brand locks | `lib/brand-locks.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 591.5 Td (Memory tables | `lib/schema.sql`, `lib/db.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 580.0 Td (Image storage | `lib/storage.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 568.5 Td (Usage/security | `lib/usage.ts`, `lib/security.ts`, `lib/events.ts`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 557.0 Td (Auth | `auth.ts`, `middleware.ts`, `app/api/auth/**`) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 7.6 Tf 52.0 545.5 Td (Legacy campaign/post paths | `app/api/campaign/**`, `app/api/post/**`, `app/api/image/generate/route.ts`) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 527.0 m 549.0 527.0 l S Q
+endstream
+endobj
+56 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 55 0 R >>
+endobj
+57 0 obj
+<< /Length 5068 >>
+stream
+q 0.985 0.980 0.965 rg 0 0 595.0 842.0 re f Q
+q 0.025 0.294 0.224 RG 46 800.0 m 549.0 800.0 l S Q
+q 0.025 0.294 0.224 rg BT /F2 7.5 Tf 46.0 813.0 Td (STRATEGE  /  SYSTEM DOSSIER) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 7.5 Tf 513.0 813.0 Td (27) Tj ET Q
+q 0.840 0.820 0.770 RG 46 34 m 549.0 34 l S Q
+q 0.420 0.400 0.360 rg BT /F1 6.5 Tf 46.0 21.0 Td (Code-verified 2026-09-09  |  DEVCODER100/STARTEGE-MVP-MODEL) Tj ET Q
+q 0.420 0.400 0.360 rg BT /F4 6.5 Tf 513.0 21.0 Td (27) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F2 21.0 Tf 46.0 780.0 Td (14. Quick points / one-page cheat sheet) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 741.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 741.0 Td (Strate?ge is a Next.js founder marketing desk, not only a chatbot.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 725.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 725.7 Td (Brand onboarding writes one structured profile row in Neon.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 710.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 710.4 Td (Ordinary text chat gets the brand profile plus the static `brain.md` handbook.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 695.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 695.2 Td (There is no vector RAG, embeddings, or similarity search today.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 679.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 679.9 Td (Chat history is persisted in `chats`/`chat_messages` and replayed by the browser.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 664.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 664.6 Td (Image Studio can interpret a request into a plan before generation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 649.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 649.3 Td (The plan contains product source, copy, mood, platform, ratio, layout, roles, and assumptions.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 634.0 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 634.0 Td (Claude handles reasoning, vision, parsing, copy, and chat.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 618.7 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 618.7 Td (Ideogram 4.0 Turbo handles most non-screenshot visual backgrounds and exact-product remix.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 603.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 603.5 Td (The active ad engine asks Ideogram for no text, then Sharp/canvas draws text and logos.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 588.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 588.2 Td (Product photos, screenshots, and logos are composited deterministically when their role requires it.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 572.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 572.9 Td (Five archetypes control layout; seeded levers control side/render/font/background.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 557.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 557.6 Td (Text edits can be free because the stored background is reused.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 542.3 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 542.3 Td (Mood/background edits require a new image generation.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 527.1 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 527.1 Td (Screenshot ads currently use a flat Sharp brand-color field and do not call Ideogram.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 511.8 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 511.8 Td (Final images are stored in Vercel Blob in production or local `public/generated/` in development.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 496.5 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 496.5 Td (Library combines Studio rows and chat image messages.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 481.2 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 481.2 Td (Text post cap is 10/day; image cap is unlimited in current MVP code, though image counts are tracked.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 465.9 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 465.9 Td (Razorpay routes are placeholders; paid billing is not active.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 450.6 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 450.6 Td (Main technical risk: multiple old image workflows/docs describe different behavior.) Tj ET Q
+q 0.025 0.294 0.224 rg BT /F2 8.9 Tf 52.0 435.4 Td (-) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 435.4 Td (Main product opportunity: turn current structured memory into transparent, user-editable memory and) Tj ET Q
+q 0.090 0.090 0.075 rg BT /F1 8.9 Tf 63.0 423.1 Td (eventually add true, scoped retrieval.) Tj ET Q
+q 0.840 0.820 0.770 RG 0.60 w 46.0 400.8 m 549.0 400.8 l S Q
+q 0.090 0.090 0.075 rg BT /F1 9.0 Tf 46.0 381.8 Td (*End of dossier.*) Tj ET Q
+endstream
+endobj
+58 0 obj
+<< /Type /Page /Parent 59 0 R /MediaBox [0 0 595.0 842.0] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 57 0 R >>
+endobj
+59 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R] /Count 27 >>
+endobj
+60 0 obj
+<< /Type /Catalog /Pages 59 0 R >>
+endobj
+xref
+0 61
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000238 00000 n 
+0000000306 00000 n 
+0000002615 00000 n 
+0000002776 00000 n 
+0000006830 00000 n 
+0000006991 00000 n 
+0000011834 00000 n 
+0000011996 00000 n 
+0000015863 00000 n 
+0000016026 00000 n 
+0000020046 00000 n 
+0000020209 00000 n 
+0000020742 00000 n 
+0000020905 00000 n 
+0000027682 00000 n 
+0000027845 00000 n 
+0000029445 00000 n 
+0000029608 00000 n 
+0000036542 00000 n 
+0000036705 00000 n 
+0000039897 00000 n 
+0000040060 00000 n 
+0000044769 00000 n 
+0000044932 00000 n 
+0000051241 00000 n 
+0000051404 00000 n 
+0000056068 00000 n 
+0000056231 00000 n 
+0000062383 00000 n 
+0000062546 00000 n 
+0000065290 00000 n 
+0000065453 00000 n 
+0000072199 00000 n 
+0000072362 00000 n 
+0000080027 00000 n 
+0000080190 00000 n 
+0000084090 00000 n 
+0000084253 00000 n 
+0000089997 00000 n 
+0000090160 00000 n 
+0000095817 00000 n 
+0000095980 00000 n 
+0000099064 00000 n 
+0000099227 00000 n 
+0000102981 00000 n 
+0000103144 00000 n 
+0000109572 00000 n 
+0000109735 00000 n 
+0000116804 00000 n 
+0000116967 00000 n 
+0000123932 00000 n 
+0000124095 00000 n 
+0000126886 00000 n 
+0000127049 00000 n 
+0000132170 00000 n 
+0000132333 00000 n 
+0000132573 00000 n 
+trailer
+<< /Size 61 /Root 60 0 R >>
+startxref
+132624
+%%EOF

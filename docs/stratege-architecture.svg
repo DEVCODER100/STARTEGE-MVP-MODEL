@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#064b39"/></marker></defs>
+<rect width="1600" height="1000" fill="#fbfaf6"/>
+<rect x="0" y="0" width="1600" height="115" fill="#064b39"/>
+<text x="64" y="58.0" font-family="Inter,Arial,sans-serif" font-size="20px" font-weight="700" fill="#ffffff" text-anchor="start">STRATEGE / ACTIVE ARCHITECTURE</text>
+<text x="64" y="90.0" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="400" fill="#d9eee5" text-anchor="start">Code-verified 2026-09-09 - text-free image background + deterministic render</text>
+<text x="64" y="154.0" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="700" fill="#706d65" text-anchor="start">BROWSER + APP</text>
+<text x="410" y="154.0" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="700" fill="#706d65" text-anchor="start">MEMORY + ROUTES</text>
+<text x="820" y="154.0" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="700" fill="#706d65" text-anchor="start">AI PROVIDERS</text>
+<text x="1210" y="154.0" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="700" fill="#706d65" text-anchor="start">RENDER + OUTPUT</text>
+<rect x="64" y="210" width="260" height="86" rx="12" fill="#f5f1e8" stroke="#064b39" stroke-width="2"/>
+<text x="194.0" y="259.48" font-family="Inter,Arial,sans-serif" font-size="18px" font-weight="600" fill="#171713" text-anchor="middle">Founder browser</text>
+<rect x="64" y="360" width="260" height="86" rx="12" fill="#e7f4ee" stroke="#064b39" stroke-width="2"/>
+<text x="194.0" y="409.12" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="600" fill="#171713" text-anchor="middle">Next.js pages + React UI</text>
+<rect x="64" y="510" width="260" height="86" rx="12" fill="#e7f4ee" stroke="#064b39" stroke-width="2"/>
+<text x="194.0" y="548.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">API routes</text>
+<text x="194.0" y="569.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">auth + Zod + limits</text>
+<rect x="410" y="205" width="320" height="98" rx="12" fill="#fffaf1" stroke="#c58a4d" stroke-width="2"/>
+<text x="570.0" y="249.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Neon Postgres</text>
+<text x="570.0" y="270.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">brand, chats, assets, outputs</text>
+<rect x="410" y="355" width="320" height="98" rx="12" fill="#fffaf1" stroke="#c58a4d" stroke-width="2"/>
+<text x="570.0" y="399.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">brain.md</text>
+<text x="570.0" y="420.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">static product handbook</text>
+<rect x="410" y="505" width="320" height="98" rx="12" fill="#fffaf1" stroke="#c58a4d" stroke-width="2"/>
+<text x="570.0" y="549.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Brief + render state</text>
+<text x="570.0" y="570.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">pending brief + usage</text>
+<rect x="820" y="205" width="320" height="98" rx="12" fill="#eef1f7" stroke="#556070" stroke-width="2"/>
+<text x="980.0" y="249.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Claude via OpenRouter</text>
+<text x="980.0" y="270.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Sonnet 4.5 + Haiku 4.5</text>
+<rect x="820" y="355" width="320" height="98" rx="12" fill="#eef1f7" stroke="#556070" stroke-width="2"/>
+<text x="980.0" y="399.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Ideogram 4.0 Turbo</text>
+<text x="980.0" y="420.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">generate / remix</text>
+<rect x="820" y="505" width="320" height="98" rx="12" fill="#eef1f7" stroke="#556070" stroke-width="2"/>
+<text x="980.0" y="549.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Copy, vision, parser,</text>
+<text x="980.0" y="570.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">interpreter, classifier</text>
+<rect x="1210" y="205" width="320" height="98" rx="12" fill="#fff0e8" stroke="#e8793b" stroke-width="2"/>
+<text x="1370.0" y="249.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Sharp + napi canvas</text>
+<text x="1370.0" y="270.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">text / logo / screenshot</text>
+<rect x="1210" y="355" width="320" height="98" rx="12" fill="#fff0e8" stroke="#e8793b" stroke-width="2"/>
+<text x="1370.0" y="399.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Vercel Blob</text>
+<text x="1370.0" y="420.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">or local generated/</text>
+<rect x="1210" y="505" width="320" height="98" rx="12" fill="#e7f4ee" stroke="#064b39" stroke-width="2"/>
+<text x="1370.0" y="549.52" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">JSON response</text>
+<text x="1370.0" y="570.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#171713" text-anchor="middle">Library + chat image</text>
+<path d="M194,296 L194,360" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M194,446 L194,510" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M324,553 L410,254" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M730,254 L820,254" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M730,404 L820,404" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M730,554 L820,554" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1140,404 L1210,254" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1140,404 L1210,404" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1370,303 L1370,355" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1370,453 L1370,505" fill="none" stroke="#064b39" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M730,404 L820,254" fill="none" stroke="#c58a4d" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="64" y="730.0" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="700" fill="#e8793b" text-anchor="start">Important distinction</text>
+<text x="64" y="760.0" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="400" fill="#171713" text-anchor="start">The active ad engine normally asks Ideogram for a text-free background.</text>
+<text x="64" y="787.0" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="400" fill="#171713" text-anchor="start">Sharp/canvas owns copy placement; screenshot ads currently use a flat Sharp field and skip Ideogram.</text>
+<text x="64" y="850.0" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="600" fill="#064b39" text-anchor="start">Memory is relational + prompt-injected, not vector RAG: no embeddings, vector DB, or similarity search.</text>
+</svg>
