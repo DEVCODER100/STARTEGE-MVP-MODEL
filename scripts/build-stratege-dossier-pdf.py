@@ -2,7 +2,7 @@
 """Build the requested Stratège architecture artifacts without third-party packages.
 
 Outputs:
-  docs/stratege-system-dossier.pdf
+  docs/stratege-all-in-one-guide.pdf
   docs/stratege-architecture.svg
   docs/stratege-mind-map.svg
 
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 REPORT = DOCS / "stratege-system-dossier.md"
-PDF_OUT = DOCS / "stratege-system-dossier.pdf"
+PDF_OUT = DOCS / "stratege-all-in-one-guide.pdf"
 ARCH_SVG = DOCS / "stratege-architecture.svg"
 MIND_SVG = DOCS / "stratege-mind-map.svg"
 
@@ -187,8 +187,8 @@ def cover(pdf: PDF) -> None:
     p.rect(0, 560, 595, 282, GREEN, None)
     p.rect(46, 720, 92, 5, ORANGE, None)
     p.text(46, 685, "STRATEGE", 12, "F2", (1, 1, 1))
-    p.text(46, 618, "Complete system", 30, "F2", (1, 1, 1))
-    p.text(46, 578, "dossier", 30, "F3", (1, 1, 1))
+    p.text(46, 618, "Everything in", 30, "F2", (1, 1, 1))
+    p.text(46, 578, "one guide", 30, "F3", (1, 1, 1))
     p.text(46, 520, "Architecture, memory, image models, plan output,", 12, "F1", GREEN)
     p.text(46, 501, "data, security, current status, and next steps.", 12, "F1", GREEN)
 

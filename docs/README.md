@@ -4,7 +4,7 @@ Generated from the checked-out repository on **2026-09-09 UTC**.
 
 ## Deliverables
 
-- **[stratege-system-dossier.pdf](./stratege-system-dossier.pdf)** — the main readable report: product, architecture, RAG/memory truth, image model pipeline, plan/output contracts, routes, data model, security, limits, status, and next plan.
+- **[stratege-all-in-one-guide.pdf](./stratege-all-in-one-guide.pdf)** — the single file to share. It contains the full report, points, architecture graph, mind map, RAG/memory explanation, image model pipeline, plan/output contracts, routes, data model, security, limits, status, and next plan.
 - **[stratege-system-dossier.md](./stratege-system-dossier.md)** — editable source with the full point-by-point explanation.
 - **[stratege-architecture.svg](./stratege-architecture.svg)** — rendered system graph.
 - **[stratege-architecture.mmd](./stratege-architecture.mmd)** — editable Mermaid graph source.
