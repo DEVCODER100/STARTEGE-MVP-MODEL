@@ -8,7 +8,7 @@ const nextConfig = {
   },
   // Native module — keep external so Next doesn't try to bundle the binary.
   experimental: {
-    serverComponentsExternalPackages: ["@napi-rs/canvas"],
+    serverComponentsExternalPackages: ["@napi-rs/canvas", "puppeteer-core"],
   },
   // Ensure the bundled brand font ships with the image routes on Vercel.
   outputFileTracingIncludes: {

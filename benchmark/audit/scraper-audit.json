@@ -1,0 +1,426 @@
+{
+  "Razer": {
+    "url": "razer.com",
+    "ms": 3740,
+    "existingScraper": {
+      "url": "https://razer.com",
+      "brand_name": "Razer",
+      "product": "Cutting-edge technology✅  Excellent engineering✅  Sustainable✅  Shop Razer's catalogue of headsets, laptops and tech gear for gaming, work and leisure.",
+      "description": "Cutting-edge technology✅  Excellent engineering✅  Sustainable✅  Shop Razer's catalogue of headsets, laptops and tech gear for gaming, work and leisure.",
+      "ogImage": "https://assets.razerzone.com/eeimages/banners/razer-logo-facebook-og.png",
+      "headings": [
+        "Explore",
+        "Explore",
+        "Explore",
+        "Explore",
+        "Explore",
+        "Explore"
+      ],
+      "brand_colors": "#44D62C"
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://www.razer.com/",
+        "bytes": 1500000
+      },
+      "cssVars": [
+        "--cx-color-primary: #6BD3FF",
+        "--cx-color-primary-accent: #6BD3FF",
+        "--cx-color-danger-accent: #000000",
+        "--cx-color-success-accent: #000000",
+        "--cx-color-info-accent: #000000",
+        "--cx-color-warning-accent: #000000",
+        "--cx-color-primary: #004CCB",
+        "--cx-color-primary-accent: #004CCB"
+      ],
+      "vividCss": [
+        "#44D62C×117",
+        "#C8323C×28",
+        "#FFC107×18",
+        "#28AADC×17",
+        "#00FF00×8"
+      ],
+      "neutralCss": [
+        "#FFFFFF×158",
+        "#000000×52",
+        "#111111×44"
+      ],
+      "cssFilesFetched": "4/4",
+      "fonts": [
+        "Roboto Condensed",
+        "Inter",
+        "Noto Serif KR",
+        "Roboto",
+        "Open Sans",
+        "Font Awesome 7 Brands"
+      ],
+      "googleFonts": [],
+      "bodyBg": "#000",
+      "sampleImages": [
+        "../assets/images/mega-menu/menu-open.png",
+        "../assets/images/mega-menu/menu-close.png",
+        "//assets2.razerzone.com/images/pnx.assets/c76d4df75e31855b8b639a5ddb256550/advent-calendar-2026_homepage-a-900x1160_en-nocompress.webp"
+      ],
+      "iconLink": "favicon.png",
+      "scriptTags": 36,
+      "htmlTitle": "Razer United States | For Gamers. By Gamers."
+    }
+  },
+  "Nike": {
+    "url": "nike.com",
+    "ms": 2313,
+    "existingScraper": {
+      "url": "https://nike.com",
+      "brand_name": "Nike",
+      "product": "Nike - Official Online Store for Athletic Shoes, Clothing & Sports Gear. Shop the latest Nike products and enjoy free shipping.",
+      "description": "Nike - Official Online Store for Athletic Shoes, Clothing & Sports Gear. Shop the latest Nike products and enjoy free shipping.",
+      "ogImage": "https://prod-assets.nike.in/NIKE/nes-nike-reloaded-svc/static/assets/images/nike-logo-192x192.svg",
+      "headings": [
+        "Nike Official Online Store India",
+        "Featured",
+        "Trending",
+        "Travel Essentials",
+        "Shop by Sport"
+      ],
+      "brand_colors": "#111111"
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://www.nike.in/",
+        "bytes": 797921
+      },
+      "themeColor": "#111111",
+      "cssVars": [],
+      "vividCss": [
+        "#006DFF×8",
+        "#DE3800×4"
+      ],
+      "neutralCss": [
+        "#FFFFFF×44",
+        "#111111×30",
+        "#707072×12"
+      ],
+      "cssFilesFetched": "0/0",
+      "fonts": [
+        "monospace",
+        "Nike TG",
+        "Nike Futura ND",
+        "Nike Futura",
+        "Helvetica Now Text",
+        "Helvetica Now Display Medium"
+      ],
+      "googleFonts": [],
+      "bodyBg": "#FFFFFF",
+      "sampleImages": [
+        "https://images-static.nykaa.com/fashion-images/pub/media/nike-images/nike/P1C_Dweb_2610.png?",
+        "https://images-static.nykaa.com/fashion-images/pub/media/nike-images/HP_P1_Images/DT_Hybrid.png?",
+        "https://images-static.nykaa.com/fashion-images/pub/media/nike-images/nike/P1C_Dweb_2610.png?"
+      ],
+      "iconLink": "https://prod-assets.nike.in/NIKE/nes-nike-reloaded-svc/static/assets/images/nike-swoosh.svg",
+      "scriptTags": 43,
+      "htmlTitle": "Nike. Just Do It. Nike IN"
+    }
+  },
+  "Tanishq": {
+    "url": "tanishq.com",
+    "ms": 343,
+    "existingScraper": {
+      "url": "https://tanishq.com",
+      "brand_name": "Tanishq",
+      "product": "Website connected, but detailed scraping was blocked (HTTP 403).",
+      "description": null,
+      "ogImage": null,
+      "headings": [],
+      "brand_colors": null
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": false,
+        "status": 403,
+        "finalUrl": "https://tanishq.com/",
+        "bytes": 4559
+      },
+      "cssVars": [],
+      "vividCss": [
+        "#62A1D8×4",
+        "#BD2426×4",
+        "#9BCA3E×4",
+        "#2F7BBF×4",
+        "#163959×3"
+      ],
+      "neutralCss": [
+        "#FFFFFF×18",
+        "#404040×8",
+        "#EBEBEB×7"
+      ],
+      "cssFilesFetched": "2/2",
+      "fonts": [
+        "monaco"
+      ],
+      "googleFonts": [],
+      "sampleImages": [],
+      "scriptTags": 3,
+      "htmlTitle": "Attention Required! | Cloudflare"
+    }
+  },
+  "Minimalist": {
+    "url": "beminimalist.co",
+    "ms": 1447,
+    "existingScraper": {
+      "url": "https://beminimalist.co",
+      "brand_name": "Minimalist",
+      "product": "We believe our products should be accessible to all, but we will never compromise on quality, ensuring only the best products reach you. Our products are priced to allow you to test and play with ingredients to build your perfect skincare or haircare routine, for your ever changing needs.",
+      "description": "We believe our products should be accessible to all, but we will never compromise on quality, ensuring only the best products reach you. Our products are priced to allow you to test and play with ingredients to build your perfect skincare or haircare routine, for your ever changing needs.",
+      "ogImage": "http://beminimalist.co/cdn/shop/files/Minimalist-Logo-SVG_f119badc-4189-4d05-afcd-fab925b4a841.svg?height=628&pad_color=fff&v=1704873658&width=1200",
+      "headings": [
+        "Our Best Sellers",
+        "Shop by Category",
+        "Shop by Concerns",
+        "New Launches",
+        "The future of personal care is here",
+        "Company Overview"
+      ],
+      "brand_colors": "#54A5CD"
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://beminimalist.co/",
+        "bytes": 1132281
+      },
+      "cssVars": [
+        "--color-background-main: #FFFFFF",
+        "--color-text-main: #000000",
+        "--color-foreground-main: #FFFFFF",
+        "--color-background-main-alternate: #D9D8D7",
+        "--wizzy-primary: #54A5CD"
+      ],
+      "vividCss": [
+        "#52C057×4",
+        "#E56D6D×4",
+        "#76C7C0×2",
+        "#54A5CD×1",
+        "#FB6900×1"
+      ],
+      "neutralCss": [
+        "#000000×171",
+        "#FFFFFF×152",
+        "#666666×27"
+      ],
+      "cssFilesFetched": "4/4",
+      "fonts": [
+        "DM Sans",
+        "SF Mono",
+        "ProximaNovaRegular",
+        "ProximaNovaRegular !important",
+        "ProximaNovaBold",
+        "ProximaNovaBold !important"
+      ],
+      "googleFonts": [],
+      "sampleImages": [
+        "https://scdn.speedsize.com/56385b25-4e17-4a9a-9bec-c421c18686fb/https://beminimalist.co/cdn/shop/files/Minimalist-Logo-PNG.png?v=1712742891",
+        "https://scdn.speedsize.com/56385b25-4e17-4a9a-9bec-c421c18686fb/https://beminimalist.co/cdn/shop/files/Minimalist-Logo-PNG-Mid.png?v=1712743274",
+        "https://scdn.speedsize.com/56385b25-4e17-4a9a-9bec-c421c18686fb/https://beminimalist.co/cdn/shop/files/Minimalist-Logo-PNG.png?v=1712742891"
+      ],
+      "scriptTags": 203,
+      "htmlTitle": "Minimalist - Honest, Authentic &amp; Affordable Beauty Products"
+    }
+  },
+  "Sleepy Owl": {
+    "url": "sleepyowl.co",
+    "ms": 1650,
+    "existingScraper": {
+      "url": "https://sleepyowl.co",
+      "brand_name": "Sleepy Owl Coffee",
+      "product": "Buy Instant coffee powder in India from the best coffee store. Sleepy Owl is a homegrown Indian Instant Coffee brand that offers flavored Instant Coffee online. Our coffee products include ✓Cold Brew ✓Hot Brew ✓Ready to Drink Cold Brew Bottles ✓Latte ✓Classic Filter Coffee ✓Merchandise. Shop now!",
+      "description": "Buy Instant coffee powder in India from the best coffee store. Sleepy Owl is a homegrown Indian Instant Coffee brand that offers flavored Instant Coffee online. Our coffee products include ✓Cold Brew ✓Hot Brew ✓Ready to Drink Cold Brew Bottles ✓Latte ✓Classic Filter Coffee ✓Merchandise. Shop now!",
+      "ogImage": "http://sleepyowl.co/cdn/shop/files/logo_110x_2x_569f9152-f3b5-4a7f-bc0e-f73df9d3a74c.png?v=1637246476",
+      "headings": [
+        "the strongest coffee we ever made",
+        "Bestsellers",
+        "Bestsellers",
+        "Sleepy Owl: India’s Best Coffee Brand",
+        "Sleepy Owl: India’s Best Coffee Brand",
+        "What Makes Sleepy Owl’s Instant Coffee So Special?"
+      ],
+      "brand_colors": "#1774FF"
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://sleepyowl.co/",
+        "bytes": 926778
+      },
+      "themeColor": "#1774ff",
+      "cssVars": [
+        "--colorBtnPrimary: #1774FF",
+        "--colorBtnPrimaryLight: #4A93FF",
+        "--colorBtnPrimaryDim: #0065FC",
+        "--colorBtnPrimaryText: #FFFFFF"
+      ],
+      "vividCss": [
+        "#1774FF×21",
+        "#083386×13",
+        "#593E6F×12",
+        "#4D190E×12",
+        "#3C254F×7"
+      ],
+      "neutralCss": [
+        "#FFFFFF×136",
+        "#000000×45",
+        "#252427×40"
+      ],
+      "cssFilesFetched": "4/4",
+      "fonts": [
+        "Rubik",
+        "SantEliaScriptAlt",
+        "Knockout",
+        "Moret",
+        "santelia_scriptbold_dmo",
+        "fenomensans-black"
+      ],
+      "googleFonts": [],
+      "sampleImages": [
+        "//sleepyowl.co/cdn/shop/files/logo_107a2c0c-7f30-46ef-b852-05b27807f310_110x.png?v=1629351406",
+        "//sleepyowl.co/cdn/shop/files/logo_107a2c0c-7f30-46ef-b852-05b27807f310_90x.png?v=1629351406",
+        "//sleepyowl.co/cdn/shop/files/white_logo-min_110x.png?v=1653583605"
+      ],
+      "scriptTags": 81,
+      "htmlTitle": "Buy Premium Instant Coffee Powder Online | 100% Arabica | Sleepy Owl\n&ndash; Sleepy Owl Co"
+    }
+  },
+  "Wakefit": {
+    "url": "wakefit.co",
+    "ms": 523,
+    "existingScraper": {
+      "url": "https://wakefit.co",
+      "brand_name": "Wakefit",
+      "product": "Website connected, but detailed scraping was blocked (HTTP 403).",
+      "description": null,
+      "ogImage": null,
+      "headings": [],
+      "brand_colors": null
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": false,
+        "status": 403,
+        "finalUrl": "https://www.wakefit.co/",
+        "bytes": 5671
+      },
+      "cssVars": [],
+      "vividCss": [],
+      "neutralCss": [
+        "#313131×1"
+      ],
+      "cssFilesFetched": "0/0",
+      "fonts": [],
+      "googleFonts": [],
+      "sampleImages": [],
+      "scriptTags": 1,
+      "htmlTitle": "Just a moment..."
+    }
+  },
+  "PhysicsWallah": {
+    "url": "physicswallah.com",
+    "ms": 408,
+    "existingScraper": {
+      "url": "https://physicswallah.com",
+      "brand_name": "Physicswallah",
+      "product": "Website connected, but detailed scraping was blocked (no metadata found).",
+      "description": null,
+      "ogImage": null,
+      "headings": [],
+      "brand_colors": null
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://physicswallah.com/",
+        "bytes": 114
+      },
+      "cssVars": [],
+      "vividCss": [],
+      "neutralCss": [],
+      "cssFilesFetched": "0/0",
+      "fonts": [],
+      "googleFonts": [],
+      "sampleImages": [],
+      "scriptTags": 1
+    }
+  },
+  "Royal Enfield": {
+    "url": "royalenfield.com",
+    "ms": 1457,
+    "existingScraper": {
+      "url": "https://royalenfield.com",
+      "brand_name": "Royal Enfield India",
+      "product": "Official site of Royal Enfield bikes in India. Check out new Royal Enfield roadster, adventure, cruiser motorcycle models in India. Book your Test Ride now!",
+      "description": "Official site of Royal Enfield bikes in India. Check out new Royal Enfield roadster, adventure, cruiser motorcycle models in India. Book your Test Ride now!",
+      "ogImage": "/content/dam/royal-enfield/royal-enfield-logo.jpg",
+      "headings": [
+        "Motorcycles",
+        "Motorcycle Categories",
+        "Shop",
+        "Personalise Your Ride",
+        "Explore Accessories",
+        "Riding Gear"
+      ],
+      "brand_colors": "#DAAA00"
+    },
+    "extendedProbe": {
+      "fetch": {
+        "ok": true,
+        "status": 200,
+        "finalUrl": "https://www.royalenfield.com/in/en/home/",
+        "bytes": 374426
+      },
+      "cssVars": [
+        "--f-button-color: #374151",
+        "--f-button-bg: #F8F8F8",
+        "--f-button-hover-bg: #E0E0E0",
+        "--f-button-active-bg: #D0D0D0",
+        "--f-button-color: #FFFFFF",
+        "--f-button-hover-color: #FFFFFF",
+        "--f-button-outline-color: #000000"
+      ],
+      "vividCss": [
+        "#DA291C×21",
+        "#DAAA00×8",
+        "#FD5050×4",
+        "#584E2A×2",
+        "#E5C34D×2"
+      ],
+      "neutralCss": [
+        "#FFFFFF×120",
+        "#000000×42",
+        "#181818×31"
+      ],
+      "cssFilesFetched": "4/4",
+      "fonts": [
+        "GuardianSansXCond Bold",
+        "GuardianSansXCond Semibold",
+        "GuardianSansXCond Medium",
+        "GuardianSansXCond Regular",
+        "Montserrat Light",
+        "Montserrat Regular"
+      ],
+      "googleFonts": [],
+      "sampleImages": [
+        "/content/dam/RE-Platform-Revamp/re-revamp-commons/logo.webp",
+        "/content/dam/royal-enfield-revamp/header/new/shop/webp/accessories/configurator.webp",
+        "/content/dam/royal-enfield-revamp/header/shop/accessories/catalogue-accessories.webp"
+      ],
+      "iconLink": "/content/dam/re-platform-images/favicon/favicon-16x16.png",
+      "scriptTags": 29,
+      "htmlTitle": "Royal Enfield India | Roadster, Cruiser &amp; Adventure Bikes"
+    }
+  }
+}

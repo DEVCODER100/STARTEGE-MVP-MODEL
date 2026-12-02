@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS brand_profiles (
   role                 text,
   industry             text,
   logo_url             text,
+  visual_dna           jsonb,
+  visual_dna_confirmed_at timestamptz,
   onboarding_complete  boolean NOT NULL DEFAULT false,
   created_at           timestamptz NOT NULL DEFAULT now()
 );

@@ -1,0 +1,21 @@
+=== keyboard (preset poster_diagonal, zone 0.25)
+A bold, premium, full-canvas vertical social-media advertisement poster for gaming keyboards, headsets and tech gear.
+Massive bold ultra-condensed heavy grotesk sans-serif headline at the top reading "UNLEASH YOUR EDGE" (may break into two lines).
+Smaller subheadline directly below reading "Next-gen gaming gear. Built to dominate.".
+a black RGB mechanical gaming keyboard shown large and photorealistic in the middle-lower part of the poster, 3D octane render, dramatic studio lighting, fully above the empty bottom zone.
+Keep the bottom 25% of the canvas a calm, empty, plain-background zone: NO text, NO buttons, NO icons, NO objects, NO logos, NO shapes there — only the smooth background continuing underneath the product.
+Render NO other text anywhere: no bullet lists, no checklists, no buttons, no prices, no badges, no logos, no wordmarks, no small print.
+clean gradient background in #1E6B12 and #3DD62A, with a subtle bold diagonal light streak. High-contrast, premium, magazine-grade, crisp typography, social-media ready, ready to post. All text stays within 5% padding from every canvas edge. No text touches or crosses edges.
+
+keyboard: accent #5BEB1E, text #FFFFFF, dropped/fit notes: ["dropped bullet3 (did not fit the empty zone at minimum size)"]
+
+=== headset (preset centered_spotlight, zone 0.3)
+A bold, premium, full-canvas vertical social-media advertisement poster for gaming keyboards, headsets and tech gear.
+Massive bold bold geometric sans-serif headline at the top reading "ENGINEERED FOR VICTORY" (may break into two lines).
+Smaller subheadline directly below reading "Pro-grade gear. Sustainably built. Ready to dominate.".
+a black over-ear gaming headset with a green logo on the ear cup shown large and photorealistic in the middle-lower part of the poster, 3D octane render, dramatic studio lighting, fully above the empty bottom zone.
+Keep the bottom 30% of the canvas a calm, empty, plain-background zone: NO text, NO buttons, NO icons, NO objects, NO logos, NO shapes there — only the smooth background continuing underneath the product.
+Render NO other text anywhere: no bullet lists, no checklists, no buttons, no prices, no badges, no logos, no wordmarks, no small print.
+clean gradient background in #0B3A12 and #4CC72B, with a subtle bold diagonal light streak. High-contrast, premium, magazine-grade, crisp typography, social-media ready, ready to post. All text stays within 5% padding from every canvas edge. No text touches or crosses edges.
+
+headset: accent #29E02B, text #FFFFFF, dropped/fit notes: ["dropped bullet3 (did not fit the empty zone at minimum size)"]

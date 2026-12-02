@@ -1,0 +1,14 @@
+{
+  "runs": 18,
+  "ideogramCalls": 40,
+  "visionCalls": 40,
+  "estCostUsd": 1.86,
+  "halted": true,
+  "presetDistribution": {
+    "sale_duotone": 4,
+    "dark_studio_glow": 3,
+    "poster_diagonal": 1,
+    "neon_gaming": 6,
+    "centered_spotlight": 2
+  }
+}

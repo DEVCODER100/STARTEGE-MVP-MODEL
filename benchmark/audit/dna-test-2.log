@@ -1,0 +1,79 @@
+Razer                      scrape ok          primary #44D62C ΔE 0 lod dark cat tech_gaming PASS 7170ms 
+Razer                      render ok          primary #44D62C ΔE 0 lod dark cat tech_gaming PASS 17087ms 
+Razer                      logo   ok          primary #44D62C ΔE 0 lod - cat - PASS 153ms logo file https://assets2.razerzone.com/images/phoenix/razer-ths-logo.
+Razer                      chips  ok          primary #00C2FF ΔE 55.2 lod dark cat tech_gaming FAIL 0ms chips {"look":"dark","vibe":"bold","category":"tech_gaming"}
+Nike                       scrape ok          primary #006DFF ΔE 44.4 lod light cat sports_fitness FAIL 6327ms 
+Nike                       render ok          primary #006DFF ΔE 44.4 lod light cat sports_fitness FAIL 21078ms 
+Nike                       logo   ok          primary #111111 ΔE 0 lod - cat - PASS 66ms logo file https://prod-assets.nike.in/NIKE/nes-nike-reloaded-svc/stati
+Nike                       chips  ok          primary #FF4D1A ΔE 51.9 lod light cat sports_fitness FAIL 0ms chips {"look":"light","vibe":"bold","category":"sports_fitness"}
+Tanishq                    scrape blocked     primary - ΔE - lod - cat - FAIL 341ms the site refused automated reading (HTTP 403)
+Tanishq                    render blocked     primary - ΔE - lod - cat - FAIL 164ms the site refused automated reading (HTTP 403)
+Tanishq                    logo   n/a         primary - ΔE - lod - cat - FAIL 0ms no logo found (site unreadable)
+Tanishq                    chips  ok          primary #D4AF37 ΔE 20.8 lod light cat jewellery_luxury FAIL 0ms chips {"look":"light","vibe":"premium","category":"jewellery_luxury"}
+Minimalist                 scrape ok          primary #000000 ΔE 0 lod light cat skincare_beauty PASS 4663ms 
+Minimalist                 render ok          primary #000000 ΔE 0 lod light cat skincare_beauty PASS 17833ms 
+Minimalist                 logo   ok          primary #000000 ΔE 0 lod - cat - PASS 162ms logo file https://cdn.shopify.com/s/files/1/0410/9608/5665/files/Minim
+Minimalist                 chips  ok          primary #C98B8B ΔE 23.7 lod light cat skincare_beauty FAIL 0ms chips {"look":"light","vibe":"minimal","category":"skincare_beauty"}
+Sleepy Owl                 scrape ok          primary #000000 ΔE 25 lod light cat food_cafe FAIL 4411ms 
+Sleepy Owl                 render ok          primary #000000 ΔE 25 lod light cat food_cafe FAIL 29745ms 
+Sleepy Owl                 logo   ok          primary #252427 ΔE 21.9 lod - cat - FAIL 328ms logo file https://cdn.shopify.com/s/files/1/1308/0907/files/logo_107a2
+Sleepy Owl                 chips  ok          primary #B5651D ΔE 22.6 lod light cat food_cafe FAIL 0ms chips {"look":"light","vibe":"warm","category":"food_cafe"}
+Wakefit                    scrape blocked     primary - ΔE - lod - cat - FAIL 754ms the site refused automated reading (HTTP 403)
+Wakefit                    render blocked     primary - ΔE - lod - cat - FAIL 466ms the site refused automated reading (HTTP 403)
+Wakefit                    logo   n/a         primary - ΔE - lod - cat - FAIL 0ms no logo found (site unreadable)
+Wakefit                    chips  ok          primary #A67B5B ΔE 50.3 lod light cat home_textile FAIL 0ms chips {"look":"light","vibe":"warm","category":"home_textile"}
+PhysicsWallah              scrape empty       primary - ΔE - lod - cat - FAIL 456ms This page is built in the browser and returned no readable content in static mod
+PhysicsWallah              render blocked     primary - ΔE - lod - cat - FAIL 1404ms the site refused automated reading (HTTP 403)
+PhysicsWallah              logo   n/a         primary - ΔE - lod - cat - FAIL 0ms no logo found (site unreadable)
+PhysicsWallah              chips  ok          primary #4F46E5 ΔE 1.5 lod light cat education_services PASS 0ms chips {"look":"light","vibe":"playful","category":"education_services"}
+Royal Enfield              scrape ok          primary #DA291C ΔE 41.6 lod light✗ cat vehicles_outdoor FAIL 4715ms 
+Royal Enfield              render ok          primary #DA291C ΔE 41.6 lod light✗ cat vehicles_outdoor FAIL 14159ms 
+Royal Enfield              logo   ok          primary #DA291C ΔE 41.6 lod - cat - FAIL 62ms logo file https://www.royalenfield.com/content/dam/royal-enfield/india
+Royal Enfield              chips  ok          primary #C8572B ΔE 33.6 lod dark cat vehicles_outdoor FAIL 0ms chips {"look":"dark","vibe":"bold","category":"vehicles_outdoor"}
+Tanishq (tanishq.co.in)    scrape blocked     primary - ΔE - lod - cat - FAIL 793ms the site refused automated reading (HTTP 403)
+Tanishq (tanishq.co.in)    render blocked     primary - ΔE - lod - cat - FAIL 450ms the site refused automated reading (HTTP 403)
+Tanishq (tanishq.co.in)    logo   n/a         primary - ΔE - lod - cat - FAIL 0ms no logo found (site unreadable)
+Tanishq (tanishq.co.in)    chips  ok          primary #D4AF37 ΔE 20.8 lod light cat jewellery_luxury FAIL 0ms chips {"look":"light","vibe":"premium","category":"jewellery_luxury"}
+PhysicsWallah (pw.live)    scrape ok          primary #E31B4D ΔE 37.8 lod light cat education_services FAIL 4389ms 
+PhysicsWallah (pw.live)    render ok          primary #E31B4D ΔE 37.8 lod light cat education_services FAIL 19004ms 
+PhysicsWallah (pw.live)    logo   ok          primary #000000 ΔE 40.6 lod - cat - FAIL 191ms logo file https://static.pw.live/5eb393ee95fab7468a79d189/GLOBAL_CMS/f
+PhysicsWallah (pw.live)    chips  ok          primary #4F46E5 ΔE 1.5 lod light cat education_services PASS 0ms chips {"look":"light","vibe":"playful","category":"education_services"}
+
+
+**All brands with truth**
+
+| Source | Attempted | Readable | Pass | Pass rate (of attempted) | Pass rate (of readable) | Mean primary ΔE (readable) | Category correct | Light/dark correct | Font class correct | Avg time | Claude calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| scrape | 8 | 5 | 2 | 25% (2/8) | 40% (2/5) | 22.2 | 100% (5/5) | 80% (4/5) | 60% (3/5) | 3605ms | 5 |
+| render | 8 | 5 | 2 | 25% (2/8) | 40% (2/5) | 22.2 | 100% (5/5) | 80% (4/5) | 60% (3/5) | 12742ms | 5 |
+| logo | 8 | 5 | 3 | 38% (3/8) | 60% (3/5) | 12.7 | n/a | n/a | n/a | 96ms | 0 |
+| chips (colour only — category/look are scripted from truth) | 8 | 8 | 1 | 13% (1/8) | 13% (1/8) | 32.5 | 100% (8/8) | 100% (8/8) | 40% (2/5) | 0ms | 0 |
+
+**All brands with truth — alternate domains**
+
+| Source | Attempted | Readable | Pass | Pass rate (of attempted) | Pass rate (of readable) | Mean primary ΔE (readable) | Category correct | Light/dark correct | Font class correct | Avg time | Claude calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| scrape | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 37.8 | 100% (1/1) | 100% (1/1) | n/a | 2591ms | 1 |
+| render | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 37.8 | 100% (1/1) | 100% (1/1) | n/a | 9727ms | 1 |
+| logo | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 40.6 | n/a | n/a | n/a | 96ms | 0 |
+| chips (colour only — category/look are scripted from truth) | 2 | 2 | 1 | 50% (1/2) | 50% (1/2) | 11.2 | 100% (2/2) | 100% (2/2) | n/a | 0ms | 0 |
+
+**Excluding brands whose truth is ambiguous (Sleepy Owl, Royal Enfield)**
+
+| Source | Attempted | Readable | Pass | Pass rate (of attempted) | Pass rate (of readable) | Mean primary ΔE (readable) | Category correct | Light/dark correct | Font class correct | Avg time | Claude calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| scrape | 6 | 3 | 2 | 33% (2/6) | 67% (2/3) | 14.8 | 100% (3/3) | 100% (3/3) | 67% (2/3) | 3285ms | 3 |
+| render | 6 | 3 | 2 | 33% (2/6) | 67% (2/3) | 14.8 | 100% (3/3) | 100% (3/3) | 67% (2/3) | 9672ms | 3 |
+| logo | 6 | 3 | 3 | 50% (3/6) | 100% (3/3) | 0.0 | n/a | n/a | n/a | 64ms | 0 |
+| chips (colour only — category/look are scripted from truth) | 6 | 6 | 1 | 17% (1/6) | 17% (1/6) | 33.9 | 100% (6/6) | 100% (6/6) | 67% (2/3) | 0ms | 0 |
+
+**Excluding brands whose truth is ambiguous (Sleepy Owl, Royal Enfield) — alternate domains**
+
+| Source | Attempted | Readable | Pass | Pass rate (of attempted) | Pass rate (of readable) | Mean primary ΔE (readable) | Category correct | Light/dark correct | Font class correct | Avg time | Claude calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| scrape | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 37.8 | 100% (1/1) | 100% (1/1) | n/a | 2591ms | 1 |
+| render | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 37.8 | 100% (1/1) | 100% (1/1) | n/a | 9727ms | 1 |
+| logo | 2 | 1 | 0 | 0% (0/2) | 0% (0/1) | 40.6 | n/a | n/a | n/a | 96ms | 0 |
+| chips (colour only — category/look are scripted from truth) | 2 | 2 | 1 | 50% (1/2) | 50% (1/2) | 11.2 | 100% (2/2) | 100% (2/2) | n/a | 0ms | 0 |
+
+Ideogram calls: 0

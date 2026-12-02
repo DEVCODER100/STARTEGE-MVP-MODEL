@@ -12,12 +12,31 @@ import { stripChecks } from "./resolved-brief";
 // screenshot path never regresses.
 
 let fontReady = false;
+let hasDisplayFace = false; // true once a heavy Fraunces (Black/ExtraBold) is registered
 function ensureFont(): void {
   if (fontReady) return;
-  try {
-    GlobalFonts.registerFromPath(path.join(process.cwd(), "fonts", "Fraunces.ttf"), "Fraunces");
-  } catch {
-    /* fall back to a generic serif if the file isn't found */
+  const reg = (file: string, family: string): boolean => {
+    try {
+      GlobalFonts.registerFromPath(path.join(process.cwd(), "fonts", file), family);
+      return true;
+    } catch {
+      return false; // file absent → silent fall-back to a generic serif
+    }
+  };
+  // Body / default face.
+  reg("Fraunces.ttf", "Fraunces");
+  // Heavy DISPLAY face for the HERO_TYPE headline (spec: extra-bold). @napi-rs/canvas
+  // does NOT synthesize faux-bold, so weight 800 only renders heavy when a real
+  // heavy TTF is registered. Register it under its OWN family ("Fraunces Display")
+  // and route headlines to it via familyFor() — so a single-weight body font can
+  // never quietly flatten the headline back to mid-weight. First file that exists
+  // wins; if none are present we fall back to the body face (still correct, just
+  // not as heavy — flagged in the Phase-2 report).
+  for (const f of ["Fraunces-Black.ttf", "Fraunces-ExtraBold.ttf", "Fraunces-Bold.ttf"]) {
+    if (reg(f, "Fraunces Display")) {
+      hasDisplayFace = true;
+      break;
+    }
   }
   fontReady = true;
 }
@@ -45,6 +64,14 @@ export interface SplitTextOptions {
 type Ctx = import("@napi-rs/canvas").SKRSContext2D;
 
 const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
+const DISPLAY = "'Fraunces Display', Fraunces, Georgia, 'Times New Roman', serif";
+
+// Headlines at weight ≥700 use the heavy DISPLAY face when one was registered;
+// everything else (subhead, checklist, CTA, and headlines on lighter archetypes)
+// stays on the body SERIF. Guarantees HERO_TYPE reads as extra-bold.
+function familyFor(weight: number): string {
+  return weight >= 700 && hasDisplayFace ? DISPLAY : SERIF;
+}
 
 // ── color helpers ────────────────────────────────────────────────────────────
 function rgbOf(hex: string): [number, number, number] {
@@ -151,8 +178,15 @@ function widest(ctx: Ctx, lines: string[], font: string): number {
   return lines.reduce((m, l) => Math.max(m, ctx.measureText(l).width), 0);
 }
 
-// Size the headline. "fill" grows UP to the cap so the longest line fills the
-// column (the HERO_TYPE display look); "fixed" uses the cap but shrinks to fit.
+// Size the headline.
+//  • "fixed"  → start at the scaleFrac cap and shrink until it fits the column.
+//  • "fill"   → GROW the type so the longest line spans the column (the HERO_TYPE
+//    display look). The bug this replaces: the old loop was capped at
+//    scaleFrac*refDim, so a short headline like "LEVEL UP" returned the cap the
+//    moment it fit — landing far below the column width instead of filling it.
+//    Now "fill" searches up to a generous ceiling and keeps the largest size whose
+//    widest line still sits inside the column (colW = archetype block width, ≈0.88·W
+//    for HERO_TYPE → naturally within the 85–92% canvas-width band) at ≤ maxLines.
 function sizeHeadline(
   ctx: Ctx,
   text: string,
@@ -160,10 +194,16 @@ function sizeHeadline(
   colW: number,
   refDim: number
 ): { size: number; lines: string[] } {
-  const cap = Math.round(cfg.scaleFrac * refDim);
-  const font = (px: number) => `${cfg.weight} ${px}px ${SERIF}`;
+  const family = familyFor(cfg.weight);
+  const font = (px: number) => `${cfg.weight} ${px}px ${family}`;
   const floor = Math.round(refDim * 0.03);
-  for (let px = cap; px >= floor; px -= 2) {
+  // "fill" ignores the scaleFrac cap and reaches for the column edge; "fixed"
+  // treats scaleFrac as the ceiling and only shrinks.
+  const ceil =
+    cfg.fit === "fill"
+      ? Math.round(refDim * 0.72) // generous display ceiling; colW/maxLines bound it
+      : Math.round(cfg.scaleFrac * refDim);
+  for (let px = ceil; px >= floor; px -= 2) {
     const lines = wrap(ctx, text, font(px), colW);
     if (lines.length <= cfg.maxLines && widest(ctx, lines, font(px)) <= colW) {
       return { size: px, lines };
@@ -174,7 +214,9 @@ function sizeHeadline(
 
 // A white silhouette of the logo (for dark slots). Draws the logo into an
 // offscreen canvas, then "source-in" fills it white — keeps the shape, drops the
-// colour. Assumes a transparent-PNG logo (the common case).
+// colour. ONLY valid for a logo with real transparency: on a flat/opaque logo
+// every pixel is opaque, so source-in fills the ENTIRE box white → the blank
+// white rectangle bug. Callers must gate this behind logoHasAlpha().
 function whiteLogo(logoImg: import("@napi-rs/canvas").Image, w: number, h: number) {
   const off = createCanvas(w, h);
   const octx = off.getContext("2d");
@@ -183,6 +225,30 @@ function whiteLogo(logoImg: import("@napi-rs/canvas").Image, w: number, h: numbe
   octx.fillStyle = "#FFFFFF";
   octx.fillRect(0, 0, w, h);
   return off;
+}
+
+// Does the logo carry meaningful transparency (a shaped/cut-out PNG) rather than
+// being a flat rectangle (opaque PNG/JPG)? We sample the alpha channel; if a real
+// share of pixels are see-through the shape is genuine and can be silhouetted.
+// A flat logo returns false → we NEVER white-fill it (that produced the white box).
+function logoHasAlpha(logoImg: import("@napi-rs/canvas").Image, w: number, h: number): boolean {
+  try {
+    const off = createCanvas(w, h);
+    const octx = off.getContext("2d");
+    octx.drawImage(logoImg, 0, 0, w, h);
+    const data = octx.getImageData(0, 0, w, h).data;
+    const total = w * h;
+    const stride = Math.max(1, Math.floor(total / 4000));
+    let transparent = 0;
+    let n = 0;
+    for (let i = 0; i < total; i += stride) {
+      if (data[i * 4 + 3] < 240) transparent++;
+      n++;
+    }
+    return n > 0 && transparent / n > 0.06; // >6% see-through → a real cut-out logo
+  } catch {
+    return false; // if we can't tell, treat as flat → draw original, never a white box
+  }
 }
 
 // Draw a small check icon at (x, midY), sized to `s`. Icon-only — the strings
@@ -229,7 +295,7 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
   // ── size everything ──────────────────────────────────────────────────────
   const head = applyCase(opts.headline, cfg.headline.case);
   const { size: hSize, lines: hLines } = sizeHeadline(ctx, head, cfg.headline, colW, refDim);
-  const hFont = `${cfg.headline.weight} ${hSize}px ${SERIF}`;
+  const hFont = `${cfg.headline.weight} ${hSize}px ${familyFor(cfg.headline.weight)}`;
   const hLineH = Math.round(hSize * cfg.headline.lineHeight);
 
   const sSize = cfg.subhead ? Math.round(cfg.subhead.scaleFrac * refDim) : 0;
@@ -390,20 +456,26 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
 
       // Sample the slot region on the COMPOSITED bg, before drawing the logo.
       const slotLum = zoneLuminance(ctx, lx, ly, logoW, logoH, W, H);
-      const dark = slotLum === null || slotLum < 0.5; // dark slot → white logo
-      // Ambiguous mid-tone → a SOFT feathered scrim (never a hard card/box).
-      if (slotLum !== null && slotLum >= 0.42 && slotLum <= 0.6) {
-        drawScrim(
-          ctx,
-          lx + logoW / 2,
-          ly + logoH / 2,
-          Math.max(logoW, logoH) * 0.95,
-          dark,
-          0.28
-        );
+      const dark = slotLum === null || slotLum < 0.5; // dark slot → needs a light logo
+      const shaped = logoHasAlpha(logoImg, logoW, logoH);
+
+      if (shaped) {
+        // A real cut-out logo: silhouette to white on dark slots, keep the
+        // original on light slots. Ambiguous mid-tone → a SOFT feathered scrim.
+        if (slotLum !== null && slotLum >= 0.42 && slotLum <= 0.6) {
+          drawScrim(ctx, lx + logoW / 2, ly + logoH / 2, Math.max(logoW, logoH) * 0.95, dark, 0.28);
+        }
+        if (dark) ctx.drawImage(whiteLogo(logoImg, logoW, logoH), lx, ly, logoW, logoH);
+        else ctx.drawImage(logoImg, lx, ly, logoW, logoH);
+      } else {
+        // A flat/opaque logo: NEVER silhouette (that is the white-rectangle bug).
+        // Draw it as-is; if the slot is dark or muddy, lay a SOFT feathered light
+        // pad behind it (a scrim dot, never a hard card) so it stays legible.
+        if (dark || (slotLum !== null && slotLum <= 0.6)) {
+          drawScrim(ctx, lx + logoW / 2, ly + logoH / 2, Math.max(logoW, logoH) * 1.05, false, 0.5);
+        }
+        ctx.drawImage(logoImg, lx, ly, logoW, logoH);
       }
-      if (dark) ctx.drawImage(whiteLogo(logoImg, logoW, logoH), lx, ly, logoW, logoH);
-      else ctx.drawImage(logoImg, lx, ly, logoW, logoH);
     } catch {
       /* logo drawing is best-effort */
     }

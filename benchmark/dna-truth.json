@@ -1,0 +1,132 @@
+{
+  "_note": "PROVISIONAL ground truth. Colours were measured from screenshots of each live homepage taken 2026-12-02 (dominant brand colours, not photo colours) and cross-checked against what I know of the brands. signed_off=false everywhere: please confirm or correct the hexes from each brand's own guidelines. `chips` = what a founder would tap in the two-quick-questions path.",
+  "brands": {
+    "Razer": {
+      "colors": [
+        "#44D62C",
+        "#000000"
+      ],
+      "lod": "dark",
+      "category": "tech_gaming",
+      "font": "extended-tech",
+      "chips": {
+        "look": "dark",
+        "vibe": "bold",
+        "category": "tech_gaming"
+      },
+      "observed": "black site, neon green (#3FC329 measured)",
+      "signed_off": false
+    },
+    "Nike": {
+      "colors": [
+        "#111111"
+      ],
+      "lod": "light",
+      "category": "sports_fitness",
+      "font": "condensed-heavy",
+      "chips": {
+        "look": "light",
+        "vibe": "bold",
+        "category": "sports_fitness"
+      },
+      "observed": "black/white, no brand hue on the page",
+      "signed_off": false
+    },
+    "Tanishq": {
+      "colors": [
+        "#7C1719",
+        "#F6E6C7"
+      ],
+      "lod": "light",
+      "category": "jewellery_luxury",
+      "font": null,
+      "chips": {
+        "look": "light",
+        "vibe": "premium",
+        "category": "jewellery_luxury"
+      },
+      "observed": "cream/gold page, maroon buttons (#7C1719, cream #F6E6C7 measured)",
+      "signed_off": false
+    },
+    "Minimalist": {
+      "colors": [
+        "#000000",
+        "#FC6902"
+      ],
+      "lod": "light",
+      "category": "skincare_beauty",
+      "font": "geometric-sans",
+      "chips": {
+        "look": "light",
+        "vibe": "minimal",
+        "category": "skincare_beauty"
+      },
+      "observed": "white page, black wordmark, orange promo banner (#FC6902 measured)",
+      "signed_off": false
+    },
+    "Sleepy Owl": {
+      "colors": [
+        "#571913",
+        "#FA2734"
+      ],
+      "lod": "light",
+      "category": "food_cafe",
+      "font": "condensed-heavy",
+      "chips": {
+        "look": "light",
+        "vibe": "warm",
+        "category": "food_cafe"
+      },
+      "observed": "white page, dark-red hero (#571913), red (#FA2734)",
+      "signed_off": false,
+      "ambiguous": "campaign-dependent: the black owl logo, a blue UI accent and a dark-red hero all appear on the site"
+    },
+    "Wakefit": {
+      "colors": [
+        "#5503B4"
+      ],
+      "lod": "light",
+      "category": "home_textile",
+      "font": null,
+      "chips": {
+        "look": "light",
+        "vibe": "warm",
+        "category": "home_textile"
+      },
+      "observed": "violet header/bands (#5503B4 measured), white + peach",
+      "signed_off": false
+    },
+    "PhysicsWallah": {
+      "colors": [
+        "#5646DA"
+      ],
+      "lod": "light",
+      "category": "education_services",
+      "font": null,
+      "chips": {
+        "look": "light",
+        "vibe": "playful",
+        "category": "education_services"
+      },
+      "observed": "white page, indigo CTA (#5646DA measured)",
+      "signed_off": false
+    },
+    "Royal Enfield": {
+      "colors": [
+        "#181818",
+        "#DAAA00"
+      ],
+      "lod": "dark",
+      "category": "vehicles_outdoor",
+      "font": "condensed-heavy",
+      "chips": {
+        "look": "dark",
+        "vibe": "bold",
+        "category": "vehicles_outdoor"
+      },
+      "observed": "charcoal/dark site with gold accents (screenshot was covered by a cookie banner — least certain)",
+      "signed_off": false,
+      "ambiguous": "screenshot was covered by a cookie banner; real page background and primary not confirmed"
+    }
+  }
+}

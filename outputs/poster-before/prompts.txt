@@ -1,0 +1,25 @@
+=== razer-keyboard.jpg
+A bold, premium, full-canvas vertical social-media advertisement poster for gaming keyboards, headsets and tech gear.
+Massive bold bold geometric sans-serif headline at the top reading "UNLEASH YOUR EDGE" (may break into two lines).
+Smaller subheadline directly below reading "Next-gen gaming gear. Built to dominate.".
+A vertical checklist of 3 short items, each preceded by a small filled circular check badge in #3DD62A, reading:
+"✓ Cutting-edge technology"
+"✓ Excellent engineering"
+"✓ Sustainable"
+a black RGB mechanical gaming keyboard shown large and photorealistic in the lower portion of the poster, 3D octane render, dramatic studio lighting.
+A solid rounded pill CTA button near the bottom reading "Shop Now".
+A small "Razer" brand wordmark logo in a bottom corner.
+clean gradient background in #1E6B12 and #3DD62A, with a subtle bold diagonal light streak. High-contrast, premium, magazine-grade, crisp typography, social-media ready, ready to post. All text stays within 5% padding from every canvas edge. No text touches or crosses edges.
+
+=== razer-headset.jpg
+A bold, premium, full-canvas vertical social-media advertisement poster for gaming keyboards, headsets and tech gear.
+Massive bold bold condensed sans-serif headline at the top reading "ENGINEERED FOR VICTORY" (may break into two lines).
+Smaller subheadline directly below reading "Pro-grade gear. Sustainably built. Ready to dominate.".
+A vertical checklist of 3 short items, each preceded by a small filled circular check badge in #4CC72B, reading:
+"✓ Cutting-edge technology"
+"✓ Excellent engineering"
+"✓ Sustainable"
+a black over-ear gaming headset with a green logo on the ear cup shown large and photorealistic in the lower portion of the poster, 3D octane render, dramatic studio lighting.
+A solid rounded pill CTA button near the bottom reading "Explore Razer".
+A small "Razer" brand wordmark logo in a bottom corner.
+clean gradient background in #0B3A12 and #4CC72B, with a subtle bold diagonal light streak. High-contrast, premium, magazine-grade, crisp typography, social-media ready, ready to post. All text stays within 5% padding from every canvas edge. No text touches or crosses edges.

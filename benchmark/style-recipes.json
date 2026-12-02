@@ -1,0 +1,104 @@
+{
+  "_note": "Measured by eye from the 1280x1600 (4:5) benchmark JPEGs. All positions are % of canvas width (x) / height (y). Font names are the closest visual match, not confirmed (Ideogram chose them).",
+  "canvas": { "w": 1280, "h": 1600, "aspect": "4:5" },
+  "recipes": [
+    {
+      "file": "1000057643.jpg",
+      "name": "dark_studio_glow",
+      "product": "mechanical keyboard, tilted 3D, floating",
+      "layout": {
+        "headline": { "x": [7, 55], "y": [22, 39], "align": "left", "lines": 2 },
+        "subhead": { "x": [7, 47], "y": [42, 44] },
+        "cta": { "x": [7, 26], "y": [76, 80.5] },
+        "product": { "x": [33, 92], "y": [32, 85], "anchor": "right-center, tilted ~20deg" },
+        "logo": null,
+        "checklist": null
+      },
+      "headline": { "text": "TYPE IN STYLE", "font": "heavy geometric grotesk sans (Inter ExtraBold-like)", "weight": 800, "case": "upper", "color": "#FFFFFF", "tracking": "normal", "effects": "none", "lineHeight": 0.98 },
+      "subhead": { "text": "PREMIUM MECHANICAL KEYBOARD", "font": "same sans, regular", "weight": 400, "case": "upper", "color": "#A9B8D6", "tracking": "slight (~0.04em)", "sizeRelToHeadline": 0.18 },
+      "cta": { "text": "SHOP NOW", "shape": "full pill", "fill": "#5CC8AE", "textColor": "#FFFFFF", "weight": 700, "case": "upper", "effects": "soft mint outer glow (~20px blur, same hue)" },
+      "colors": { "bgDark": "#050B18", "bgGlow": "#3B6FA8", "accent": "#5CC8AE", "productBlue": "#1B2F66", "productWhite": "#E8E8EA" },
+      "background": "near-black navy field with a large soft blue radial glow behind the product (right of centre), faint star-dust particles top-right, mint/teal light pool on the floor under the product",
+      "lighting": "dramatic backlight + teal under-glow reflection, product edge-lit; high contrast, cinematic"
+    },
+    {
+      "file": "1000057644.jpg",
+      "name": "neon_gaming_burst",
+      "product": "over-ear gaming headset, large, angled",
+      "layout": {
+        "headline": { "x": [8, 57], "y": [7, 22], "align": "left", "lines": 2 },
+        "subhead": { "x": [8, 45], "y": [24.5, 26.5] },
+        "cta": { "x": [32, 68], "y": [84, 91], "align": "center" },
+        "product": { "x": [41, 95], "y": [26, 72], "anchor": "right of centre" },
+        "logo": null,
+        "checklist": null
+      },
+      "headline": { "text": "LEVEL UP", "font": "extended futuristic display sans (Orbitron/Michroma-like), squared letterforms", "weight": 700, "case": "upper", "color": "#FFFFFF", "tracking": "normal", "effects": "cyan + magenta chromatic-aberration offset on edges, subtle bevel", "lineHeight": 1.0 },
+      "subhead": { "text": "NEXT-GEN SOUND", "font": "thin extended sans", "weight": 300, "case": "upper", "color": "#D0D0D8", "tracking": "very wide (~0.3em)", "sizeRelToHeadline": 0.14 },
+      "cta": { "text": "SHOP NOW", "shape": "full pill, glossy 3D", "fill": "linear-gradient #2AA8F0 -> #0A6BC0", "textColor": "#FFFFFF", "weight": 800, "case": "upper", "font": "extended bold sans", "effects": "magenta/purple outer glow (~30px), inner highlight/bevel" },
+      "colors": { "bgDeep": "#2A0A40", "bgMid": "#4A0E6E", "burst": "#00E5F0", "rim": "#C026D3", "ctaBlue": "#1E90E0" },
+      "background": "deep purple field, cyan radial light burst with ray streaks behind the product, perspective wireframe mesh floor in the lower-left, cyan pool of light beneath the product",
+      "lighting": "cyan backlight burst, magenta rim light on product, neon/cyberpunk, high saturation"
+    },
+    {
+      "file": "1000057645.jpg",
+      "name": "sale_duotone_motion",
+      "product": "road bike, cropped off the right edge",
+      "layout": {
+        "headline": { "x": [7, 53], "y": [7, 37], "align": "left", "lines": 2 },
+        "subhead": { "x": [8, 46], "y": [38.5, 41] },
+        "cta": { "x": [40, 60], "y": [90.5, 94], "align": "center" },
+        "product": { "x": [48, 100], "y": [31, 82], "anchor": "right, bleeds off edge" },
+        "logo": { "type": "text wordmark", "text": "VELOCE", "x": [84, 94], "y": [6, 7.5], "tracking": "wide" },
+        "checklist": null
+      },
+      "headline": { "text": "50% OFF", "font": "ultra-heavy tight grotesk (Archivo Black / Inter Black-like)", "weight": 900, "case": "upper", "color": "#FFF8E7", "tracking": "tight (-0.02em)", "effects": "none", "lineHeight": 0.92, "sizeNote": "~15% of canvas height per line" },
+      "subhead": { "text": "RIDE THE CITY", "font": "medium sans", "weight": 500, "case": "upper", "color": "#E8832A", "tracking": "very wide (~0.35em)", "sizeRelToHeadline": 0.13 },
+      "cta": { "text": "SHOP NOW", "shape": "small full pill", "fill": "#FFF8E7", "textColor": "#111111", "weight": 500, "case": "upper", "effects": "none (flat)" },
+      "colors": { "bgTeal": "#0F6F6B", "bgOrange": "#C4501A", "floor": "#E08A3C", "accent": "#E8832A", "headline": "#FFF8E7" },
+      "background": "diagonal teal (top-left) to burnt-orange (bottom-right) gradient, horizontal teal speed streaks mid-left, warm spotlight pool on the floor, film grain",
+      "lighting": "warm floor spotlight, cool/warm split, soft shadow under the bike, grainy cinematic"
+    },
+    {
+      "file": "1000057646.jpg",
+      "name": "poster_diagonal_checklist",
+      "product": "RGB gaming keyboard, low and wide",
+      "layout": {
+        "headline": { "x": [7, 93], "y": [5, 36], "align": "center", "lines": 2, "fit": "fills column width" },
+        "subhead": { "x": [15, 85], "y": [37.5, 41], "align": "center" },
+        "checklist": { "x": [25, 73], "y": [50, 61], "items": 3, "rowHeightPct": 4.2 },
+        "extraLine": { "x": [22, 78], "y": [64, 66], "text": "catalogue sentence" },
+        "product": { "x": [14, 85], "y": [70, 86] },
+        "cta": { "x": [40, 60], "y": [90.5, 95.5], "align": "center" },
+        "logo": { "type": "brand wordmark image/text", "text": "RAZER", "x": [77, 95], "y": [93, 97] }
+      },
+      "headline": { "text": "UNLEASH YOUR EDGE", "font": "ultra-condensed heavy grotesk (Bebas Neue / Anton-like)", "weight": 800, "case": "upper", "color": "#F2F2F2", "tracking": "tight", "effects": "slightly translucent over the diagonal split", "lineHeight": 0.9 },
+      "subhead": { "text": "Next-gen gaming gear. Built to dominate.", "font": "light condensed humanist sans", "weight": 300, "case": "sentence", "color": "#F2F2F2", "tracking": "normal", "sizeRelToHeadline": 0.17 },
+      "checklist": { "font": "bold condensed sans", "weight": 700, "case": "sentence", "color": "#FFFFFF", "badge": "filled circle #3DD62A with white check on the left", "trailingTick": "white outline tick after the text (duplicate-check bug, unintended)" },
+      "cta": { "text": "Shop Now", "shape": "full pill", "fill": "#4CD22A", "textColor": "#14400C", "weight": 700, "case": "title", "effects": "none" },
+      "colors": { "bgDark": "#1E6B12", "bgLight": "#3EA81F", "accent": "#3DD62A", "text": "#F2F2F2" },
+      "background": "flat green split by a hard diagonal from top-left to the mid-right: dark green lower-left, bright green upper-right",
+      "lighting": "flat graphic poster, soft product shadow only"
+    },
+    {
+      "file": "1000057647.jpg",
+      "name": "centered_spotlight_clean",
+      "product": "over-ear headphones, centred, upright",
+      "layout": {
+        "headline": { "x": [10, 90], "y": [11, 28], "align": "center", "lines": 2 },
+        "subhead": { "x": [18, 82], "y": [29.5, 32] },
+        "divider": { "x": [10, 90], "y": [34], "style": "1px hairline, low-opacity white" },
+        "checklist": { "x": [14, 86], "y": [36, 38], "style": "single inline row, small, green ticks" },
+        "product": { "x": [33, 68], "y": [43, 82] },
+        "cta": { "x": [40, 60], "y": [91, 95.5], "align": "center" },
+        "logo": { "type": "brand wordmark", "text": "RAZER", "x": [82, 95], "y": [93.5, 97] }
+      },
+      "headline": { "text": "ENGINEERED FOR VICTORY", "font": "bold geometric sans (Inter Bold-like)", "weight": 700, "case": "upper", "color": "#FFFFFF", "tracking": "normal", "effects": "none", "lineHeight": 1.0 },
+      "subhead": { "text": "Pro-grade gear. Sustainably built. Ready to dominate.", "font": "same sans, medium", "weight": 500, "case": "sentence", "color": "#FFFFFF", "sizeRelToHeadline": 0.18 },
+      "cta": { "text": "Explore Razer", "shape": "full pill", "fill": "#4CC72B", "textColor": "#14400C", "weight": 600, "case": "title", "effects": "none" },
+      "colors": { "bgCenter": "#2E8B3F", "bgEdge": "#0B3A12", "accent": "#4CC72B", "text": "#FFFFFF" },
+      "background": "dark green with a large soft radial spotlight behind the product, vignette to near-black green at the edges, faint floor glow",
+      "lighting": "single soft backlight/spotlight, product edge-lit, calm and premium"
+    }
+  ]
+}

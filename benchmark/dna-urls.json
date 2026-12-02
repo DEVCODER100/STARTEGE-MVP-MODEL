@@ -1,0 +1,18 @@
+{
+  "_note": "URLs for the Brand DNA extraction test. `urls` = the 8 requested. `alternates` = same brands on the domain a founder would actually use (reported separately, not part of the 8). `small_business` is EMPTY: add 3-5 real small-business URLs as {\"Name\": \"url\"}; entries without a truth record in dna-truth.json are extracted and shown but not scored.",
+  "urls": {
+    "Razer": "razer.com",
+    "Nike": "nike.com",
+    "Tanishq": "tanishq.com",
+    "Minimalist": "beminimalist.co",
+    "Sleepy Owl": "sleepyowl.co",
+    "Wakefit": "wakefit.co",
+    "PhysicsWallah": "physicswallah.com",
+    "Royal Enfield": "royalenfield.com"
+  },
+  "alternates": {
+    "Tanishq": "tanishq.co.in",
+    "PhysicsWallah": "pw.live"
+  },
+  "small_business": {}
+}

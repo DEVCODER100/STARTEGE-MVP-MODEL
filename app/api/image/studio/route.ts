@@ -36,6 +36,7 @@ const Body = z.object({
   screenshotUrl: z.string().max(2000).optional(),
   frameType: z.string().max(20).optional(),
   useBrandLogo: z.boolean().optional(), // opt-in: place the saved brand logo
+  poster: z.boolean().optional(), // Ideogram-native poster mode (needs POSTER_MODE=1 on the server)
   images: z
     .array(
       z.object({
@@ -64,8 +65,12 @@ const Body = z.object({
           bullets: z.array(z.string().max(40)).max(3).optional(),
           price: z.string().max(40).optional(),
           discount: z.string().max(40).optional(),
+          oldPrice: z.string().max(40).optional(), // poster mode
+          urgency: z.string().max(60).optional(), // poster mode
+          finePrint: z.string().max(120).optional(), // poster mode
         })
         .optional(),
+      posterPreset: z.string().max(40).optional(), // poster mode preset id
     })
     .optional(),
 });
@@ -125,6 +130,7 @@ export async function POST(req: Request) {
             photoUrl: legacyPhotoUrl,
             mode,
             useBrandLogo: parsed.data.useBrandLogo,
+            poster: parsed.data.poster,
             brief: brief
               ? {
                   productSource:
@@ -139,6 +145,10 @@ export async function POST(req: Request) {
                   copy: brief.copy,
                   price: brief.copy?.price,
                   discount: brief.copy?.discount,
+                  oldPrice: brief.copy?.oldPrice,
+                  urgency: brief.copy?.urgency,
+                  finePrint: brief.copy?.finePrint,
+                  posterPreset: brief.posterPreset,
                 }
               : productPhotoUrl || logoUrl || mood
               ? { productPhotoUrl, logoUrl, mood, productSource: productPhotoUrl ? "uploaded" : undefined }

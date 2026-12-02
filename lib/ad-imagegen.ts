@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { generateImages, remixImage, type IdeogramAspect } from "./ideogram";
+import { generateImages, remixImage, V4_RESOLUTION, type IdeogramAspect } from "./ideogram";
 import { loadImageBuffer, storeImage } from "./storage";
 import {
   buildBackgroundPrompt,
@@ -8,7 +8,12 @@ import {
 } from "./ad-prompt-builder";
 import { parseDescription } from "./ad-brief-parser";
 import { mergeWithDefaults } from "./ad-brief-merger";
-import { writeAdCopy, describeScreenshot } from "./ad-copy";
+import { writeAdCopy, writeBullets, describeScreenshot } from "./ad-copy";
+import { buildPosterPrompt, posterEnabled, POSTER_DEFAULT_ASPECT } from "./poster-prompt";
+import { getPosterPreset, POSTER_PRESET_IDS } from "./poster-presets";
+import { verifyPosterText, type PosterVerification } from "./poster-verify";
+import { currencyForBrand, formatPrice } from "./currency";
+import { drawPosterExtras, requiredZoneFrac, type PosterExtras, type PosterRenderState } from "./poster-extras";
 import { isStrategeBrand } from "./brand-locks";
 import { pickStrategePalette, fnv1a } from "./prompt-constants";
 import { compositeScreenshotInFrame, type FrameType } from "./device-frames";
@@ -46,6 +51,7 @@ export interface GeneratedAd {
   fallback: boolean;
   debug: AdDebug;
   state?: AdRenderState; // everything needed to re-edit this ad (Part C)
+  posterState?: PosterRenderState; // poster mode: stored Ideogram image + extras (free re-render)
 }
 
 // Everything needed to RE-RENDER an ad without re-asking anything (Part C —
@@ -168,6 +174,7 @@ export interface DescribeOptions {
   mode?: AdMode; // exact | lookalike (only meaningful with a photo)
   productDescription?: string; // optional vision description for lookalike
   useBrandLogo?: boolean; // opt-in: place the saved brand logo (brand_profiles.logo_url)
+  poster?: boolean; // Ideogram-native poster mode (only honoured when POSTER_MODE=1)
   // ── ResolvedBrief overrides (the interpretation layer, when present) ──
   brief?: {
     productSource?: "uploaded" | "named" | "none";
@@ -180,6 +187,10 @@ export interface DescribeOptions {
     copy?: Partial<AdCopy>;
     price?: string;
     discount?: string;
+    oldPrice?: string; // poster mode
+    urgency?: string; // poster mode
+    finePrint?: string; // poster mode
+    posterPreset?: string; // poster mode: preset id
   };
 }
 
@@ -208,11 +219,40 @@ export async function generateFromDescription(
       headline: merged.headline_text || written.headline,
       subhead: written.subhead,
       cta: written.cta,
+      bullets: brief?.copy?.bullets, // a bullets-only brief keeps its checklist
     };
   }
 
   const isExact = !!opts.photoUrl && opts.mode === "exact";
   const stratege = isStrategeBrand(brand);
+
+  // Poster mode (flagged): Ideogram draws the whole poster. Stratège's own ads
+  // always stay on the Sharp path (brand locks), as do screenshot ads.
+  if (opts.poster && posterEnabled() && !stratege) {
+    return generatePosterAd({
+      brand,
+      copy,
+      colors: merged.colors,
+      lever: pickLever(seed),
+      product: String(brief?.productName || parsed.product || brand.product || "the product").slice(0, 120),
+      description: opts.productDescription,
+      photoUrl: isExact ? opts.photoUrl : undefined,
+      aspectRatio: brief?.aspectRatio,
+      extras: {
+        price: brief?.price,
+        discount: brief?.discount,
+        oldPrice: brief?.oldPrice,
+        urgency: brief?.urgency,
+        finePrint: brief?.finePrint,
+      },
+      logoUrl: brief?.logoUrl ?? (opts.useBrandLogo ? defaultLogoUrl(brand) : undefined),
+      presetId: brief?.posterPreset,
+      mode: opts.mode,
+      parsed,
+      merged,
+    });
+  }
+
   const palette = stratege
     ? pickStrategePalette(fnv1a(seed))
     : { bg: merged.colors[0], accent: merged.colors[1], text: "" };
@@ -276,6 +316,195 @@ export async function generateFromDescription(
       },
     },
   };
+}
+
+// ─── Poster mode (flagged: POSTER_MODE=1 + poster:true) ──────────────────────
+// Ideogram draws ONLY the headline, subheadline and hero (default 4:5) and leaves
+// the bottom zone empty. lib/poster-extras.ts then draws everything factual
+// (price, old price, discount badge, checklist, urgency, CTA, fine print, the
+// user's real logo) in code. The Ideogram image is stored WITHOUT the code layer,
+// so an extras edit re-renders instantly with no Ideogram call and no credit
+// (rerenderPoster). Changing the headline/subhead itself needs a new generation.
+export async function generatePosterAd(opts: {
+  brand: Record<string, unknown>;
+  copy: AdCopy;
+  colors: [string, string];
+  lever: AdLever;
+  product: string;
+  description?: string;
+  photoUrl?: string; // present → remix (keep the real product)
+  aspectRatio?: string;
+  presetId?: string;
+  extras?: Omit<PosterExtras, "cta" | "bullets">; // price, oldPrice, discount, urgency, finePrint
+  logoUrl?: string; // the user's real uploaded logo — never sent to Ideogram
+  mode?: AdMode;
+  parsed?: unknown;
+  merged?: unknown;
+  maxRetries?: number; // vision-check regenerations (default 2)
+}): Promise<GeneratedAd> {
+  const { brand, colors, lever, product, photoUrl } = opts;
+  const aspect = opts.aspectRatio ?? POSTER_DEFAULT_ASPECT;
+  const canvas = canvasFor(aspect);
+  const preset = getPosterPreset(opts.presetId ?? POSTER_PRESET_IDS[fnv1a(JSON.stringify(lever)) % POSTER_PRESET_IDS.length]);
+
+  // Factual extras: CTA from the copy, checklist from the interpreter or writer.
+  const bullets =
+    opts.copy.bullets && opts.copy.bullets.length
+      ? opts.copy.bullets
+      : await writeBullets({ product, description: opts.description, brand });
+  // Money: the brand's currency (default ₹), Indian digit grouping (12,34,567).
+  const currency = currencyForBrand(brand);
+  const extras: PosterExtras = {
+    ...opts.extras,
+    price: formatPrice(opts.extras?.price, currency),
+    oldPrice: formatPrice(opts.extras?.oldPrice, currency),
+    cta: opts.copy.cta,
+    bullets,
+  };
+  const copy: AdCopy = { ...opts.copy, bullets };
+
+  // Reserve exactly as much empty zone as the extras need (≥ the preset default).
+  const zoneFrac = requiredZoneFrac(extras, preset, !!opts.logoUrl, canvas.h === 1080 ? 1080 : 2240, 1792);
+  const maxRetries = opts.maxRetries ?? 2;
+  const history: { attempt: number; ok: boolean; checked: boolean; issues: string[] }[] = [];
+
+  let baseBuf: Buffer | undefined;
+  let prompt = "";
+  let fallback = false;
+  let verification: PosterVerification | undefined;
+  let retryNote: string | undefined;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    prompt = buildPosterPrompt({
+      product,
+      description: opts.description,
+      copy,
+      colors,
+      lever,
+      headlineFontPhrase: preset.headlineFontPhrase,
+      emptyZoneFrac: zoneFrac,
+      forRemix: !!photoUrl,
+      retryNote,
+    });
+    logPromptConsole(prompt);
+
+    const result = photoUrl
+      ? await remixImage({
+          prompt,
+          imageBuffer: await loadImageBuffer(photoUrl),
+          imageWeight: REMIX_IMAGE_WEIGHT,
+          aspectRatio: canvas.ideogram,
+          resolution: V4_RESOLUTION[canvas.ideogram],
+        })
+      : await generateImages({
+          prompt,
+          count: 1,
+          aspectRatio: canvas.ideogram,
+          resolution: V4_RESOLUTION[canvas.ideogram],
+        });
+    fallback = result.fallback;
+    baseBuf = await loadImageBuffer(result.urls[0]);
+
+    // Placeholder images (no Ideogram key) have no real text — skip the check.
+    if (result.fallback) break;
+
+    verification = await verifyPosterText(
+      baseBuf,
+      { headline: copy.headline, subhead: copy.subhead },
+      { marginFrac: 0.06, zoneFrac }
+    );
+    history.push({ attempt, ok: verification.ok, checked: verification.checked, issues: verification.issues });
+    if (verification.ok || !verification.checked) break; // pass, or the checker itself is unavailable
+    retryNote = `IMPORTANT: spell the headline EXACTLY "${copy.headline}" and the subheadline EXACTLY "${copy.subhead}", letter for letter, and keep every letter inside a 6% margin from all edges.`;
+  }
+
+  // Store the Ideogram image UNTOUCHED (no code text on it) — the edit path re-draws over it.
+  const backgroundUrl = await storeImage(baseBuf!, "jpg");
+
+  const state: PosterRenderState = {
+    v: 4,
+    backgroundUrl,
+    presetId: preset.id,
+    aspectRatio: aspect,
+    zoneFrac,
+    headline: copy.headline,
+    subhead: copy.subhead,
+    extras,
+    logoUrl: opts.logoUrl,
+  };
+  const { url, drawn, warnings, accent, layout } = await renderPosterState(state, baseBuf);
+  await logPromptFile(prompt, url);
+
+  return {
+    url,
+    copy,
+    mode: opts.mode ?? "text",
+    color: "brand",
+    lever,
+    archetype: "HERO_TYPE",
+    fallback,
+    posterState: { ...state, extras: drawn },
+    debug: {
+      prompt,
+      parsedFields: opts.parsed,
+      mergedFields: opts.merged,
+      levers: {
+        renderMode: "poster",
+        preset: preset.id,
+        aspect,
+        zoneFrac,
+        accent,
+        layout,
+        warnings,
+        verification,
+        attempts: history.length || 1,
+        verificationHistory: history,
+        currency: currency.code,
+        colors,
+        font: lever.font,
+      },
+    },
+  };
+}
+
+// Draw the code layer for a poster state over its stored Ideogram image.
+async function renderPosterState(state: PosterRenderState, baseBuf?: Buffer) {
+  const base = baseBuf ?? (await loadImageBuffer(state.backgroundUrl));
+  let logo: Buffer | undefined;
+  if (state.logoUrl) {
+    try {
+      logo = await loadImageBuffer(state.logoUrl);
+    } catch {
+      /* optional */
+    }
+  }
+  const r = await drawPosterExtras(base, {
+    extras: state.extras,
+    presetId: state.presetId,
+    zoneFrac: state.zoneFrac,
+    accent: state.accent,
+    logo,
+    logoCorner: state.logoCorner,
+  });
+  const url = await storeImage(r.buffer, "jpg");
+  return { url, drawn: r.drawn, warnings: r.warnings, accent: r.accent, layout: r.layout };
+}
+
+// FREE text edit for a poster ad: change price / old price / discount / urgency /
+// checklist / CTA / fine print / logo corner, re-drawing ONLY the code layer over
+// the stored Ideogram image. No Ideogram call, no credit.
+export async function rerenderPoster(
+  state: PosterRenderState,
+  patch: Partial<PosterExtras> & { logoCorner?: PosterRenderState["logoCorner"] }
+): Promise<{ url: string; state: PosterRenderState; warnings: string[] }> {
+  const { logoCorner, ...extraPatch } = patch;
+  const next: PosterRenderState = {
+    ...state,
+    extras: { ...state.extras, ...extraPatch },
+    logoCorner: logoCorner ?? state.logoCorner,
+  };
+  const r = await renderPosterState(next);
+  return { url: r.url, state: { ...next, extras: r.drawn }, warnings: r.warnings };
 }
 
 // ─── Screenshot / SaaS ad (Problem 2) ───────────────────────────────────────

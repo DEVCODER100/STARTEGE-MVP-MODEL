@@ -177,6 +177,8 @@ export const limits = {
   chat: (userId: string) => rateLimit("chat", userId, 20, 60_000),
   // Campaign generation: 10 per hour
   generation: (userId: string) => rateLimit("gen", userId, 10, 60 * 60_000),
+  // Brand reads (website fetch + optional render + one vision call): 8 per hour
+  scrape: (userId: string) => rateLimit("scrape", userId, 8, 60 * 60_000),
   // Login attempts: 5 per 15 min (for endpoints we own)
   login: (ipOrId: string) => rateLimit("login", ipOrId, 5, 15 * 60_000),
 };

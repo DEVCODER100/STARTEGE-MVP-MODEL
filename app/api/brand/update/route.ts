@@ -27,6 +27,9 @@ const FieldSchema = z.object({
   role: z.string().max(80).optional(),
   industry: z.string().max(80).optional(),
   logo_url: z.string().max(2000).optional(),
+  // Brand DNA (jsonb). Needs `npm run db:migrate:dna` to have been run.
+  visual_dna: z.record(z.string(), z.unknown()).refine((v) => JSON.stringify(v).length < 20000, "too large").optional(),
+  visual_dna_confirmed: z.boolean().optional(),
   onboarding_complete: z.boolean().optional(),
 });
 
@@ -56,12 +59,24 @@ export async function POST(req: Request) {
 
     // Column names are whitelisted by Zod; values are parameterized. One
     // atomic UPDATE instead of N round-trips (no partial-update window).
-    const setClause = keys.map((k, i) => `${k} = $${i + 1}`).join(", ");
-    const values = keys.map((k) => data[k]);
-    await sql.query(
-      `UPDATE brand_profiles SET ${setClause} WHERE user_id = $${keys.length + 1}`,
-      [...values, user.id]
-    );
+    // jsonb + the confirmation timestamp need their own SQL fragments; everything else is a plain
+    // whitelisted column with a parameterised value.
+    const sets: string[] = [];
+    const values: unknown[] = [];
+    for (const k of keys) {
+      if (k === "visual_dna_confirmed") {
+        if (data.visual_dna_confirmed) sets.push("visual_dna_confirmed_at = now()");
+        continue;
+      }
+      values.push(k === "visual_dna" ? JSON.stringify(data.visual_dna) : data[k]);
+      sets.push(k === "visual_dna" ? `${k} = $${values.length}::jsonb` : `${k} = $${values.length}`);
+    }
+    if (sets.length) {
+      await sql.query(
+        `UPDATE brand_profiles SET ${sets.join(", ")} WHERE user_id = $${values.length + 1}`,
+        [...values, user.id]
+      );
+    }
 
     const rows = await sql`
       SELECT * FROM brand_profiles WHERE user_id = ${user.id} LIMIT 1

@@ -2,6 +2,8 @@
 // One model only. Falls back to placeholder URLs if no key is configured,
 // so the UI is fully testable without spending credits.
 
+import { countIdeogramCall } from "./run-stats";
+
 const IDEOGRAM_V4_URL = "https://api.ideogram.ai/v1/ideogram-v4/generate";
 
 // The single model Stratège uses. Do not change without intent — cost depends on it.
@@ -13,7 +15,20 @@ export interface ImageGenOptions {
   prompt: string;
   count?: number; // 1-3
   aspectRatio?: IdeogramAspect;
+  // Ideogram v4 IGNORES `aspect_ratio` (verified 2026-12-01: every value returned
+  // 2560x1440). The API wants `resolution`, one of a fixed list (e.g. 1792x2240 =
+  // 4:5, 2048x2048 = 1:1, 1440x2560 = 9:16). Opt-in so the default pipeline's
+  // behaviour is unchanged; poster mode passes it.
+  resolution?: string;
 }
+
+// 4:5 / 1:1 / 9:16 / 16:9 → a resolution the v4 API accepts.
+export const V4_RESOLUTION: Record<IdeogramAspect, string> = {
+  ASPECT_4_5: "1792x2240",
+  ASPECT_1_1: "2048x2048",
+  ASPECT_9_16: "1440x2560",
+  ASPECT_16_9: "2560x1440",
+};
 
 export interface ImageGenResult {
   urls: string[];
@@ -50,12 +65,14 @@ export async function generateImages(
     };
   }
 
+  countIdeogramCall(); // budget guard + stats (throws IdeogramBudgetError at the limit)
   try {
     // v4 generate expects multipart/form-data and uses `text_prompt`.
     const form = new FormData();
     form.append("text_prompt", opts.prompt);
     form.append("rendering_speed", RENDERING_SPEED);
     form.append("aspect_ratio", aspect);
+    if (opts.resolution) form.append("resolution", opts.resolution);
     form.append("num_images", String(count));
 
     const res = await fetch(IDEOGRAM_V4_URL, {
@@ -106,6 +123,7 @@ export interface RemixOptions {
   imageBuffer: Buffer;
   imageWeight?: number; // 1-100; lower = freer reinterpretation. ~60-75 keeps product.
   aspectRatio?: IdeogramAspect;
+  resolution?: string; // see ImageGenOptions.resolution
 }
 
 // Remix keeps the user's REAL product (from the uploaded photo) while rendering
@@ -124,6 +142,7 @@ export async function remixImage(
     };
   }
 
+  countIdeogramCall();
   try {
     const form = new FormData();
     form.append(
@@ -135,6 +154,7 @@ export async function remixImage(
     form.append("image_weight", String(opts.imageWeight ?? 68));
     form.append("rendering_speed", RENDERING_SPEED);
     form.append("aspect_ratio", aspect);
+    if (opts.resolution) form.append("resolution", opts.resolution);
     form.append("num_images", "1");
 
     const res = await fetch(IDEOGRAM_V4_REMIX_URL, {
