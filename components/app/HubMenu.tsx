@@ -35,7 +35,7 @@ export default function HubMenu({
         type="button"
         onClick={() => onOpenChange(!open)}
         aria-label="Open history, library and guide"
-        className={`flex h-9 w-9 items-center justify-center rounded-[8px] border ${open ? "border-strategy bg-strategy-tint text-strategy" : "border-rule bg-white text-ink"}`}
+        className={`flex h-9 w-9 items-center justify-center rounded border ${open ? "border-strategy bg-strategy-tint text-strategy" : "border-rule bg-white text-ink"}`}
       >
         <span className="grid grid-cols-2 gap-[2px]">{[0,1,2,3].map((item) => <i key={item} className="h-1 w-1 rounded-[1px] bg-current" />)}</span>
       </button>
@@ -95,7 +95,7 @@ export default function HubMenu({
                         }
                       }}
                     />
-                    <button onClick={() => inputRef.current?.click()} className="mt-3 w-full rounded-[8px] border border-dashed border-rule py-2 text-sm text-muted hover:border-strategy hover:text-strategy">Upload from device</button>
+                    <button onClick={() => inputRef.current?.click()} className="mt-3 w-full rounded border border-dashed border-rule py-2 text-sm text-muted hover:border-strategy hover:text-strategy">Upload from device</button>
                     {uploading && <p className="mt-2 text-xs text-strategy">Uploading to your conversation…</p>}
                   </div>
                 )}
@@ -114,7 +114,7 @@ export default function HubMenu({
                   <div className="py-2 text-center">
                     <Label>Need a hand?</Label>
                     <p className="mt-2 text-sm text-muted">Take a quick tour of your strategy desk.</p>
-                    <button onClick={() => { onOpenChange(false); onStartGuide(); }} className="mt-3 w-full rounded-[8px] bg-strategy py-2 text-sm font-medium text-white">Start guided tour</button>
+                    <button onClick={() => { onOpenChange(false); onStartGuide(); }} className="mt-3 w-full rounded bg-strategy py-2 text-sm font-medium text-white">Start guided tour</button>
                   </div>
                 )}
               </div>

@@ -92,7 +92,7 @@ export default function ResizableSplit({
 
   const mainSection = (
     <section
-      className={`${mobileView === "main" ? "flex" : "hidden"} canvas-grid min-w-0 flex-1 flex-col lg:flex ${
+      className={`${mobileView === "main" ? "flex" : "hidden"} min-w-0 flex-1 flex-col lg:flex ${
         mode === "min" ? "lg:hidden" : ""
       }`}
     >

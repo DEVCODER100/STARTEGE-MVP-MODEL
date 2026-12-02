@@ -12,12 +12,12 @@ import {
 } from "@/lib/brand-assets-types";
 
 const TYPE_PILL: Record<AssetType, string> = {
-  web_app_dashboard: "bg-blue-100 text-blue-700",
-  landing_page: "bg-green-100 text-green-700",
-  mobile_app: "bg-orange-100 text-orange-700",
-  product_photo: "bg-purple-100 text-purple-700",
-  logo: "bg-gray-200 text-gray-700",
-  other: "bg-gray-200 text-gray-700",
+  web_app_dashboard: "bg-tint text-ink",
+  landing_page: "bg-tint text-ink",
+  mobile_app: "bg-tint text-ink",
+  product_photo: "bg-tint text-ink",
+  logo: "bg-tint text-ink",
+  other: "bg-tint text-ink",
 };
 
 const FRAME_LABEL: Record<FrameDefault, string> = {
@@ -90,7 +90,7 @@ export default function AssetsManager() {
           <button
             onClick={() => setModal(true)}
             disabled={atLimit}
-            className="rounded-[9px] bg-strategy px-3.5 py-2 text-sm font-medium text-white hover:bg-strategy-deep disabled:opacity-40"
+            className="rounded bg-accent px-3.5 py-2 text-sm font-medium text-ink hover:bg-accent-hover disabled:opacity-40"
             title={atLimit ? "You've reached your asset limit" : undefined}
           >
             + Add asset
@@ -105,7 +105,7 @@ export default function AssetsManager() {
           <p className="text-sm text-muted">No assets yet. Upload your first product screenshot.</p>
           <button
             onClick={() => setModal(true)}
-            className="mt-4 rounded-[9px] bg-strategy px-4 py-2 text-sm font-medium text-white hover:bg-strategy-deep"
+            className="mt-4 rounded bg-strategy px-4 py-2 text-sm font-medium text-white hover:bg-strategy-deep"
           >
             Upload a screenshot
           </button>
@@ -116,12 +116,12 @@ export default function AssetsManager() {
             const portrait = (a.height ?? 0) > (a.width ?? 1);
             return (
               <div key={a.id} className="rounded-card border border-rule bg-white p-3">
-                <div className="flex justify-center overflow-hidden rounded-xl bg-canvas">
+                <div className="flex justify-center overflow-hidden rounded bg-canvas">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={a.thumbnail_url || a.asset_url}
                     alt={a.asset_name}
-                    className={`rounded-xl object-cover ${portrait ? "h-40 w-[90px]" : "h-[90px] w-40"}`}
+                    className={`rounded object-cover ${portrait ? "h-40 w-[90px]" : "h-[90px] w-40"}`}
                   />
                 </div>
                 <div className="mt-2 flex items-start justify-between gap-2">
@@ -289,11 +289,11 @@ function UploadAssetModal({
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
         <div className="mt-5 flex justify-end gap-2">
-          <button onClick={onClose} className="rounded-[8px] border border-rule bg-white px-4 py-2 text-sm text-muted">Cancel</button>
+          <button onClick={onClose} className="rounded border border-rule bg-white px-4 py-2 text-sm text-muted">Cancel</button>
           <button
             onClick={save}
             disabled={!file || busy}
-            className="rounded-[8px] bg-strategy px-4 py-2 text-sm font-medium text-white hover:bg-strategy-deep disabled:opacity-40"
+            className="rounded bg-strategy px-4 py-2 text-sm font-medium text-white hover:bg-strategy-deep disabled:opacity-40"
           >
             {busy ? "Adding…" : "Add to Brand Book"}
           </button>

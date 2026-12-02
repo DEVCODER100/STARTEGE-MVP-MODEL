@@ -122,7 +122,7 @@ export default function DashboardChat({
                   <button
                     key={item}
                     onClick={() => setMode(item)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] capitalize ${mode === item ? "bg-strategy-tint font-medium text-strategy-deep" : "text-muted"}`}
+                    className={`tap justify-center rounded-full px-2.5 py-1 text-xs capitalize ${mode === item ? "bg-strategy-tint font-medium text-strategy-deep" : "text-muted"}`}
                   >
                     {item}
                   </button>
@@ -159,7 +159,7 @@ export default function DashboardChat({
         )}
 
         <section
-          className={`${mobileView === "work" ? "flex" : "hidden"} canvas-grid min-w-0 flex-1 flex-col lg:flex ${
+          className={`${mobileView === "work" ? "flex" : "hidden"} min-w-0 flex-1 flex-col lg:flex ${
             canvasMode === "min" ? "lg:hidden" : ""
           }`}
         >

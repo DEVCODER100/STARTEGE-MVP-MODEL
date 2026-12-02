@@ -6,18 +6,18 @@ export function MarketingNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-white/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2" aria-label="Stratège home">
+        <Link href="/" className="tap flex items-center gap-2" aria-label="Stratège home">
           <LogoMark size={24} />
           <span className="font-display text-lg text-ink">Stratège</span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-ink/80 md:flex">
-          <a href="/#how" className="hover:text-ink">How it works</a>
-          <a href="/#samples" className="hover:text-ink">Sample ads</a>
-          <a href="/#questions" className="hover:text-ink">Questions</a>
-          <Link href="/pricing" className="hover:text-ink">Pricing</Link>
+          <a href="/#how" className="tap hover:text-ink">How it works</a>
+          <a href="/#samples" className="tap hover:text-ink">Sample ads</a>
+          <a href="/#questions" className="tap hover:text-ink">Questions</a>
+          <Link href="/pricing" className="tap hover:text-ink">Pricing</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/login" className="hidden text-sm text-ink/80 hover:text-ink sm:inline">
+          <Link href="/login" className="tap hidden text-sm text-ink/80 hover:text-ink sm:inline-flex">
             Log in
           </Link>
           <DeskButton href="/signup" size="sm" variant="secondary">
@@ -44,19 +44,19 @@ export function MarketingFooter() {
           <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
             <div className="space-y-2">
               <p className="text-muted">Product</p>
-              <Link href="/dashboard" className="block text-ink/80 hover:text-ink">The desk</Link>
-              <Link href="/brand" className="block text-ink/80 hover:text-ink">Brand book</Link>
-              <Link href="/pricing" className="block text-ink/80 hover:text-ink">Pricing</Link>
+              <Link href="/dashboard" className="tap block text-ink/80 hover:text-ink">The desk</Link>
+              <Link href="/brand" className="tap block text-ink/80 hover:text-ink">Brand book</Link>
+              <Link href="/pricing" className="tap block text-ink/80 hover:text-ink">Pricing</Link>
             </div>
             <div className="space-y-2">
               <p className="text-muted">Start</p>
-              <Link href="/onboarding" className="block text-ink/80 hover:text-ink">Onboarding</Link>
-              <Link href="/signup" className="block text-ink/80 hover:text-ink">Sign up</Link>
-              <Link href="/login" className="block text-ink/80 hover:text-ink">Log in</Link>
+              <Link href="/onboarding" className="tap block text-ink/80 hover:text-ink">Onboarding</Link>
+              <Link href="/signup" className="tap block text-ink/80 hover:text-ink">Sign up</Link>
+              <Link href="/login" className="tap block text-ink/80 hover:text-ink">Log in</Link>
             </div>
             <div className="space-y-2">
               <p className="text-muted">More</p>
-              <Link href="/styleguide" className="block text-ink/80 hover:text-ink">Design system</Link>
+              <Link href="/styleguide" className="tap block text-ink/80 hover:text-ink">Design system</Link>
             </div>
           </div>
         </div>

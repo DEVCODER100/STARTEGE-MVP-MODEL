@@ -10,7 +10,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/dashboard"
-        className="mt-7 inline-flex h-11 items-center rounded-[9px] bg-strategy px-5 text-sm font-medium text-white hover:bg-strategy-deep"
+        className="mt-7 inline-flex h-11 items-center rounded bg-strategy px-5 text-sm font-medium text-white hover:bg-strategy-deep"
       >
         Back to the desk
       </Link>

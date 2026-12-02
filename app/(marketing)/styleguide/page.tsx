@@ -11,11 +11,11 @@ export default function StyleGuidePage() {
   return (
     <main className="min-h-screen bg-paper">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-rule bg-paper/90 px-5 backdrop-blur">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="tap flex items-center gap-2">
           <LogoMark size={22} />
           <span className="font-display text-base text-ink">Design system</span>
         </Link>
-        <Link href="/" className="text-sm text-muted hover:text-ink">Back to site</Link>
+        <Link href="/" className="tap text-sm text-muted hover:text-ink">Back to site</Link>
       </header>
       <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
         <h1 className="mt-2 font-display text-4xl text-ink">Design tokens and components</h1>

@@ -119,7 +119,7 @@ export default function GuidedTour({
       >
         <div className="flex items-center justify-between">
           <span className="label">Guide · {index + 1} of {steps.length}</span>
-          <button onClick={finish} className="text-xs text-muted hover:text-ink">Skip</button>
+          <button onClick={finish} className="tap justify-end text-xs text-muted hover:text-ink">Skip</button>
         </div>
         <h3 className="mt-2 font-display text-lg text-ink">{step.title}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.body}</p>
@@ -128,10 +128,10 @@ export default function GuidedTour({
             {steps.map((_, item) => <span key={item} className={`h-1.5 rounded-full ${item === index ? "w-5 bg-strategy" : "w-1.5 bg-rule"}`} />)}
           </div>
           <div className="flex gap-2">
-            {index > 0 && <button onClick={() => setIndex(index - 1)} className="h-9 rounded-[8px] border border-rule px-3 text-sm">Back</button>}
+            {index > 0 && <button onClick={() => setIndex(index - 1)} className="h-9 rounded border border-rule px-3 text-sm">Back</button>}
             <button
               onClick={() => index === steps.length - 1 ? finish() : setIndex(index + 1)}
-              className="h-9 rounded-[8px] bg-strategy px-4 text-sm font-medium text-white"
+              className="h-9 rounded bg-strategy px-4 text-sm font-medium text-white"
             >
               {index === steps.length - 1 ? "Done" : "Next"}
             </button>

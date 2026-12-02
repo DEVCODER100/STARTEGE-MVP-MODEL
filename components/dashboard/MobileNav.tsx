@@ -80,20 +80,20 @@ export default function MobileNav() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/[0.04]"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-ink/[0.04]"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />
           </svg>
         </button>
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="tap flex items-center gap-2">
           <LogoMark size={22} />
           <span className="font-display text-lg text-ink">Stratège</span>
         </Link>
         <button
           onClick={() => setOpen(true)}
           aria-label="Profile and menu"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink"
         >
           {initial}
         </button>
@@ -174,7 +174,7 @@ export default function MobileNav() {
 
             <div className="border-t border-rule p-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink">
                   {initial}
                 </span>
                 <div className="min-w-0 flex-1">

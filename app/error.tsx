@@ -26,13 +26,13 @@ export default function Error({
       <div className="mt-7 flex gap-3">
         <button
           onClick={reset}
-          className="inline-flex h-11 items-center rounded-[9px] bg-strategy px-5 text-sm font-medium text-white hover:bg-strategy-deep"
+          className="inline-flex h-11 items-center rounded bg-strategy px-5 text-sm font-medium text-white hover:bg-strategy-deep"
         >
           Try again
         </button>
         <a
           href="/dashboard"
-          className="inline-flex h-11 items-center rounded-[9px] border border-rule bg-white px-5 text-sm font-medium text-ink hover:border-ink/30"
+          className="inline-flex h-11 items-center rounded border border-rule bg-white px-5 text-sm font-medium text-ink hover:border-ink/30"
         >
           Back to the desk
         </a>

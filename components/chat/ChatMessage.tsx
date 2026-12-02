@@ -106,7 +106,7 @@ export default function ChatMessage({
           </div>
         ) : (
           <>
-            <div className="whitespace-pre-wrap rounded-card rounded-tl-sm border border-rule bg-white p-3.5 text-sm leading-relaxed text-ink shadow-sm">
+            <div className="whitespace-pre-wrap rounded-card rounded-tl-sm border border-rule bg-white p-3.5 text-sm leading-relaxed text-ink">
               {content}
             </div>
 
@@ -177,7 +177,7 @@ export default function ChatMessage({
                       <input
                         value={headline}
                         onChange={(e) => setHeadline(e.target.value)}
-                        className="w-full rounded-[8px] border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
+                        className="w-full rounded border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
                       />
                     </div>
                     {canEditV2 && (
@@ -188,7 +188,7 @@ export default function ChatMessage({
                         <input
                           value={subhead}
                           onChange={(e) => setSubhead(e.target.value)}
-                          className="w-full rounded-[8px] border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
+                          className="w-full rounded border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
                         />
                       </div>
                     )}
@@ -200,7 +200,7 @@ export default function ChatMessage({
                         value={cta}
                         onChange={(e) => setCta(e.target.value)}
                         placeholder="e.g. Shop Now"
-                        className="w-full rounded-[8px] border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
+                        className="w-full rounded border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
                       />
                     </div>
                     {canEditV2 && (
@@ -215,14 +215,14 @@ export default function ChatMessage({
                     <div className="flex gap-2 pt-1">
                       <button
                         onClick={() => setEditing(false)}
-                        className="flex-1 rounded-[8px] border border-rule py-1.5 text-xs text-muted hover:border-strategy"
+                        className="flex-1 rounded border border-rule py-1.5 text-xs text-muted hover:border-strategy"
                       >
                         Cancel
                       </button>
                       <button
                         onClick={saveEdit}
                         disabled={busy}
-                        className="flex-1 rounded-[8px] bg-strategy py-1.5 text-xs font-medium text-white hover:bg-strategy-deep disabled:opacity-40"
+                        className="flex-1 rounded bg-strategy py-1.5 text-xs font-medium text-white hover:bg-strategy-deep disabled:opacity-40"
                       >
                         {busy ? "Rendering…" : "Update image"}
                       </button>

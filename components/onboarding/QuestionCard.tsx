@@ -21,7 +21,7 @@ export default function QuestionCard({
 }) {
   return (
     <div className="mx-auto w-full max-w-[560px]">
-      <div className="mb-7 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-muted">
+      <div className="mb-7 flex items-center justify-between font-mono text-xs text-muted">
         <span>
           Step {step} of {total}
         </span>
@@ -113,7 +113,7 @@ export function TapGrid({
             type="button"
             disabled={!otherText.trim()}
             onClick={() => onPick(otherText.trim())}
-            className="rounded-[8px] bg-strategy px-4 py-2.5 text-sm font-medium text-white hover:bg-strategy-deep disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded bg-strategy px-4 py-2.5 text-sm font-medium text-white hover:bg-strategy-deep disabled:cursor-not-allowed disabled:opacity-40"
           >
             Save
           </button>
@@ -189,7 +189,7 @@ export function PrimaryButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="mt-6 w-full rounded-[9px] bg-strategy py-3 text-sm font-medium text-white transition-colors hover:bg-strategy-deep disabled:cursor-not-allowed disabled:opacity-40"
+      className="mt-6 w-full rounded bg-strategy py-3 text-sm font-medium text-white transition-colors hover:bg-strategy-deep disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>

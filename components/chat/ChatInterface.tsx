@@ -59,7 +59,7 @@ export default function ChatInterface({
       <div className={desk ? "flex min-h-0 flex-1 flex-col" : "flex flex-1 items-center justify-center px-6 py-10"}>
         <div className={desk ? "flex min-h-0 flex-1 flex-col" : "flex w-full max-w-[640px] flex-col items-center text-center"}>
           <div className={desk ? "flex-1 overflow-auto p-4" : ""}>
-            <div className={desk ? "rounded-card rounded-tl-sm border border-rule bg-white p-4 shadow-sm" : ""}>
+            <div className={desk ? "rounded-card rounded-tl-sm border border-rule bg-white p-4" : ""}>
               {!desk && <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-card border border-strategy/20 bg-strategy-tint font-display text-strategy">S</div>}
               <h1 className={desk ? "font-display text-xl text-ink" : "font-display text-3xl text-ink"}>{greeting}</h1>
               <p className={desk ? "mt-1.5 text-sm leading-relaxed text-muted" : "mt-2 text-sm text-muted"}>{subline}</p>

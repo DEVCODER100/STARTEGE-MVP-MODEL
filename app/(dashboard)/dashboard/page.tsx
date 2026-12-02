@@ -41,7 +41,7 @@ export default async function DashboardPage({
     <DashboardChat
       greeting={
         <>
-          {greetingWord}, <span className="italic">{firstName}</span>
+          {greetingWord}, {firstName}
         </>
       }
       subline="Tell me what happened, what you need to make, or where the business feels stuck."

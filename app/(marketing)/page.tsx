@@ -70,7 +70,7 @@ export default function LandingPage() {
               Everything is included while we&apos;re in private beta. Paid plans aren&apos;t open yet.
             </p>
             <p className="mt-5">
-              <TextLink href="/signup">Sign up free</TextLink>
+              <TextLink href="/signup" className="tap">Sign up free</TextLink>
             </p>
           </div>
         </section>
@@ -80,7 +80,7 @@ export default function LandingPage() {
           <div className="divide-y divide-rule border-y border-rule">
             {faqs.map(([q, a]) => (
               <details key={q} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                <summary className="tap !flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
                   {q}
                   <span aria-hidden className="text-xl text-muted group-open:rotate-45">+</span>
                 </summary>

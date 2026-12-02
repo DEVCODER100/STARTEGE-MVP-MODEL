@@ -48,7 +48,7 @@ export default async function LibraryPage() {
             </p>
             <Link
               href="/task"
-              className="mt-4 inline-block rounded-[9px] bg-strategy px-4 py-2 text-sm font-medium text-white hover:bg-strategy-deep"
+              className="mt-4 inline-block rounded bg-accent px-4 py-2 text-sm font-medium text-ink hover:bg-accent-hover"
             >
               Open Image Studio
             </Link>
@@ -61,7 +61,7 @@ export default async function LibraryPage() {
                 href={r.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-xl border border-rule bg-white transition-colors hover:border-strategy"
+                className="group block overflow-hidden rounded border border-rule bg-white transition-colors hover:border-strategy"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

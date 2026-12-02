@@ -21,6 +21,7 @@ const config: Config = {
         ink: fg,
         muted,
         rule: line,
+        "line-strong": token("line-strong"),
         tint,
         accent: {
           DEFAULT: token("accent"),

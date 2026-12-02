@@ -54,15 +54,15 @@ export default function TaskOutput({
           {campaign.idea}
         </h1>
         {campaign.hook && (
-          <p className="text-text-secondary text-sm mt-3 italic">
-            Hook: <span className="not-italic">{campaign.hook}</span>
+          <p className="text-text-secondary text-sm mt-3">
+            Hook: <span>{campaign.hook}</span>
           </p>
         )}
       </div>
 
       {campaign.why_this_works && (
         <div className="rounded-card border-l-2 border-accent bg-bg-accent-dk px-4 py-3">
-          <div className="text-ink text-[10px] uppercase tracking-wider mb-1">
+          <div className="text-ink text-[10px] mb-1">
             Why this works
           </div>
           <p className="text-text-primary text-sm leading-relaxed">

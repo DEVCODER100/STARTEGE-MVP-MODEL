@@ -25,7 +25,7 @@ export default function WhatsAppCard({
     <div className="bg-white border border-border rounded-card p-5 shadow-card">
       <div className="flex items-center gap-2 mb-3">
         <span className="text-base">💬</span>
-        <div className="text-text-muted text-xs uppercase tracking-wider">
+        <div className="text-text-muted text-xs">
           WhatsApp
         </div>
       </div>

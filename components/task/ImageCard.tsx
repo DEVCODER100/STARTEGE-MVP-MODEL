@@ -42,7 +42,7 @@ export default function ImageCard({
   return (
     <div className="bg-white border border-border rounded-card p-5 shadow-card">
       <div className="flex items-center justify-between mb-3">
-        <div className="text-text-muted text-xs uppercase tracking-wider">
+        <div className="text-text-muted text-xs">
           Recommended image
         </div>
         <span className="text-[10px] text-text-muted">

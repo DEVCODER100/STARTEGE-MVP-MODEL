@@ -7,7 +7,7 @@ export default function UpgradePage() {
       <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           <Label>Plans</Label>
-          <Link href="/dashboard" className="text-sm text-muted hover:text-ink">
+          <Link href="/dashboard" className="tap text-sm text-muted hover:text-ink">
             ← Back to desk
           </Link>
         </div>

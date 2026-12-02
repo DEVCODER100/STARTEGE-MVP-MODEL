@@ -227,13 +227,13 @@ export default function FirstAdFlow() {
     <div className="w-full">
       <div className="mb-6 flex min-h-8 items-center justify-between">
         {back ? (
-          <button onClick={back} className="-ml-2 px-2 py-1 text-sm text-muted hover:text-ink">← Back</button>
+          <button onClick={back} className="tap -ml-2 px-2 py-1 text-sm text-muted hover:text-ink">← Back</button>
         ) : <span />}
         <span className="text-xs text-muted">Step {index + 1} of {ORDER.length}</span>
       </div>
 
-      {error && <p role="alert" className="mb-4 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-ink">{error}</p>}
-      {busy && <p role="status" className="mb-4 rounded-card border border-rule bg-white p-3 text-sm text-ink">{busy}</p>}
+      {error && <p role="alert" className="mb-4 rounded-card border border-red-600/30 p-3 text-sm text-red-700">{error}</p>}
+      {busy && <p role="status" className="mb-4 flex items-center gap-3 rounded-card border border-rule bg-tint p-3 text-sm text-ink"><span aria-hidden className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-ink motion-reduce:animate-none" />{busy}</p>}
 
       {s.step === "business" && (
         <section>
@@ -291,7 +291,7 @@ export default function FirstAdFlow() {
           <p className="mt-2 text-sm text-muted">Printed on the ad exactly as you type it.</p>
           <OfferFields value={s.offer} onChange={(offer) => patch({ offer })} />
           <DeskButton className="mt-6 w-full" size="lg" onClick={() => go("plan")}>Continue</DeskButton>
-          <button onClick={() => { patch({ offer: {} }); go("plan"); }} className="mt-4 w-full text-sm text-muted underline underline-offset-4 hover:text-ink">Skip</button>
+          <button onClick={() => { patch({ offer: {} }); go("plan"); }} className="tap mt-4 w-full justify-center text-sm text-muted underline underline-offset-4 hover:text-ink">Skip</button>
         </section>
       )}
 
@@ -303,7 +303,7 @@ export default function FirstAdFlow() {
               <div key={k} className="p-4"><dt><Label>{k}</Label></dt><dd className="mt-1 text-ink">{v}</dd></div>
             ))}
           </dl>
-          <button onClick={() => setDetails(!details)} aria-expanded={details} className="mt-3 text-sm text-strategy-deep underline underline-offset-4">{details ? "Hide details" : "See details"}</button>
+          <button onClick={() => setDetails(!details)} aria-expanded={details} className="tap mt-3 text-sm text-ink underline decoration-accent decoration-2 underline-offset-4">{details ? "Hide details" : "See details"}</button>
           {details && <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink">{plan.details.map((d) => <li key={d}>{d}</li>)}</ul>}
           <DeskButton className="mt-6 w-full" size="lg" onClick={startAd} disabled={!!busy}>Create my ad</DeskButton>
         </section>
@@ -323,7 +323,7 @@ export default function FirstAdFlow() {
               <div className="mt-4 rounded-card border border-rule bg-white p-4">
                 <Label>Caption</Label>
                 <p className="mt-1 whitespace-pre-line text-sm text-ink">{s.ad.caption}</p>
-                <button onClick={() => navigator.clipboard.writeText(s.ad!.caption).catch(() => undefined)} className="mt-2 text-sm text-strategy-deep underline">Copy caption</button>
+                <button onClick={() => navigator.clipboard.writeText(s.ad!.caption).catch(() => undefined)} className="tap mt-2 text-sm text-ink underline decoration-accent decoration-2 underline-offset-4">Copy caption</button>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <DeskButton onClick={download} disabled={!!busy}>Download</DeskButton>
@@ -335,7 +335,7 @@ export default function FirstAdFlow() {
                   <p className="text-sm text-muted">Changes the offer and button for free. For a new headline, try another style.</p>
                   <OfferFields value={draft} onChange={(o) => setDraft({ ...o, cta: draft.cta })} />
                   <Input label="Button" value={draft.cta ?? ""} onChange={(cta) => setDraft({ ...draft, cta })} maxLength={24} />
-                  <DeskButton className="mt-4 w-full" onClick={applyEdit} disabled={!!busy}>Update ad</DeskButton>
+                  <DeskButton variant="secondary" className="mt-4 w-full" onClick={applyEdit} disabled={!!busy}>Update ad</DeskButton>
                 </div>
               )}
               <div className="mt-6">
@@ -366,7 +366,7 @@ function Title({ children }: { children: React.ReactNode }) {
 function Input({ label, value, onChange, placeholder, rows, maxLength }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; maxLength?: number;
 }) {
-  const cls = "mt-2 w-full rounded-card border border-rule bg-white px-4 py-3 text-base text-ink outline-none focus:border-strategy focus:shadow-focus";
+  const cls = "mt-2 w-full px-4 py-3 text-base";
   return (
     <label className="mt-4 block">
       <span className="text-sm font-medium text-ink">{label}</span>

@@ -113,7 +113,7 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
           <Label>Living memory</Label>
           <span className="ml-3 font-display text-base text-ink">Brand book</span>
         </div>
-        <Link href="/dashboard" className="text-sm text-muted hover:text-ink">Back to desk</Link>
+        <Link href="/dashboard" className="tap text-sm text-muted hover:text-ink">Back to desk</Link>
       </header>
 
       <div className="mx-auto max-w-3xl px-5 py-9 sm:px-8">
@@ -169,14 +169,14 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
               <button
                 onClick={() => logoInputRef.current?.click()}
                 disabled={logoBusy}
-                className="h-9 rounded-[8px] bg-strategy px-4 text-sm font-medium text-white hover:bg-strategy-deep disabled:opacity-50"
+                className="h-9 rounded bg-strategy px-4 text-sm font-medium text-white hover:bg-strategy-deep disabled:opacity-50"
               >
                 {logoBusy ? "Uploading…" : profile.logo_url ? "Replace logo" : "Upload logo"}
               </button>
               {profile.logo_url && !logoBusy && (
                 <button
                   onClick={removeLogo}
-                  className="h-9 rounded-[8px] border border-rule bg-white px-3 text-sm text-muted hover:border-strategy hover:text-strategy-deep"
+                  className="h-9 rounded border border-rule bg-white px-3 text-sm text-muted hover:border-strategy hover:text-strategy-deep"
                 >
                   Remove
                 </button>
@@ -211,8 +211,8 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
                   </div>
                   {isEditing ? (
                     <div className="flex gap-2">
-                      <button onClick={() => setEditing(null)} className="h-9 rounded-[8px] border border-rule bg-white px-3 text-sm text-muted">Cancel</button>
-                      <button onClick={() => save(key)} disabled={saving} className="h-9 rounded-[8px] bg-strategy px-4 text-sm font-medium text-white disabled:opacity-50">
+                      <button onClick={() => setEditing(null)} className="h-9 rounded border border-rule bg-white px-3 text-sm text-muted">Cancel</button>
+                      <button onClick={() => save(key)} disabled={saving} className="h-9 rounded bg-strategy px-4 text-sm font-medium text-white disabled:opacity-50">
                         {saving ? "Saving…" : "Save"}
                       </button>
                     </div>

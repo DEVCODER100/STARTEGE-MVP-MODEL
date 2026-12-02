@@ -36,21 +36,21 @@ export default function PricingPage() {
         {/* Compare */}
         <div className="mt-14">
           <h2 className="font-display text-2xl text-ink">Compare in detail</h2>
-          <div className="mt-4 overflow-hidden rounded-card border border-rule">
+          <div className="mt-4 overflow-x-auto rounded-card border border-rule">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-canvas text-left">
-                  <th className="px-4 py-3 font-medium text-muted">Feature</th>
-                  <th className="px-4 py-3 font-medium text-ink">Beta</th>
-                  <th className="px-4 py-3 font-medium text-ink">Pro</th>
+                  <th className="px-2.5 py-3 sm:px-4 font-medium text-muted">Feature</th>
+                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Beta</th>
+                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Pro</th>
                 </tr>
               </thead>
               <tbody>
                 {compare.map(([f, a, b], i) => (
                   <tr key={f} className={i % 2 ? "bg-white" : "bg-paper/40"}>
-                    <td className="border-t border-rule px-4 py-3 text-ink">{f}</td>
-                    <td className="border-t border-rule px-4 py-3 text-muted">{a}</td>
-                    <td className="border-t border-rule px-4 py-3 text-strategy-deep">{b}</td>
+                    <td className="border-t border-rule px-2.5 py-3 sm:px-4 text-ink">{f}</td>
+                    <td className="border-t border-rule px-2.5 py-3 sm:px-4 text-muted">{a}</td>
+                    <td className="border-t border-rule px-2.5 py-3 sm:px-4 text-strategy-deep">{b}</td>
                   </tr>
                 ))}
               </tbody>
@@ -64,7 +64,7 @@ export default function PricingPage() {
           <div className="mt-4 divide-y divide-rule rounded-card border border-rule bg-white">
             {faqs.map(([q, a]) => (
               <details key={q} className="group p-4">
-                <summary className="flex cursor-pointer items-center justify-between font-medium text-ink">
+                <summary className="tap !flex cursor-pointer items-center justify-between font-medium text-ink">
                   {q}
                   <svg className="text-muted group-open:rotate-45" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
                 </summary>

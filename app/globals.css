@@ -80,6 +80,15 @@
     letter-spacing: -0.02em;
   }
 
+  @media (max-width: 1023px) {
+    .tap {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
   .label {
     color: rgb(var(--fg-muted));
     font-size: 0.8125rem;

@@ -27,7 +27,7 @@ export default function FeedbackButtons({
 
   return (
     <div className="bg-white border border-border rounded-card p-5 shadow-card">
-      <div className="text-text-muted text-xs uppercase tracking-wider mb-3">
+      <div className="text-text-muted text-xs mb-3">
         How did it perform?
       </div>
       <div className="grid grid-cols-3 gap-2">

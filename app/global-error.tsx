@@ -1,5 +1,7 @@
 "use client";
 
+import "./globals.css";
+
 // Catches errors thrown in the root layout itself (providers, fonts). It must
 // render its own <html>/<body> because it replaces the root layout.
 export default function GlobalError({
@@ -12,38 +14,13 @@ export default function GlobalError({
   void error;
   return (
     <html lang="en">
-      <body
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#FBFAF6",
-          color: "#171713",
-          fontFamily: "system-ui, sans-serif",
-          textAlign: "center",
-          padding: "1.5rem",
-        }}
-      >
+      <body className="flex min-h-screen items-center justify-center p-6 text-center font-sans">
         <div>
-          <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
-            Something went wrong.
-          </h1>
-          <p style={{ color: "#706D65", marginBottom: "1.25rem" }}>
-            Please reload the page.
-          </p>
+          <h1 className="mb-2 text-2xl">Something went wrong.</h1>
+          <p className="mb-5 text-muted">Please reload the page.</p>
           <button
             onClick={reset}
-            style={{
-              height: "44px",
-              padding: "0 20px",
-              borderRadius: "9px",
-              border: "none",
-              background: "#087A55",
-              color: "#fff",
-              fontWeight: 500,
-              cursor: "pointer",
-            }}
+            className="h-11 rounded bg-accent px-5 font-medium text-ink hover:bg-accent-hover"
           >
             Reload
           </button>
