@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MarketingNav, MarketingFooter } from "@/components/marketing/Chrome";
 import { HeroLinkForm } from "@/components/marketing/HeroLinkForm";
-import { SampleAds } from "@/components/marketing/SampleAds";
+import { HeroSampleStack, SampleAds } from "@/components/marketing/SampleAds";
 import { TextLink } from "@/components/ui/primitives";
 
 const steps = [
@@ -28,15 +28,18 @@ export default function LandingPage() {
       <main>
         <section className="relative isolate overflow-hidden">
           <div className="hero-glow" aria-hidden />
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-36">
-            <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
-              Your business link in. Your next ad out.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              Stratège turns your business link into a marketing plan and ad images you can post.
-            </p>
-            <HeroLinkForm />
-            <p className="mt-4 text-sm text-muted">Free during private beta. No credit card.</p>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-36 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="min-w-0">
+              <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
+                Your business link in. Your next ad out.
+              </h1>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+                Stratège turns your business link into a marketing plan and ad images you can post.
+              </p>
+              <HeroLinkForm />
+              <p className="mt-4 text-sm text-muted">Free during private beta. No credit card.</p>
+            </div>
+            <HeroSampleStack />
           </div>
         </section>
 

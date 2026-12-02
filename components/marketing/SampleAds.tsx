@@ -28,13 +28,13 @@ const SAMPLES: Sample[] = [
 
 const SLOTS = 4;
 
-function Art({ s }: { s: Sample }) {
+function Art({ s, fade = true }: { s: Sample; fade?: boolean }) {
   const shape = (className: string) => <span className={className} style={{ background: s.pop }} />;
   return (
     <div
       role="img"
       aria-label={`Sample ad for ${s.brand}: ${s.line}. ${s.note}.`}
-      className="sample-in relative flex aspect-[4/5] w-full flex-col overflow-hidden p-4"
+      className={`${fade ? "sample-in " : ""}relative flex aspect-[4/5] w-full flex-col overflow-hidden p-4`}
       style={{ background: s.bg, color: s.fg }}
     >
       {s.layout === "stack" && (
@@ -69,6 +69,31 @@ function Art({ s }: { s: Sample }) {
         </>
       )}
     </div>
+  );
+}
+
+// Hero: three overlapping cards. Phones and tablets show only the top one.
+const HERO_BACK = [
+  { s: SAMPLES[1], place: "-rotate-6 -translate-x-10" },
+  { s: SAMPLES[3], place: "rotate-6 translate-x-10" },
+];
+const HERO_CARD = "overflow-hidden rounded-card shadow-[0_18px_40px_-20px_rgb(10_10_10/0.35)]";
+
+export function HeroSampleStack() {
+  return (
+    <figure className="sample-in mx-auto w-full max-w-[260px]">
+      <div className="relative">
+        {HERO_BACK.map(({ s, place }) => (
+          <div key={s.brand} className={`absolute inset-0 hidden lg:block ${place} ${HERO_CARD}`}>
+            <Art s={s} fade={false} />
+          </div>
+        ))}
+        <div className={`relative ${HERO_CARD}`}>
+          <Art s={SAMPLES[0]} fade={false} />
+        </div>
+      </div>
+      <figcaption className="mt-5 text-center text-sm text-muted">Sample ad</figcaption>
+    </figure>
   );
 }
 
