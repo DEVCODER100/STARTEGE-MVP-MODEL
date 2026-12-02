@@ -39,6 +39,7 @@ export interface PosterRenderState {
   subhead: string;
   extras: PosterExtras;
   accent?: string; // override the sampled accent
+  ctaLook?: CtaLook;
   logoUrl?: string;
   logoCorner?: LogoCorner;
 }
@@ -52,6 +53,7 @@ const FONT_FILES: Record<PosterFontKey, { family: string; files: string[] }> = {
     files: ["Inter_18pt-Regular.ttf", "Inter_18pt-SemiBold.ttf", "Inter_18pt-Bold.ttf", "Inter_18pt-ExtraBold.ttf"],
   },
   anton: { family: "PosterAnton", files: ["Anton-Regular.ttf"] },
+  fraunces: { family: "PosterFraunces", files: ["Fraunces.ttf"] },
   archivo: { family: "PosterArchivo", files: ["ArchivoBlack-Regular.ttf"] },
   orbitron: { family: "PosterOrbitron", files: ["Orbitron-Variable.ttf"] },
   barlow: {
@@ -194,12 +196,15 @@ export function applyTextBudget(input: PosterExtras): { extras: PosterExtras; wa
     .map((b) => clip(b.replace(/[✓✔☑✅]/g, ""), 28, "bullet"))
     .filter((b): b is string => !!b);
   if (bullets.length > 3) warnings.push(`bullets capped at 3 (dropped ${bullets.length - 3})`);
-  const price = clip(input.price, 14, "price");
+  // Offer facts are the founder's own words: drawn EXACTLY as typed, never cut or
+  // reformatted (the layout shrinks or stacks instead; input length is limited at the API).
+  const exact = (v: string | undefined) => (v ?? "").trim() || undefined;
+  const price = exact(input.price);
   const extras: PosterExtras = {
     price,
-    oldPrice: price ? clip(input.oldPrice, 14, "oldPrice") : undefined, // old price only alongside a price
-    discount: clip(input.discount, 12, "discount"),
-    urgency: clip(input.urgency, 40, "urgency"),
+    oldPrice: price ? exact(input.oldPrice) : undefined, // old price only alongside a price
+    discount: exact(input.discount),
+    urgency: exact(input.urgency),
     bullets: bullets.slice(0, 3),
     cta: clip(input.cta, 24, "cta"),
     finePrint: clip(input.finePrint, 90, "finePrint"),
@@ -289,6 +294,7 @@ export interface DrawExtrasOptions {
   accent?: string; // override the sampled accent
   logo?: Buffer; // the user's REAL uploaded logo
   logoCorner?: LogoCorner;
+  ctaLook?: CtaLook; // override the preset's button style (e.g. on a light band)
 }
 export interface DrawExtrasResult {
   buffer: Buffer;
@@ -302,7 +308,8 @@ export interface DrawExtrasResult {
 
 export async function drawPosterExtras(image: Buffer, opts: DrawExtrasOptions): Promise<DrawExtrasResult> {
   ensurePosterFonts();
-  const preset = getPosterPreset(opts.presetId);
+  const base = getPosterPreset(opts.presetId);
+  const preset: PosterPreset = opts.ctaLook ? { ...base, ctaLook: opts.ctaLook } : base;
   const img = await loadImage(image);
   const W = img.width, H = img.height;
   const canvas = createCanvas(W, H);
@@ -471,15 +478,16 @@ export async function drawPosterExtras(image: Buffer, opts: DrawExtrasOptions): 
     y += z.rowMain + z.gap;
   }
 
-  // Row 3 — urgency line: tracked uppercase
+  // Row 3 — offer date / urgency line, exactly as typed. The accent is used only when
+  // it is readable on the pixels actually behind this line.
   if (e.urgency) {
     const cy = y + z.rowUrg / 2;
     ctx.font = `700 ${z.urg}px ${fam(preset.bodyFont)}`;
-    ctx.letterSpacing = `${(preset.tracking * z.urg).toFixed(1)}px`;
-    ctx.fillStyle = contrast(accentLum, bgLum) >= 3 ? accent : textColor;
+    const local = zoneLum(ctx, Math.round(W * 0.2), Math.round(y), Math.round(W * 0.6), z.rowUrg);
+    const fallbackInk = contrast(1, local) >= contrast(0.004, local) ? "#FFFFFF" : "#111111";
+    ctx.fillStyle = contrast(accentLum, local) >= 4.5 ? accent : fallbackInk;
     ctx.textAlign = "center";
-    ctx.fillText(e.urgency.toUpperCase(), W / 2, cy + 1);
-    ctx.letterSpacing = "0px";
+    ctx.fillText(e.urgency, W / 2, cy + 1, innerW);
     y += z.rowUrg + z.gap;
   }
 

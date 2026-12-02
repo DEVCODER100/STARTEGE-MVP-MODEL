@@ -16,7 +16,11 @@ export type EventType =
   | "angle_copied"
   | "image_generated"
   | "image_downloaded"
-  | "limit_hit";
+  | "limit_hit"
+  | "onboarding_started"
+  | "onboarding_step"
+  | "first_ad"
+  | "ad_feedback";
 
 /**
  * Fire-and-forget behaviour log. Never throws — analytics must not break UX.

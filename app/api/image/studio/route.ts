@@ -13,7 +13,8 @@ import { isAllowedImageUrl } from "@/lib/storage";
 import { isAdMode } from "@/lib/ad-brief";
 import { isFrameType } from "@/lib/device-frames";
 import { IMAGE_ROLES, isMood, isArchetype } from "@/lib/resolved-brief";
-import { recordArchetype } from "@/lib/repeat-guard";
+import { recordArchetype, recentStyles, recordStyle } from "@/lib/repeat-guard";
+import { posterEnabled } from "@/lib/poster-prompt";
 import { limits } from "@/lib/security";
 import { logEvent } from "@/lib/events";
 import { errorJson } from "@/lib/http";
@@ -130,7 +131,8 @@ export async function POST(req: Request) {
             photoUrl: legacyPhotoUrl,
             mode,
             useBrandLogo: parsed.data.useBrandLogo,
-            poster: parsed.data.poster,
+            poster: parsed.data.poster ?? posterEnabled(), // the flag turns it on for the Studio UI
+            avoidStyles: await recentStyles(user.id),
             brief: brief
               ? {
                   productSource:
@@ -160,6 +162,8 @@ export async function POST(req: Request) {
     await consumeImage(user.id);
     await logEvent(user.id, "image_generated", { kind: "studio", fallback: result.fallback });
     await recordArchetype(user.id, result.archetype); // repeat-guard history
+    const styleId = (result.debug.levers as { styleId?: unknown }).styleId;
+    if (typeof styleId === "string") await recordStyle(user.id, styleId);
 
     // Save to the Library (best-effort — never fail the request on this).
     try {

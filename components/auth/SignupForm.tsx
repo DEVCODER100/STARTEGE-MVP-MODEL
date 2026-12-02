@@ -144,13 +144,12 @@ export default function SignupForm() {
           <div className="lg:hidden">
             <BrandLogo />
           </div>
-          <Label>Create your account</Label>
+          <Label>Free to start</Label>
           <h1 className="mt-1 font-display text-3xl leading-tight text-ink">
-            Leave with your first ready-to-post idea.
+            Create your first ad
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Create your brand profile and Stratège will hand you something postable before
-            you finish signing up.
+            Tell us about your business and get one ad you would actually post.
           </p>
           <form className="mt-6 space-y-4" onSubmit={submit}>
             <Field label="Your name" placeholder="Aarohi Mehta" value={name} onChange={setName} autoComplete="name" />
@@ -158,7 +157,7 @@ export default function SignupForm() {
             <Field label="Password" type="password" placeholder="At least 8 characters" value={password} onChange={setPassword} autoComplete="new-password" />
             {error && <p className="text-sm text-red-600">{error}</p>}
             <DeskButton type="submit" size="lg" className="w-full" disabled={busy}>
-              {busy ? "Creating your account…" : "Create my brand profile"}
+              {busy ? "Creating your account…" : "Create your first ad"}
             </DeskButton>
           </form>
 

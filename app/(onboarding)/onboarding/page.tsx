@@ -1,4 +1,4 @@
-import OnboardingFlow from "@/components/onboarding/OnboardingFlow";
+import FirstAdFlow from "@/components/onboarding/FirstAdFlow";
 import Link from "next/link";
 import { LogoMark } from "@/components/ui/Logo";
 
@@ -10,10 +10,10 @@ export default function OnboardingPage() {
           <LogoMark size={22} />
           <span className="font-display text-base text-ink">Stratège</span>
         </Link>
-        <span className="label">Building your brand memory</span>
+        <span className="label">Create your first ad</span>
       </header>
       <div className="mx-auto flex min-h-[calc(100vh-56px)] max-w-2xl flex-col items-center px-5 py-8 sm:py-12">
-        <OnboardingFlow />
+        <FirstAdFlow />
       </div>
     </main>
   );

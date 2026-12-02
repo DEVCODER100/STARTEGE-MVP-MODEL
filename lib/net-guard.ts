@@ -91,3 +91,19 @@ export async function safeFetch(
   }
   throw new Error("Too many redirects");
 }
+
+/** Read at most `maxBytes` of a response body, then stop downloading. */
+export async function readCapped(res: Response, maxBytes: number): Promise<Buffer> {
+  const reader = res.body?.getReader();
+  if (!reader) return Buffer.alloc(0);
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (size < maxBytes) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    size += value.length;
+  }
+  await reader.cancel().catch(() => undefined);
+  return Buffer.concat(chunks).subarray(0, maxBytes);
+}

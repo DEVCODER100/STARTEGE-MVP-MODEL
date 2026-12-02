@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import sharp from "sharp";
 import { chat } from "./claude";
-import { safeFetch } from "./net-guard";
+import { safeFetch, readCapped } from "./net-guard";
 import { analyzeCss, classifyFont } from "./dna-css";
 import { renderPage, rendererAvailable } from "./dna-render";
 import {
@@ -61,7 +61,7 @@ async function get(url: string, ms = 12000): Promise<{ ok: boolean; status: numb
       headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/css,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9" },
       signal: AbortSignal.timeout(ms),
     });
-    const text = (await res.text()).slice(0, 1_500_000);
+    const text = (await readCapped(res, 1_500_000)).toString("utf8");
     return { ok: res.ok, status: res.status, text, finalUrl: res.url || url };
   } catch (e) {
     return { ok: false, status: 0, text: "", finalUrl: url, error: e instanceof Error ? e.message.slice(0, 120) : "network error" };
@@ -395,7 +395,7 @@ export async function extractFromUrl(raw: string, opts: { mode?: "auto" | "stati
     try {
       const r = await safeFetch(im.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
       if (!r.ok) continue;
-      const buf = Buffer.from(await r.arrayBuffer());
+      const buf = await readCapped(r, 4_000_001);
       if (buf.length > 4_000_000 || buf.length < 2000) continue;
       imageBufs.push({ label: im.role === "og" ? "og:image" : "hero image", buf });
       dna.images.push({ url: im.url, role: im.role === "og" ? "og" : "hero" });

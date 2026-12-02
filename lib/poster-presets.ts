@@ -7,7 +7,7 @@
 
 export type CtaLook = "glow" | "gradient" | "flat" | "flatLight";
 
-export type PosterFontKey = "inter" | "anton" | "archivo" | "orbitron" | "barlow";
+export type PosterFontKey = "inter" | "anton" | "archivo" | "orbitron" | "barlow" | "fraunces";
 
 export interface PosterPreset {
   id: string;
@@ -64,6 +64,17 @@ export const POSTER_PRESETS: Record<string, PosterPreset> = {
     bodyFont: "barlow",
     ctaLook: "flat",
     tracking: 0.06,
+    emptyZoneFrac: 0.2,
+  },
+  soft_serif: {
+    id: "soft_serif",
+    name: "Soft serif",
+    benchmark: "-",
+    headlineFontPhrase: "warm soft serif",
+    displayFont: "fraunces",
+    bodyFont: "inter",
+    ctaLook: "flat",
+    tracking: 0.04,
     emptyZoneFrac: 0.2,
   },
   centered_spotlight: {

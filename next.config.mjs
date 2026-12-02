@@ -13,6 +13,8 @@ const nextConfig = {
   // Ensure the bundled brand font ships with the image routes on Vercel.
   outputFileTracingIncludes: {
     "/api/image/studio": ["./fonts/**"],
+    "/api/onboarding/ad": ["./fonts/**"],
+    "/api/onboarding/edit": ["./fonts/**"],
     "/api/chat": ["./fonts/**", "./brain.md"],
   },
   async headers() {

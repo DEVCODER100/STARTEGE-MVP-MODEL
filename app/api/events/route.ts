@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 
 // Client-side events (copy, download) post here.
 const Body = z.object({
-  type: z.enum(["angle_copied", "image_downloaded"]),
-  metadata: z.record(z.string(), z.unknown()).optional(),
+  type: z.enum(["angle_copied", "image_downloaded", "onboarding_started", "onboarding_step", "ad_feedback"]),
+  // small, flat values only (no free text)
+  metadata: z.record(z.string().max(30), z.union([z.string().max(60), z.number(), z.boolean()])).optional(),
 });
 
 export async function POST(req: Request) {

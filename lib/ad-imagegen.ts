@@ -12,7 +12,8 @@ import { writeAdCopy, writeBullets, describeScreenshot } from "./ad-copy";
 import { buildPosterPrompt, posterEnabled, POSTER_DEFAULT_ASPECT } from "./poster-prompt";
 import { getPosterPreset, POSTER_PRESET_IDS } from "./poster-presets";
 import { verifyPosterText, type PosterVerification } from "./poster-verify";
-import { currencyForBrand, formatPrice } from "./currency";
+import { createStyledAd } from "./ad-create";
+import { goalFrom } from "./ad-brief-v3";
 import { drawPosterExtras, requiredZoneFrac, type PosterExtras, type PosterRenderState } from "./poster-extras";
 import { isStrategeBrand } from "./brand-locks";
 import { pickStrategePalette, fnv1a } from "./prompt-constants";
@@ -175,6 +176,7 @@ export interface DescribeOptions {
   productDescription?: string; // optional vision description for lookalike
   useBrandLogo?: boolean; // opt-in: place the saved brand logo (brand_profiles.logo_url)
   poster?: boolean; // Ideogram-native poster mode (only honoured when POSTER_MODE=1)
+  avoidStyles?: string[]; // the user's recent ad styles, so the next one differs
   // ── ResolvedBrief overrides (the interpretation layer, when present) ──
   brief?: {
     productSource?: "uploaded" | "named" | "none";
@@ -228,6 +230,9 @@ export async function generateFromDescription(
 
   // Poster mode (flagged): Ideogram draws the whole poster. Stratège's own ads
   // always stay on the Sharp path (brand locks), as do screenshot ads.
+  if (opts.poster && posterEnabled() && !stratege && !isExact && !brief?.productPhotoUrl) {
+    return generateStyledPosterAd(brand, opts, parsed.product || undefined, merged.colors, seed);
+  }
   if (opts.poster && posterEnabled() && !stratege) {
     return generatePosterAd({
       brand,
@@ -352,12 +357,9 @@ export async function generatePosterAd(opts: {
     opts.copy.bullets && opts.copy.bullets.length
       ? opts.copy.bullets
       : await writeBullets({ product, description: opts.description, brand });
-  // Money: the brand's currency (default ₹), Indian digit grouping (12,34,567).
-  const currency = currencyForBrand(brand);
+  // Offer text is drawn exactly as supplied.
   const extras: PosterExtras = {
     ...opts.extras,
-    price: formatPrice(opts.extras?.price, currency),
-    oldPrice: formatPrice(opts.extras?.oldPrice, currency),
     cta: opts.copy.cta,
     bullets,
   };
@@ -459,7 +461,6 @@ export async function generatePosterAd(opts: {
         verification,
         attempts: history.length || 1,
         verificationHistory: history,
-        currency: currency.code,
         colors,
         font: lever.font,
       },
@@ -483,6 +484,7 @@ async function renderPosterState(state: PosterRenderState, baseBuf?: Buffer) {
     presetId: state.presetId,
     zoneFrac: state.zoneFrac,
     accent: state.accent,
+    ctaLook: state.ctaLook,
     logo,
     logoCorner: state.logoCorner,
   });
@@ -505,6 +507,95 @@ export async function rerenderPoster(
   };
   const r = await renderPosterState(next);
   return { url: r.url, state: { ...next, extras: r.drawn }, warnings: r.warnings };
+}
+
+// ─── Phase 1 styled ad (poster mode) ────────────────────────────────────────
+// Distinct style per business, prompt driven by details + goal + offer, offer text
+// drawn by code exactly as the founder typed it. See lib/ad-create.ts.
+async function generateStyledPosterAd(
+  brand: Record<string, unknown>,
+  opts: DescribeOptions,
+  namedProduct: string | undefined,
+  colors: [string, string],
+  seed: string
+): Promise<GeneratedAd> {
+  const brief = opts.brief;
+  const warnings: string[] = [];
+  // The interpreter is a language model: keep a price/discount only if the founder typed it.
+  const typed = (v: string | undefined, label: string) => {
+    if (!v) return undefined;
+    if (opts.description.includes(v)) return v;
+    warnings.push(`${label} "${v}" was not in your words, so it was left off.`);
+    return undefined;
+  };
+  const logoUrl = brief?.logoUrl ?? (opts.useBrandLogo ? defaultLogoUrl(brand) : undefined);
+  let logo: Buffer | undefined;
+  if (logoUrl) {
+    try {
+      logo = await loadImageBuffer(logoUrl);
+    } catch {
+      warnings.push("Your logo could not be read.");
+    }
+  }
+
+  let fallback = false;
+  const ad = await createStyledAd(
+    {
+      business: {
+        name: String(brand.brand_name ?? "Our business"),
+        product: String(brief?.productName || namedProduct || brand.product || ""),
+        audience: String(brand.target_audience ?? "") || undefined,
+        location: String(brand.city ?? "") || undefined,
+      },
+      brand,
+      goal: goalFrom(brand.goal),
+      offer: {
+        price: typed(brief?.price, "Price"),
+        oldPrice: brief?.oldPrice,
+        discount: typed(brief?.discount, "Discount"),
+        date: brief?.urgency,
+      },
+      colors,
+      logo,
+      seed,
+      avoidStyles: opts.avoidStyles,
+    },
+    {
+      render: async ({ prompt, resolution }) => {
+        logPromptConsole(prompt);
+        const r = await generateImages({ prompt, count: 1, resolution });
+        fallback = r.fallback;
+        return loadImageBuffer(r.urls[0]);
+      },
+      check: async (image, expected) => {
+        if (fallback) return { ok: true, spellingOk: true, issues: [] };
+        const v = await verifyPosterText(image, expected);
+        return { ok: v.ok, spellingOk: !v.checked || !!(v.headlineOk && v.subheadOk), issues: v.issues };
+      },
+    }
+  );
+
+  const url = await storeImage(ad.image, "jpg");
+  const backgroundUrl = await storeImage(ad.base, "jpg");
+  await logPromptFile(ad.prompt, url);
+
+  return {
+    url,
+    copy: { headline: ad.headline, subhead: ad.subhead, cta: ad.extras.cta ?? "" },
+    mode: "text",
+    color: "brand",
+    lever: pickLever(seed),
+    archetype: "HERO_TYPE",
+    fallback,
+    posterState: {
+      v: 4, backgroundUrl, presetId: ad.presetId, aspectRatio: "4:5", zoneFrac: ad.zoneFrac,
+      headline: ad.headline, subhead: ad.subhead, extras: ad.extras, accent: ad.accent, ctaLook: ad.ctaLook, logoUrl,
+    },
+    debug: {
+      prompt: ad.prompt,
+      levers: { renderMode: "styled", styleId: ad.styleId, layout: ad.layout, kind: ad.kind, imageCalls: ad.imageCalls, copySource: ad.copySource, warnings: [...warnings, ...ad.warnings] },
+    },
+  };
 }
 
 // ─── Screenshot / SaaS ad (Problem 2) ───────────────────────────────────────
