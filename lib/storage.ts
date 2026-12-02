@@ -1,6 +1,18 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
+import { safeFetch } from "./net-guard";
+
+// A file we stored locally: one plain filename, no sub-folders, no "..".
+const LOCAL_GENERATED = /^\/generated\/(?!\.)[A-Za-z0-9_.-]+$/;
+
+// Resolve a site-relative path and refuse anything that lands outside public/.
+function publicPath(url: string): string {
+  const root = resolve(process.cwd(), "public");
+  const full = resolve(root, url.replace(/^[/\\]+/, ""));
+  if (!full.startsWith(root + sep)) throw new Error("Path outside public/");
+  return full;
+}
 
 /**
  * Store an image buffer and return a public URL.
@@ -54,9 +66,9 @@ export async function deleteImage(url: string): Promise<void> {
       await del(url);
       return;
     }
-    if (url.startsWith("/generated/")) {
+    if (LOCAL_GENERATED.test(url)) {
       const { unlink } = await import("node:fs/promises");
-      await unlink(join(process.cwd(), "public", url.replace(/^\/+/, "")));
+      await unlink(publicPath(url));
     }
   } catch {
     /* ignore */
@@ -70,7 +82,7 @@ export async function deleteImage(url: string): Promise<void> {
  */
 export function isAllowedImageUrl(url: string): boolean {
   if (!url) return false;
-  if (url.startsWith("/generated/")) return true;
+  if (LOCAL_GENERATED.test(url)) return true;
   try {
     const u = new URL(url);
     if (u.protocol !== "https:") return false;
@@ -82,15 +94,15 @@ export function isAllowedImageUrl(url: string): boolean {
 
 /**
  * Load an image into a Buffer. Handles both remote URLs (http/https) and
- * local public paths (e.g. "/generated/xyz.jpg").
+ * local public paths (e.g. "/generated/xyz.jpg"). Remote URLs go through the
+ * SSRF guard (public hosts only, every redirect re-checked); local paths can
+ * never leave public/.
  */
 export async function loadImageBuffer(url: string): Promise<Buffer> {
   if (/^https?:\/\//i.test(url)) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    const res = await safeFetch(url, { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`Failed to fetch image (${res.status})`);
     return Buffer.from(await res.arrayBuffer());
   }
-  // Local /generated/... path → read from the public directory.
-  const rel = url.replace(/^\/+/, "");
-  return readFile(join(process.cwd(), "public", rel));
+  return readFile(publicPath(url));
 }

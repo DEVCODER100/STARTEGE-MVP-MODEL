@@ -1,4 +1,5 @@
 import fs from "fs";
+import { assertPublicUrl } from "./net-guard";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Headless-browser reader for JS-only sites (single-page apps that return an empty
@@ -50,19 +51,49 @@ export function rendererAvailable(): boolean {
   return !!process.env.RENDER_WS_ENDPOINT || !!chromePath();
 }
 
+// Public http(s) only; data:/blob: carry no network request.
+export async function isRequestAllowed(url: string): Promise<boolean> {
+  if (/^(data|blob):/i.test(url)) return true;
+  try {
+    await assertPublicUrl(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function renderPage(url: string, timeoutMs = 25000): Promise<RenderResult> {
   let browser: import("puppeteer-core").Browser | null = null;
   try {
+    await assertPublicUrl(url);
     const puppeteer = (await import("puppeteer-core")).default;
     if (process.env.RENDER_WS_ENDPOINT) {
       browser = await puppeteer.connect({ browserWSEndpoint: process.env.RENDER_WS_ENDPOINT });
     } else {
       const exe = chromePath();
       if (!exe) return { ok: false, error: "no headless browser available on this host" };
-      browser = await puppeteer.launch({ executablePath: exe, headless: true, args: ["--no-sandbox", "--disable-gpu"] });
+      // The sandbox stays ON: we load untrusted pages. CHROME_NO_SANDBOX=1 only for a
+      // container that is itself the isolation boundary.
+      const args = ["--disable-gpu", ...(process.env.CHROME_NO_SANDBOX === "1" ? ["--no-sandbox"] : [])];
+      browser = await puppeteer.launch({ executablePath: exe, headless: true, args });
     }
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 800 });
+    // SSRF guard for EVERY request the page makes (navigation, redirects, sub-resources).
+    // Request interception does not see WebSockets or service workers, so both are off.
+    await page.setBypassServiceWorker(true);
+    // tsx/esbuild wraps named functions in a `__name` helper that doesn't exist in the page;
+    // without this shim every page.evaluate below throws when run from a script.
+    await page.evaluateOnNewDocument("window.__name = window.__name || function (f) { return f; };");
+    await page.evaluateOnNewDocument(() => {
+      for (const k of ["WebSocket", "WebTransport", "RTCPeerConnection", "Worker", "SharedWorker"]) {
+        Object.defineProperty(window, k, { value: undefined, configurable: false });
+      }
+    });
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+      void isRequestAllowed(req.url()).then((ok) => (ok ? req.continue() : req.abort("blockedbyclient"))).catch(() => undefined);
+    });
     const res = await page.goto(url, { waitUntil: "networkidle2", timeout: timeoutMs });
     const status = res?.status() ?? 0;
     if ([401, 403, 429].includes(status)) return { ok: false, blocked: true, status, error: `HTTP ${status}` };

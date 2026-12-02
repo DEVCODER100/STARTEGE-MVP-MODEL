@@ -25,10 +25,11 @@ function isPrivateIPv6(ip: string): boolean {
   const s = ip.toLowerCase();
   if (s === "::1" || s === "::") return true; // loopback / unspecified
   if (s.startsWith("fc") || s.startsWith("fd")) return true; // unique local
-  if (s.startsWith("fe80")) return true; // link-local
+  if (/^fe[89ab]/.test(s)) return true; // link-local fe80::/10
   // IPv4-mapped (::ffff:a.b.c.d) → validate the embedded v4.
   const mapped = s.match(/::ffff:(\d+\.\d+\.\d+\.\d+)$/);
   if (mapped) return isPrivateIPv4(mapped[1]);
+  if (s.startsWith("::ffff:")) return true; // mapped in hex form → fail closed
   return false;
 }
 

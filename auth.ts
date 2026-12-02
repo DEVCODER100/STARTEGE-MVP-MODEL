@@ -70,17 +70,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: "/login",
   },
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       // For OAuth sign-ins, ensure a users row exists and remember the link.
       if (account?.provider && account.provider !== "credentials") {
         const sql = getDb();
         const email = user.email?.toLowerCase();
         if (!email) return false;
+        // Accounts are matched by email, so the provider must vouch for it.
+        if (profile?.email_verified !== true) return false;
 
-        const existing = await sql`
-          SELECT id FROM users WHERE email = ${email} LIMIT 1
+        // A link made earlier wins over the email match.
+        const linked = await sql`
+          SELECT user_id FROM auth_accounts
+          WHERE provider = ${account.provider} AND provider_account_id = ${account.providerAccountId}
+          LIMIT 1
         `;
-        let userId = existing[0]?.id as string | undefined;
+        const existing = linked.length
+          ? []
+          : await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`;
+        let userId = (linked[0]?.user_id ?? existing[0]?.id) as string | undefined;
+
+        // FIRST Google sign-in onto an existing email account: passwords here were never
+        // email-verified, so whoever set it may not own the address. Google just proved
+        // ownership → drop the password so a squatter can't keep access.
+        if (!linked.length && userId) {
+          await sql`UPDATE users SET password_hash = NULL WHERE id = ${userId}`;
+        }
         if (!userId) {
           const inserted = await sql`
             INSERT INTO users (email, name, image)

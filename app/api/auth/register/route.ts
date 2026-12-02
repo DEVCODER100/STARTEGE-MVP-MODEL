@@ -39,31 +39,23 @@ export async function POST(req: Request) {
     const email = parsed.data.email.toLowerCase();
     const name = parsed.data.name?.trim() || null;
 
-    const sql = getDb();
-    const existing = await sql`
-      SELECT id, password_hash FROM users WHERE email = ${email} LIMIT 1
-    `;
-    if (existing[0]?.password_hash) {
-      return NextResponse.json(
-        { error: "An account with that email already exists. Try signing in." },
-        { status: 409 }
-      );
-    }
-
     const hash = await bcrypt.hash(parsed.data.password, 11);
 
-    if (existing[0]) {
-      // Row exists from OAuth — attach password.
-      await sql`
-        UPDATE users
-        SET password_hash = ${hash}, name = COALESCE(${name}, name)
-        WHERE id = ${existing[0].id}
-      `;
-    } else {
-      await sql`
-        INSERT INTO users (email, name, password_hash)
-        VALUES (${email}, ${name}, ${hash})
-      `;
+    // Sign-up only ever CREATES an account. It must never attach a password to an existing
+    // row (e.g. a Google-only account): this request proves nothing about who owns the email.
+    // ON CONFLICT makes the check and the insert one atomic step.
+    const sql = getDb();
+    const created = await sql`
+      INSERT INTO users (email, name, password_hash)
+      VALUES (${email}, ${name}, ${hash})
+      ON CONFLICT (email) DO NOTHING
+      RETURNING id
+    `;
+    if (!created.length) {
+      return NextResponse.json(
+        { error: "An account with that email already exists. Sign in with your password or with Google." },
+        { status: 409 }
+      );
     }
     return NextResponse.json({ ok: true });
   } catch (e: unknown) {
