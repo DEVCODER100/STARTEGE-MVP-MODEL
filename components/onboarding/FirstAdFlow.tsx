@@ -373,7 +373,7 @@ function Input({ label, value, onChange, placeholder, rows, maxLength }: {
       {rows ? (
         <textarea rows={rows} value={value} placeholder={placeholder} maxLength={600} onChange={(e) => onChange(e.target.value)} className={cls} />
       ) : (
-        <input value={value} placeholder={placeholder} maxLength={maxLength ?? 300} onChange={(e) => onChange(e.target.value)} className={cls} />
+        <input aria-label={placeholder} value={value} placeholder={placeholder} maxLength={maxLength ?? 300} onChange={(e) => onChange(e.target.value)} className={cls} />
       )}
     </label>
   );

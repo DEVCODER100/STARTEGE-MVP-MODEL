@@ -174,7 +174,7 @@ export default function ChatMessage({
                       <label className="mb-1 block text-[11px] text-muted">
                         Headline
                       </label>
-                      <input
+                      <input aria-label="Headline"
                         value={headline}
                         onChange={(e) => setHeadline(e.target.value)}
                         className="w-full rounded border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
@@ -185,7 +185,7 @@ export default function ChatMessage({
                         <label className="mb-1 block text-[11px] text-muted">
                           Subheadline
                         </label>
-                        <input
+                        <input aria-label="Subtext"
                           value={subhead}
                           onChange={(e) => setSubhead(e.target.value)}
                           className="w-full rounded border border-rule bg-white px-2.5 py-1.5 text-sm text-ink outline-none focus:border-strategy"
@@ -196,7 +196,7 @@ export default function ChatMessage({
                       <label className="mb-1 block text-[11px] text-muted">
                         CTA (optional)
                       </label>
-                      <input
+                      <input aria-label="Button text"
                         value={cta}
                         onChange={(e) => setCta(e.target.value)}
                         placeholder="e.g. Shop Now"

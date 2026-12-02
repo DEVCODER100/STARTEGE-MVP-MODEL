@@ -199,7 +199,7 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
                     <Label>{hint}</Label>
                     <h2 className="mt-1 font-display text-2xl text-ink">{label}</h2>
                     {isEditing ? (
-                      <textarea
+                      <textarea aria-label="Edit this detail"
                         value={draft}
                         onChange={(event) => setDraft(event.target.value)}
                         rows={3}

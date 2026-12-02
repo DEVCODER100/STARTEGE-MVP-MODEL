@@ -413,12 +413,12 @@ export default function ImageStudioPage() {
 
         {/* RIGHT — Describe */}
         <div className="flex flex-col px-6 py-7 sm:px-8">
-          <h1 className="font-display text-2xl leading-tight text-ink">Describe what you want</h1>
+          <h2 className="font-display text-2xl leading-tight text-ink">Describe what you want</h2>
           <p className="mt-1 text-sm text-muted">
             Pick cards on the left or type here — this text is what Stratège uses.
           </p>
 
-          <textarea
+          <textarea aria-label="Describe what you want"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={PLACEHOLDER}
@@ -468,7 +468,7 @@ export default function ImageStudioPage() {
             {assets.length > 0 && !showUpload && (
               <>
                 <p className="mt-1 text-xs text-muted">Pick from your Brand Book — saved once, reusable forever.</p>
-                <select
+                <select aria-label="Pick from your Brand Book"
                   value={selectedAssetId}
                   onChange={(e) => setSelectedAssetId(e.target.value)}
                   className="mt-2 w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink outline-none focus:border-strategy"
@@ -487,7 +487,7 @@ export default function ImageStudioPage() {
                     <img src={selectedAsset.thumbnail_url || selectedAsset.asset_url} alt={selectedAsset.asset_name} className="h-12 w-16 rounded border border-rule object-cover" />
                     <div className="flex-1">
                       <span className="block text-[11px] text-muted">Used {selectedAsset.use_count} time{selectedAsset.use_count === 1 ? "" : "s"}</span>
-                      <select
+                      <select aria-label="How to use this asset"
                         value={frameOverride}
                         onChange={(e) => setFrameOverride(e.target.value as Frame)}
                         className="mt-1 w-full rounded-lg border border-rule bg-white px-2 py-1 text-xs text-ink outline-none focus:border-strategy"

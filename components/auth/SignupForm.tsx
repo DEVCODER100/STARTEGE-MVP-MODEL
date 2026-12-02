@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -53,11 +53,6 @@ function Field({
 function RotatingProof() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = window.setInterval(() => setI((p) => (p + 1) % gallery.length), 4200);
-    return () => window.clearInterval(t);
-  }, [reduce]);
   const g = gallery[i];
   return (
     <div className="relative hidden flex-col justify-between overflow-hidden border-r border-rule bg-tint p-10 text-ink lg:flex">
@@ -84,9 +79,18 @@ function RotatingProof() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="relative flex gap-1.5">
+      <div className="relative flex">
         {gallery.map((_, j) => (
-          <span key={j} className={`h-1 rounded-full transition-all ${j === i ? "w-6 bg-ink" : "w-2 bg-ink/20"}`} />
+          <button
+            key={j}
+            type="button"
+            onClick={() => setI(j)}
+            aria-label={`Show example ${j + 1}`}
+            aria-pressed={j === i}
+            className="flex h-8 min-w-6 items-center justify-center px-1"
+          >
+            <span className={`h-1 rounded-full transition-all ${j === i ? "w-6 bg-ink" : "w-2 bg-ink/20"}`} />
+          </button>
         ))}
       </div>
     </div>

@@ -54,6 +54,12 @@
     outline-offset: 2px;
   }
 
+  /* Element + pseudo-class, so the ring wins over `outline-none`. */
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
   input, textarea, select {
     background-color: rgb(var(--bg));
     color: rgb(var(--fg));

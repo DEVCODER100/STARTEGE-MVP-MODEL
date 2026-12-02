@@ -97,7 +97,7 @@ export function TapGrid({
       </div>
       {allowOther && showOther && (
         <div className="flex gap-2">
-          <input
+          <input aria-label="Your answer"
             type="text"
             value={otherText}
             onChange={(e) => setOtherText(e.target.value)}
@@ -165,7 +165,7 @@ export function TextField({
   placeholder?: string;
 }) {
   return (
-    <textarea
+    <textarea aria-label="Your answer"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}

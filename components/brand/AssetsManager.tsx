@@ -133,7 +133,7 @@ export default function AssetsManager() {
                   </button>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <select
+                  <select aria-label="Asset type"
                     value={a.asset_type}
                     onChange={(e) => changeType(a, e.target.value as AssetType)}
                     className={`rounded-full px-2 py-0.5 text-[11px] font-medium outline-none ${TYPE_PILL[a.asset_type]}`}
@@ -266,7 +266,7 @@ function UploadAssetModal({
 
         {/* Step 3 — name */}
         <p className="mt-4 text-sm font-medium text-ink">Name <span className="text-muted">(optional)</span></p>
-        <input
+        <input aria-label="Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Stratège dashboard"
@@ -276,7 +276,7 @@ function UploadAssetModal({
 
         {/* Step 4 — frame */}
         <p className="mt-4 text-sm font-medium text-ink">How should it appear in ads?</p>
-        <select
+        <select aria-label="How should it appear in ads?"
           value={frame}
           onChange={(e) => { frameTouched.current = true; setFrame(e.target.value as FrameDefault); }}
           className="mt-2 w-full rounded-card border border-rule bg-white px-3 py-2 text-sm text-ink outline-none focus:border-strategy"
