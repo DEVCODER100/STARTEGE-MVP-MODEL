@@ -233,7 +233,7 @@ export default function OnboardingFlow() {
                 <span className="text-sm font-medium text-ink">Website URL</span>
                 <input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://yourbrand.com" className="mt-2 h-12 w-full rounded-card border border-rule bg-white px-4 text-ink outline-none focus:border-strategy focus:shadow-focus" />
               </label>
-              {error && <p className="mt-3 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-accent">{error}</p>}
+              {error && <p className="mt-3 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-ink">{error}</p>}
               {notice && <p className="mt-3 rounded-card border border-rule bg-white p-3 text-sm text-ink">{notice}</p>}
               <DeskButton onClick={importBrand} disabled={busy} size="lg" className="mt-6 w-full">{busy ? "Reading your brand…" : "Read my brand"}</DeskButton>
 
@@ -287,7 +287,7 @@ export default function OnboardingFlow() {
               ) : (
                 <p className="mt-6 text-sm text-muted">We’ll choose colours together later.</p>
               )}
-              {error && <p className="mt-3 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-accent">{error}</p>}
+              {error && <p className="mt-3 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-ink">{error}</p>}
               <div className="mt-6 flex gap-3"><DeskButton variant="ghost" onClick={() => setStep(0)}>Back</DeskButton><DeskButton className="flex-1" onClick={confirmDna} disabled={busy}>{busy ? "Saving…" : "Looks right — continue"}</DeskButton></div>
             </>
           )}

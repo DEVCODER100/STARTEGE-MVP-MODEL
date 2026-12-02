@@ -90,7 +90,7 @@ export default async function AdminPage() {
           <h1 className="font-display text-3xl text-text-primary">
             Admin · tester activity
           </h1>
-          <a href="/shipped" className="text-accent text-sm hover:underline">
+          <a href="/shipped" className="text-ink text-sm hover:underline">
             ← Back to app
           </a>
         </div>
@@ -191,7 +191,7 @@ export default async function AdminPage() {
                 <span className="text-text-muted w-[88px] shrink-0">
                   {ago(e.created_at)}
                 </span>
-                <span className="font-medium text-accent w-[140px] shrink-0">
+                <span className="font-medium text-ink w-[140px] shrink-0">
                   {e.type as string}
                 </span>
                 <span className="text-text-secondary truncate">

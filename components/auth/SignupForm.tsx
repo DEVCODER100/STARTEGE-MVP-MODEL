@@ -67,7 +67,7 @@ function RotatingProof() {
       </div>
       <div className="relative">
         <Label>What founders made today</Label>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={i}
             initial={reduce ? false : { opacity: 0, y: 14 }}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DeskButton, Label, Pill } from "@/components/ui/primitives";
 import { buildPlan } from "@/lib/onboarding-plan";
+import { PENDING_LINK_KEY } from "@/lib/pending-link";
 import type { Goal, Offer } from "@/lib/ad-brief-v3";
 
 // Sign up → business → correct → goal → offer → plan → first ad.
@@ -78,9 +79,11 @@ export default function FirstAdFlow() {
         const key = `stratege.firstad.${data.user?.id ?? "me"}`;
         let saved: Saved | null = null;
         try { saved = JSON.parse(localStorage.getItem(key) ?? "null"); } catch { /* ignore */ }
-        if (saved) setS({ ...EMPTY, ...saved });
+        let link: string | null = null; // typed on the landing page
+        try { link = sessionStorage.getItem(PENDING_LINK_KEY); } catch { /* ignore */ }
+        if (saved) setS({ ...EMPTY, ...saved, ...(link && (saved.step ?? "business") === "business" ? { url: link, mode: "link" as const } : {}) });
         else {
-          setS({ ...EMPTY, startedAt: Date.now(), url: data.profile?.website ?? "" });
+          setS({ ...EMPTY, startedAt: Date.now(), url: link ?? data.profile?.website ?? "" });
           track("onboarding_started");
         }
         setStorageKey(key);
@@ -92,7 +95,10 @@ export default function FirstAdFlow() {
 
   useEffect(() => {
     if (!storageKey) return;
-    try { localStorage.setItem(storageKey, JSON.stringify(s)); } catch { /* private window */ }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(s));
+      sessionStorage.removeItem(PENDING_LINK_KEY); // now part of the saved progress
+    } catch { /* private window */ }
   }, [s, storageKey]);
 
   const go = (step: Step) => {
@@ -226,7 +232,7 @@ export default function FirstAdFlow() {
         <span className="text-xs text-muted">Step {index + 1} of {ORDER.length}</span>
       </div>
 
-      {error && <p role="alert" className="mb-4 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-accent">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-ink">{error}</p>}
       {busy && <p role="status" className="mb-4 rounded-card border border-rule bg-white p-3 text-sm text-ink">{busy}</p>}
 
       {s.step === "business" && (
@@ -313,7 +319,7 @@ export default function FirstAdFlow() {
               {s.ad.mock && <p className="mt-3 text-sm text-muted">Test mode: the picture is a placeholder.</p>}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={s.ad.url} alt={`Ad: ${s.ad.headline}`} className="mt-4 w-full rounded-card border border-rule" />
-              {s.ad.warnings.length > 0 && <ul className="mt-2 text-xs text-accent">{s.ad.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
+              {s.ad.warnings.length > 0 && <ul className="mt-2 text-xs text-ink">{s.ad.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
               <div className="mt-4 rounded-card border border-rule bg-white p-4">
                 <Label>Caption</Label>
                 <p className="mt-1 whitespace-pre-line text-sm text-ink">{s.ad.caption}</p>

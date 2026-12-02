@@ -89,7 +89,7 @@ export default function ChatInterface({
       >
         <div className={desk ? "space-y-4" : "mx-auto max-w-[720px] space-y-5"}>
           {fallback && (
-            <div className="rounded-card border border-accent/30 bg-accent-tint px-3 py-2 text-xs text-accent">
+            <div className="rounded-card border border-accent/30 bg-accent-tint px-3 py-2 text-xs text-ink">
               Demo mode — the AI provider is unavailable, so this reply is a placeholder.
             </div>
           )}

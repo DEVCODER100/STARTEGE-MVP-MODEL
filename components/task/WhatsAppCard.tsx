@@ -36,7 +36,7 @@ export default function WhatsAppCard({
             <span className="text-text-secondary text-xs">Status</span>
             <button
               onClick={() => copy("status", status)}
-              className="text-xs text-accent hover:text-accent-light"
+              className="text-xs text-ink hover:text-muted"
             >
               {copied === "status" ? "Copied ✓" : "Copy"}
             </button>
@@ -54,7 +54,7 @@ export default function WhatsAppCard({
             <div className="flex items-center gap-3">
               <button
                 onClick={() => copy("bc", broadcast)}
-                className="text-xs text-accent hover:text-accent-light"
+                className="text-xs text-ink hover:text-muted"
               >
                 {copied === "bc" ? "Copied ✓" : "Copy"}
               </button>
@@ -62,7 +62,7 @@ export default function WhatsAppCard({
                 href={`https://wa.me/?text=${encodeURIComponent(broadcast)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-accent hover:text-accent-light"
+                className="text-xs text-ink hover:text-muted"
               >
                 Open WhatsApp →
               </a>

@@ -6,20 +6,13 @@ import { signOut, useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
 import { LogoMark } from "@/components/ui/Logo";
 import { Label } from "@/components/ui/primitives";
+import { NAV } from "./nav";
 
 interface ChatSummary {
   id: string;
   title: string;
   updated_at: string;
 }
-
-const NAV = [
-  ["/dashboard", "The desk"],
-  ["/task", "Image studio"],
-  ["/library", "Library"],
-  ["/brand", "Brand book"],
-  ["/upgrade", "Plans"],
-] as const;
 
 // Top bar + slide-in drawer for screens under `lg`, where the desktop Sidebar is
 // hidden. Without this, mobile/tablet users have no nav, profile, or sign-out.
@@ -87,7 +80,7 @@ export default function MobileNav() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-white/60"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/[0.04]"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />
@@ -100,7 +93,7 @@ export default function MobileNav() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Profile and menu"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-tint font-medium text-accent"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink"
         >
           {initial}
         </button>
@@ -114,7 +107,7 @@ export default function MobileNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="absolute inset-y-0 left-0 flex w-[84%] max-w-xs flex-col bg-paper shadow-2xl"
+            className="absolute inset-y-0 left-0 flex w-[84%] max-w-xs flex-col bg-tint shadow-elevated"
           >
             <div className="flex h-14 items-center justify-between border-b border-rule px-4">
               <div className="flex items-center gap-2">
@@ -124,7 +117,7 @@ export default function MobileNav() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-white/60"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-ink/[0.04]"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -135,7 +128,7 @@ export default function MobileNav() {
             <div className="px-3 py-3">
               <button
                 onClick={newChat}
-                className="flex w-full items-center gap-2 rounded-[9px] bg-strategy px-3 py-2.5 text-sm font-medium text-white hover:bg-strategy-deep"
+                className="flex w-full items-center gap-2 rounded border border-rule bg-white px-3 py-2.5 text-sm font-medium text-ink hover:border-ink/40"
               >
                 <span className="text-lg leading-none">+</span>
                 New work
@@ -147,11 +140,12 @@ export default function MobileNav() {
                 <Link
                   key={href}
                   href={href}
+                  aria-current={pathname === href ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={`mb-0.5 flex min-h-11 items-center rounded-md px-3 text-sm ${
                     pathname === href
-                      ? "bg-white font-medium text-ink shadow-sm"
-                      : "text-ink/80 hover:bg-white/60"
+                      ? "bg-ink/[0.07] font-medium text-ink"
+                      : "text-ink/80 hover:bg-ink/[0.04]"
                   }`}
                 >
                   {label}
@@ -166,7 +160,7 @@ export default function MobileNav() {
                   <button
                     key={chat.id}
                     onClick={() => openChat(chat.id)}
-                    className="block w-full rounded-md px-3 py-2 text-left hover:bg-white/60"
+                    className="block w-full rounded-md px-3 py-2 text-left hover:bg-ink/[0.04]"
                   >
                     <span className="block truncate text-sm text-ink">{chat.title}</span>
                   </button>
@@ -180,7 +174,7 @@ export default function MobileNav() {
 
             <div className="border-t border-rule p-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-tint font-medium text-accent">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink">
                   {initial}
                 </span>
                 <div className="min-w-0 flex-1">

@@ -41,7 +41,7 @@ export function MarginNote({
   tone?: "strategy" | "accent";
 }) {
   const bar = tone === "accent" ? "bg-accent" : "bg-strategy";
-  const text = tone === "accent" ? "text-accent" : "text-strategy-deep";
+  const text = tone === "accent" ? "text-ink" : "text-strategy-deep";
   return (
     <aside className="relative flex gap-3 pl-px">
       <span className={cn("mt-0.5 w-[3px] shrink-0 rounded-full", bar)} aria-hidden />
@@ -79,7 +79,7 @@ export function InkUnderline({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
-  const color = tone === "accent" ? "#E8793B" : "#087A55";
+  const color = tone === "accent" ? "rgb(var(--accent))" : "rgb(var(--fg))";
   return (
     <span className="relative inline-block">
       <span className="relative z-10">{children}</span>

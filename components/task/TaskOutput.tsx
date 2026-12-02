@@ -62,7 +62,7 @@ export default function TaskOutput({
 
       {campaign.why_this_works && (
         <div className="rounded-card border-l-2 border-accent bg-bg-accent-dk px-4 py-3">
-          <div className="text-accent text-[10px] uppercase tracking-wider mb-1">
+          <div className="text-ink text-[10px] uppercase tracking-wider mb-1">
             Why this works
           </div>
           <p className="text-text-primary text-sm leading-relaxed">
@@ -108,7 +108,7 @@ function Tag({
   return (
     <span
       className={`px-2.5 py-1 text-xs rounded-pill ${
-        muted ? "bg-bg-soft text-text-secondary" : "bg-bg-accent-dk text-accent"
+        muted ? "bg-bg-soft text-text-secondary" : "bg-bg-accent-dk text-ink"
       }`}
     >
       {children}

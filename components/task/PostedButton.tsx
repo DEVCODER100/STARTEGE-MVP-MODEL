@@ -30,7 +30,7 @@ export default function PostedButton({
       className={`w-full py-3 rounded-card font-medium text-sm shadow-card transition-colors ${
         posted
           ? "bg-bg-soft text-text-muted cursor-default"
-          : "bg-accent hover:bg-accent-light text-white"
+          : "bg-accent hover:bg-accent-hover text-ink"
       }`}
     >
       {posted ? "Marked as posted ✓" : `I posted this — open ${platform}`}

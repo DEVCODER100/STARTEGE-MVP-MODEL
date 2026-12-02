@@ -6,16 +6,16 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "accent";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "border border-strategy-deep/20 bg-strategy text-white shadow-sm hover:bg-strategy-deep",
-  secondary: "border border-rule bg-white text-ink hover:border-ink/30 hover:bg-canvas",
+  primary: "border border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover",
+  secondary: "border border-rule bg-white text-ink hover:border-ink/40 hover:bg-tint",
   ghost: "border border-transparent bg-transparent text-ink hover:bg-ink/[0.05]",
-  accent: "border border-black/5 bg-accent text-white hover:brightness-95",
+  accent: "border border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 rounded-[7px] px-3.5 text-sm",
-  md: "h-11 rounded-[9px] px-5 text-[0.95rem]",
-  lg: "h-12 min-w-11 rounded-[10px] px-6 text-base",
+  sm: "h-9 rounded px-3.5 text-sm",
+  md: "h-11 rounded px-5 text-[0.95rem]",
+  lg: "h-12 min-w-11 rounded px-6 text-base",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -51,7 +51,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-1.5 font-medium text-ink underline decoration-strategy decoration-2 underline-offset-4 transition-colors hover:decoration-accent",
+        "inline-flex items-center gap-1.5 font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-ink",
         className
       )}
     >
@@ -71,7 +71,7 @@ export function StatusTag({ status }: { status: string }) {
     <span className={cn(
       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
       posted ? "border-strategy/30 bg-strategy-tint text-strategy-deep" :
-      review ? "border-accent/30 bg-accent-tint text-accent" :
+      review ? "border-rule bg-white text-ink" :
       "border-rule bg-paper text-muted"
     )}>
       <span className={cn("h-1.5 w-1.5 rounded-full", posted ? "bg-strategy" : review ? "bg-accent" : "bg-muted")} />
@@ -95,9 +95,9 @@ export function Pill({
       onClick={onClick}
       aria-pressed={selected}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-all duration-micro",
+        "inline-flex h-9 items-center gap-1.5 rounded border px-3.5 text-sm transition-all duration-micro",
         selected
-          ? "border-strategy bg-strategy-tint font-medium text-strategy-deep ring-1 ring-strategy"
+          ? "border-ink bg-tint font-medium text-ink ring-1 ring-ink"
           : "border-rule bg-white text-ink hover:border-ink/30"
       )}
     >

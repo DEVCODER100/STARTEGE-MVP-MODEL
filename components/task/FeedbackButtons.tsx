@@ -39,7 +39,7 @@ export default function FeedbackButtons({
               onClick={() => select(o.value)}
               className={`flex flex-col items-center gap-1 px-3 py-3 rounded-lg border text-xs transition-colors ${
                 on
-                  ? "bg-bg-accent-dk border-accent text-accent"
+                  ? "bg-bg-accent-dk border-accent text-ink"
                   : "bg-white border-border text-text-secondary hover:border-accent"
               }`}
             >

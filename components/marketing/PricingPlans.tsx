@@ -57,7 +57,7 @@ export function PricingPlans({
             }`}
           >
             {p.featured && (
-              <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-medium text-white">
+              <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-medium text-ink">
                 Most founders pick this
               </span>
             )}

@@ -6,20 +6,13 @@ import { signOut, useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
 import { LogoMark } from "@/components/ui/Logo";
 import { Label } from "@/components/ui/primitives";
+import { NAV } from "./nav";
 
 interface ChatSummary {
   id: string;
   title: string;
   updated_at: string;
 }
-
-const NAV = [
-  ["/dashboard", "The desk"],
-  ["/task", "Image studio"],
-  ["/library", "Library"],
-  ["/brand", "Brand book"],
-  ["/upgrade", "Plans"],
-] as const;
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -51,7 +44,7 @@ export default function Sidebar() {
   const initial = name.slice(0, 1).toUpperCase();
 
   return (
-    <aside className="hidden w-60 shrink-0 flex-col border-r border-rule bg-paper/75 lg:flex">
+    <aside className="hidden w-60 shrink-0 flex-col border-r border-rule bg-tint lg:flex">
       <Link href="/" className="flex h-14 items-center gap-2 border-b border-rule px-4">
         <LogoMark size={24} />
         <span className="font-display text-lg text-ink">Stratège</span>
@@ -60,7 +53,7 @@ export default function Sidebar() {
       <div className="px-3 py-3">
         <button
           onClick={newChat}
-          className="flex w-full items-center gap-2 rounded-[9px] bg-strategy px-3 py-2 text-sm font-medium text-white hover:bg-strategy-deep"
+          className="flex w-full items-center gap-2 rounded border border-rule bg-white px-3 py-2 text-sm font-medium text-ink hover:border-ink/40"
         >
           <span className="text-lg leading-none">+</span>
           New work
@@ -72,10 +65,11 @@ export default function Sidebar() {
           <Link
             key={href}
             href={href}
+            aria-current={pathname === href ? "page" : undefined}
             className={`mb-0.5 flex min-h-10 items-center rounded-md px-3 text-sm ${
               pathname === href
-                ? "bg-white font-medium text-ink shadow-sm"
-                : "text-ink/75 hover:bg-white/60"
+                ? "bg-ink/[0.07] font-medium text-ink"
+                : "text-ink/75 hover:bg-ink/[0.04]"
             }`}
           >
             {label}
@@ -90,11 +84,11 @@ export default function Sidebar() {
             key={chat.id}
             onClick={() => router.push(`/dashboard?c=${chat.id}`)}
             className={`block w-full rounded-md px-3 py-2 text-left ${
-              activeChatId === chat.id ? "bg-white shadow-sm" : "hover:bg-white/60"
+              activeChatId === chat.id ? "bg-ink/[0.07]" : "hover:bg-ink/[0.04]"
             }`}
           >
             <span className="block truncate text-sm text-ink">{chat.title}</span>
-            <span className="mt-0.5 block font-mono text-[10px] text-muted">Conversation</span>
+            <span className="mt-0.5 block text-xs text-muted">Conversation</span>
           </button>
         )) : (
           <p className="px-3 py-2 text-xs leading-relaxed text-muted">
@@ -105,7 +99,7 @@ export default function Sidebar() {
 
       <div className="border-t border-rule p-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-tint font-medium text-accent">{initial}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink">{initial}</span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-ink">{name}</p>
             <button onClick={() => signOut({ callbackUrl: "/" })} className="text-xs text-muted hover:text-ink">

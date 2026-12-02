@@ -204,7 +204,7 @@ export default function DashboardChat({
                 </div>
                 <div className="space-y-5 p-5">
                   <div className="relative pl-11">
-                    <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-accent bg-accent-tint font-mono text-sm text-accent">01</span>
+                    <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-accent bg-accent-tint font-mono text-sm text-ink">01</span>
                     <Label>The opportunity</Label>
                     <h2 className="mt-1 font-display text-xl leading-tight text-ink">
                       Turn one real business moment into this week’s strongest story.

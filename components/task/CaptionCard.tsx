@@ -28,7 +28,7 @@ export default function CaptionCard({
         </div>
         <button
           onClick={copyAll}
-          className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-light text-white text-xs font-medium shadow-card transition-colors"
+          className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-ink text-xs font-medium shadow-card transition-colors"
         >
           {copied ? "Copied ✓" : "Copy everything"}
         </button>

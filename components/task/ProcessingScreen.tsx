@@ -38,7 +38,7 @@ export default function ProcessingScreen() {
               }`}
             >
               {idx < i ? (
-                <span className="text-accent">✓</span>
+                <span className="text-ink">✓</span>
               ) : idx === i ? (
                 <span className="w-3 h-3 rounded-full bg-accent animate-pulse" />
               ) : (

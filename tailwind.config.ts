@@ -1,5 +1,14 @@
 import type { Config } from "tailwindcss";
 
+// Every colour points at a token in app/globals.css.
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+const bg = token("bg");
+const fg = token("fg");
+const muted = token("fg-muted");
+const line = token("line");
+const tint = token("tint");
+const sans = ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"];
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,60 +18,51 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#171713",
-        paper: "#F5F1E8",
-        canvas: "#FBFAF6",
-        strategy: {
-          DEFAULT: "#087A55",
-          deep: "#064B39",
-          tint: "#E7F1EC",
-        },
+        ink: fg,
+        muted,
+        rule: line,
+        tint,
         accent: {
-          DEFAULT: "#E8793B",
-          light: "#C75F27",
-          tint: "#FBEADF",
+          DEFAULT: token("accent"),
+          hover: token("accent-hover"),
+          light: token("accent-hover"),
+          tint: token("accent-tint"),
         },
-        rule: "#D8D2C5",
-        muted: "#706D65",
-        // Surfaces
-        "bg-primary": "#FFFFFF",      // page canvas (pure white)
-        "bg-sidebar": "#F7F6F3",      // off-white sidebar (Notion-style)
-        "bg-surface": "#FFFFFF",      // cards, inputs
-        "bg-soft": "#FAFAF7",         // subtle hover/section bg
-        "bg-accent-dk": "#ECF8F2",    // accent tint (selected pills, callouts)
 
-        // Borders
-        border: "#E6E6E0",            // hairline 1px
-        "border-strong": "#D4D4CD",   // hover/focused
-
-        // Text
-        "text-primary": "#1A1A1A",
-        "text-secondary": "#5C5C57",
-        "text-muted": "#8A8A82",
+        // Old names, mapped to the tokens until each screen is restyled.
+        paper: bg,
+        canvas: tint,
+        strategy: { DEFAULT: fg, deep: fg, tint },
+        "bg-primary": bg,
+        "bg-sidebar": tint,
+        "bg-surface": bg,
+        "bg-soft": tint,
+        "bg-accent-dk": tint,
+        border: line,
+        "border-strong": token("line-strong"),
+        "text-primary": fg,
+        "text-secondary": muted,
+        "text-muted": muted,
       },
-      fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-fraunces)", "ui-serif", "Georgia", "serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "SFMono-Regular", "monospace"],
-      },
+      borderColor: { DEFAULT: line },
+      fontFamily: { sans, display: sans, mono: sans },
       fontSize: {
-        label: ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.08em" }],
+        label: ["0.8125rem", { lineHeight: "1.25rem" }],
       },
       borderRadius: {
-        DEFAULT: "8px",
-        card: "12px",
-        artifact: "14px",
+        DEFAULT: "var(--radius-control)",
+        md: "var(--radius-control)",
+        lg: "var(--radius-control)",
+        card: "var(--radius-panel)",
+        artifact: "var(--radius-panel)",
         pill: "9999px",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(16,24,40,0.04), 0 1px 3px rgba(16,24,40,0.06)",
-        elevated:
-          "0 4px 6px -1px rgba(16,24,40,0.04), 0 10px 15px -3px rgba(16,24,40,0.08)",
-        focus: "0 0 0 3px rgba(15,138,96,0.18)",
-        artifact:
-          "0 1px 2px rgba(23,23,19,0.04), 0 8px 24px -8px rgba(23,23,19,0.12)",
-        raised:
-          "0 1px 2px rgba(23,23,19,0.05), 0 18px 40px -16px rgba(23,23,19,0.18)",
+        card: "none",
+        artifact: "none",
+        raised: "none",
+        elevated: "0 8px 24px -12px rgb(var(--fg) / 0.18)",
+        focus: "0 0 0 2px rgb(var(--accent))",
       },
       transitionTimingFunction: {
         desk: "cubic-bezier(0.22, 1, 0.36, 1)",

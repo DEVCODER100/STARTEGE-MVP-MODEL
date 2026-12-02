@@ -19,7 +19,7 @@ const SOURCE_LABEL: Record<string, string> = {
 function Tag({ f }: { f: DnaField<unknown> }) {
   const weak = f.source === "assumed" || f.confidence === "low";
   return (
-    <span className={`text-[11px] ${weak ? "font-medium text-accent" : "text-muted"}`}>
+    <span className={`text-[11px] ${weak ? "font-medium text-ink" : "text-muted"}`}>
       {SOURCE_LABEL[f.source] ?? f.source}
       {!weak && f.confidence === "medium" ? " · medium" : ""}
     </span>
@@ -51,7 +51,7 @@ export default function DnaReview({
   return (
     <div className="mt-7 space-y-6">
       {dna.warnings.length > 0 && (
-        <div className="rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-accent">
+        <div className="rounded-card border border-accent/30 bg-accent-tint p-3 text-sm text-ink">
           {dna.warnings.map((w, i) => <p key={i}>{w}</p>)}
         </div>
       )}
@@ -125,7 +125,7 @@ export default function DnaReview({
       />
       <div>
         <Label>
-          Category {dna.category.needs_confirm && <span className="normal-case text-accent">· please confirm</span>}
+          Category {dna.category.needs_confirm && <span className="normal-case text-ink">· please confirm</span>}
         </Label>
         <div className="mt-2 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (

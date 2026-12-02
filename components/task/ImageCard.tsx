@@ -62,7 +62,7 @@ export default function ImageCard({
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => download(main)}
-          className="flex-1 min-w-[140px] px-3 py-2 rounded-lg bg-accent hover:bg-accent-light text-white text-xs font-medium shadow-card transition-colors"
+          className="flex-1 min-w-[140px] px-3 py-2 rounded-lg bg-accent hover:bg-accent-hover text-ink text-xs font-medium shadow-card transition-colors"
         >
           Download image
         </button>
