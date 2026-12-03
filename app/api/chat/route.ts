@@ -36,7 +36,7 @@ import {
   consumePostIfAllowed,
   refundPost,
   canGenerateImage,
-  consumeImage,
+  withImages,
   getUsage,
   MVP_LIMIT_MESSAGE,
 } from "@/lib/usage";
@@ -356,8 +356,7 @@ export async function POST(req: Request) {
             if (!(await canGenerateImage(user.id))) return imageLimit();
             const changes = state.pendingEdit.changes;
             const applied: AdRenderState = { ...state, ...state.pendingEdit.next, pendingEdit: null };
-            const result = await regenerateFromState(applied);
-            await consumeImage(user.id);
+            const result = await withImages(user.id, 1, () => regenerateFromState(applied));
             await logEvent(user.id, "image_generated", { kind: "nl_edit_bg", fallback: result.fallback });
             return emit(result.url, result.state!, `✅ New background applied — used 1 generation.\n• ${changes.join("\n• ")}`);
           }
@@ -416,8 +415,7 @@ export async function POST(req: Request) {
         if (meta && editIntent) {
           if (!(await canGenerateImage(user.id))) return imageLimit();
           const newCopy = await editAdCopy(meta.copy, latest.content);
-          const result = await editAd(brand, meta, newCopy);
-          await consumeImage(user.id);
+          const result = await withImages(user.id, 1, () => editAd(brand, meta, newCopy));
           await logEvent(user.id, "image_generated", { kind: "nl_edit", fallback: result.fallback });
           const newMeta: AdImageMeta = { ...meta, color: result.color, copy: result.copy, lever: result.lever };
           await sql`UPDATE chat_messages SET image_url = ${result.url}, image_meta = ${JSON.stringify(newMeta)}::jsonb WHERE id = ${lastImg[0].id}`;
@@ -556,8 +554,7 @@ export async function POST(req: Request) {
         brief.copy = { headline: copy.headline, subhead: copy.subhead, cta: copy.cta };
       }
 
-      const result = await generateAd(brand, brief, `${chatId}:${Date.now()}`);
-      await consumeImage(user.id);
+      const result = await withImages(user.id, 1, () => generateAd(brand, brief, `${chatId}:${Date.now()}`));
       await logEvent(user.id, "image_generated", {
         mode: result.mode,
         fallback: result.fallback,

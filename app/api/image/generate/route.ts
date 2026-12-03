@@ -4,6 +4,7 @@ import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import { generateImages } from "@/lib/ideogram";
 import { limits } from "@/lib/security";
+import { withImages } from "@/lib/usage";
 import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
 
     const { campaignId, prompt, count } = parsed.data;
 
-    const result = await generateImages({ prompt, count });
+    const result = await withImages(user.id, count, () => generateImages({ prompt, count }));
 
     if (campaignId) {
       const sql = getDb();
