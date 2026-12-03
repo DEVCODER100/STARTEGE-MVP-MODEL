@@ -75,7 +75,6 @@ export default async function AdminPage() {
   const recentEvents = (await sql`
     SELECT e.type, e.metadata, e.created_at, u.email
     FROM events e LEFT JOIN users u ON u.id = e.user_id
-    WHERE e.type NOT IN ('login_attempt')
     ORDER BY e.created_at DESC
     LIMIT 60
   `) as Row[];

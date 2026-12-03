@@ -17,9 +17,6 @@ export type EventType =
   | "onboarding_step"
   | "first_ad"
   | "ad_feedback"
-  | "login_attempt"
-  | "login_failed"
-  | "login_throttled"
   | "admin_view"
   | "admin_denied";
 

@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { logEvent } from "@/lib/events";
+import { allow, clientIp, logSecurity, tag } from "@/lib/rate-limit";
 
 declare module "next-auth" {
   interface Session {
@@ -23,6 +24,8 @@ const Creds = z.object({
   password: z.string().min(6).max(200),
 });
 
+const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 11);
+
 const providers: NextAuthConfig["providers"] = [
   Credentials({
     name: "Email",
@@ -30,10 +33,25 @@ const providers: NextAuthConfig["providers"] = [
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
     },
-    async authorize(raw) {
+    async authorize(raw, request) {
       const parsed = Creds.safeParse(raw);
       if (!parsed.success) return null;
       const { email, password } = parsed.data;
+
+      // Per account and address, then per account across addresses.
+      const account = await tag(email.toLowerCase());
+      const ip = await tag(clientIp(request));
+      if (
+        !(await allow(`login:pair:${account}:${ip}`, 10, 900)) ||
+        !(await allow(`login:account:${account}`, 50, 900))
+      ) {
+        logSecurity("login_throttled", { account, ip });
+        return null;
+      }
+      const failed = () => {
+        logSecurity("login_failed", { account, ip });
+        return null;
+      };
 
       const sql = getDb();
       const rows = await sql`
@@ -41,9 +59,13 @@ const providers: NextAuthConfig["providers"] = [
         FROM users WHERE email = ${email.toLowerCase()} LIMIT 1
       `;
       const user = rows[0];
-      if (!user || !user.password_hash) return null;
+      // Unknown email still costs one bcrypt compare, so timing doesn't reveal accounts.
+      if (!user || !user.password_hash) {
+        await bcrypt.compare(password, DUMMY_HASH);
+        return failed();
+      }
       const ok = await bcrypt.compare(password, user.password_hash);
-      if (!ok) return null;
+      if (!ok) return failed();
       return {
         id: user.id,
         email: user.email,

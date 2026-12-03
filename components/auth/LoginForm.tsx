@@ -4,6 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { safeNext } from "@/lib/safe-next";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton } from "@/components/ui/primitives";
 
@@ -44,8 +45,7 @@ export default function LoginForm() {
   // Only accept same-origin relative paths — never "//evil.com" or absolute
   // URLs — so `next` can't be used as an open redirect.
   const rawNext = search.get("next") || "/dashboard";
-  const next =
-    rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+  const next = safeNext(rawNext);
   const hasGoogle = !!process.env.NEXT_PUBLIC_GOOGLE_ENABLED;
 
   const [email, setEmail] = useState("");

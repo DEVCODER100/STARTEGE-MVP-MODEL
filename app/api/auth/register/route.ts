@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const Body = z.object({
   email: z.string().email().max(200),
-  password: z.string().min(6).max(200),
+  password: z.string().min(8).max(200).refine((p) => p.trim().length > 0, "Password cannot be blank"),
   name: z.string().max(120).optional(),
 });
 
