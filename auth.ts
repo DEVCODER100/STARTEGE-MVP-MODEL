@@ -24,7 +24,8 @@ const Creds = z.object({
   password: z.string().min(6).max(200),
 });
 
-const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 11);
+// A fixed hash of a throwaway string; only its cost matters. (Not computed here: this module also loads in middleware.)
+const DUMMY_HASH = "$2b$11$xzqapvgrGN1rQO4yyUWzpuiCFf2a/QwSMQXRiiqU5MKY4bWL4vQg.";
 
 const providers: NextAuthConfig["providers"] = [
   Credentials({
