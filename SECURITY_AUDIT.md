@@ -8,7 +8,7 @@
 - Don't break existing features or lock out existing users.
 
 ## Scope
-Re-checked from scratch 2026-12-03, branch `security-audit` @ 816bf84. Not deployed or pushed. NextAuth kept. The uncommitted `firebase-auth` work was **not** audited.
+Re-checked from scratch 2026-12-03, branch `security-audit` @ 816bf84. Not deployed or pushed. NextAuth kept.
 
 **Evidence at 816bf84:** `tsc --noEmit` exit 0; eslint on app, components, lib, hooks, middleware, auth exit 0 (`next lint` itself fails in this nested worktree: plugin conflict with the parent folder); `next build` exit 0; `scripts/security-fixes-test.ts` all passed (in-memory Postgres); `scripts/security-check.ts` all passed; `scripts/runtime-check.mjs` all passed (local production build, no database); `npm audit --omit=dev`; git history and `.next/static` secret scans: no hits. No logged-in browser test, no real database, no paid API calls.
 
