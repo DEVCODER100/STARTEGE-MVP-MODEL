@@ -1,5 +1,7 @@
 "use client";
 
+import { request } from "@/lib/client-fetch";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -22,6 +24,8 @@ export default function HubMenu({
   const [tab, setTab] = useState<"history" | "library" | "creations" | "guide">("history");
   const [chats, setChats] = useState<ChatSummary[]>([]);
   const [uploading, setUploading] = useState(false);
+
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -82,20 +86,24 @@ export default function HubMenu({
                         try {
                           const form = new FormData();
                           form.append("file", file);
-                          const response = await fetch("/api/upload", { method: "POST", body: form });
-                          const data = await response.json();
+                          setUploadError(null);
+                          const data = await request<{ url?: string }>("/api/upload", { method: "POST", body: form });
                           if (data.url) {
                             window.dispatchEvent(new CustomEvent("stratege:prefill", {
                               detail: { text: "Create a visual from this product photo", photoUrl: data.url },
                             }));
                             onOpenChange(false);
                           }
+                        } catch (e) {
+                          setUploadError((e as Error).message);
                         } finally {
+                          event.target.value = ""; // same file can be picked again
                           setUploading(false);
                         }
                       }}
                     />
                     <button onClick={() => inputRef.current?.click()} className="mt-3 w-full rounded border border-dashed border-rule py-2 text-sm text-muted hover:border-strategy hover:text-strategy">Upload from device</button>
+                    {uploadError && <p role="alert" className="mt-2 text-xs text-red-600">{uploadError} Choose the photo again to retry.</p>}
                     {uploading && <p className="mt-2 text-xs text-strategy">Uploading to your conversation…</p>}
                   </div>
                 )}

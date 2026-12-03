@@ -1,9 +1,11 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Turnstile from "./Turnstile";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton, Label } from "@/components/ui/primitives";
@@ -49,7 +51,7 @@ function Field({
   );
 }
 
-// Rotating real output + short customer story for the signup split panel.
+// Rotating illustrative examples for a made-up business. Not customer stories.
 function RotatingProof() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
@@ -60,7 +62,7 @@ function RotatingProof() {
         <BrandLogo />
       </div>
       <div className="relative">
-        <Label>What founders made today</Label>
+        <Label>Example for a made-up business</Label>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={i}
@@ -74,7 +76,6 @@ function RotatingProof() {
             <p className="mt-4 text-sm text-muted">{g.choice}</p>
             <div className="mt-4 rounded-card border border-rule bg-white p-4">
               <p className="text-sm text-ink">{g.output}</p>
-              <p className="mt-2 text-xs text-muted">{g.outcome}</p>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -104,6 +105,9 @@ export default function SignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRound, setCaptchaRound] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -116,12 +120,13 @@ export default function SignupForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/register", {
+      const res = await send("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password, name: name.trim() }),
+        body: JSON.stringify({ email: email.trim(), password, name: name.trim(), captchaToken, agreed }),
       });
       const data = await res.json();
+      setCaptchaRound((n) => n + 1); // tokens are single-use
       if (!res.ok) {
         setError(data.error || "Could not create your account.");
         return;
@@ -134,6 +139,8 @@ export default function SignupForm() {
       }
       router.push("/onboarding");
       router.refresh();
+    } catch {
+      setError("Couldn't reach the server. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -142,7 +149,7 @@ export default function SignupForm() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <RotatingProof />
-      <div className="flex items-center justify-center bg-paper px-5 py-10">
+      <div id="main" className="flex items-center justify-center bg-paper px-5 py-10">
         <div className="w-full max-w-sm">
           <div className="lg:hidden">
             <BrandLogo />
@@ -158,6 +165,14 @@ export default function SignupForm() {
             <Field label="Your name" placeholder="Aarohi Mehta" value={name} onChange={setName} autoComplete="name" />
             <Field label="Work email" type="email" placeholder="you@brand.in" value={email} onChange={setEmail} autoComplete="email" />
             <Field label="Password" type="password" placeholder="At least 8 characters" value={password} onChange={setPassword} autoComplete="new-password" />
+            <label className="flex items-start gap-2.5 text-sm text-ink">
+              <input type="checkbox" required className="mt-1" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+              <span>
+                I agree to the <Link href="/terms" className="underline">terms</Link> and to my data being used as the{" "}
+                <Link href="/privacy" className="underline">privacy policy</Link> describes.
+              </span>
+            </label>
+            <Turnstile key={captchaRound} onToken={setCaptchaToken} />
             {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
             <DeskButton type="submit" size="lg" className="w-full" disabled={busy}>
               {busy ? "Creating your account…" : "Create your first ad"}
@@ -173,6 +188,13 @@ export default function SignupForm() {
               <svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.3c-.8.6-1.9.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.6a5.4 5.4 0 0 1 0-3.4V4.9H.9a9 9 0 0 0 0 8.1l3-2.4z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 .9 4.9l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>
               Continue with Google
             </button>
+          )}
+
+          {hasGoogle && (
+            <p className="mt-2 text-xs text-muted">
+              Continuing with Google means you accept the <Link href="/terms" className="underline">terms</Link> and{" "}
+              <Link href="/privacy" className="underline">privacy policy</Link>.
+            </p>
           )}
 
           <p className="mt-6 text-center text-sm text-muted">

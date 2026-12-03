@@ -100,28 +100,25 @@ export const samplePost = {
   why: "This brand's audience responds to founder-led stories. Process posts hold attention 1.8× longer than product-only posts in your last 12 reels.",
 };
 
-// Real-output gallery — input → choice → output → honest outcome
+// Illustrative examples for a made-up business: input → choice → output
 export const gallery = [
   {
     input: "\"Monsoon means everyone's stuck indoors scrolling.\"",
     business: "Nivaasa · Jaipur home textiles",
     choice: "Chose a cosy-home angle over a discount push",
     output: "Reel: 'Make the indoors worth staying in' + 4-slide styling carousel",
-    outcome: "Posted in 4 minutes · saved for the festive grid",
   },
   {
     input: "\"A customer sent a photo of our dohar in her Bombay flat.\"",
     business: "Nivaasa · Jaipur home textiles",
     choice: "Turned UGC into a 'real homes' story with permission ask",
     output: "Caption + WhatsApp reply template + repost frame",
-    outcome: "Used same day · added to 'Styled in real homes' pillar",
   },
   {
     input: "\"Diwali is 6 weeks away and I have no plan.\"",
     business: "Nivaasa · Jaipur home textiles",
     choice: "Built a 6-week festive campaign, not a single post",
     output: "Week-by-week calendar: teaser → craft → drop → restock",
-    outcome: "Drafted in one sitting · editing week 1 now",
   },
 ];
 

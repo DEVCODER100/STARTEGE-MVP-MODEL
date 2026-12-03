@@ -16,7 +16,7 @@ export const maxDuration = 30;
 //   chips                   — two-tap answers (look, vibe, imagery, category)
 // Merged into the current draft by source priority: logo > screenshot > chips > assumed.
 const Body = z.object({
-  draft: z.record(z.string(), z.unknown()).optional(),
+  draft: z.record(z.string(), z.unknown()).refine((v) => JSON.stringify(v).length < 20000, "too large").optional(),
   logoUrl: z.string().max(2000).optional(),
   screenshotUrl: z.string().max(2000).optional(),
   chips: z

@@ -15,6 +15,7 @@
 
   --fg-muted: 96 96 96;       /* text at 65%, 6.3:1 on white */
   --line: 226 226 226;        /* text at 12% */
+  --field-line: 143 143 143;   /* #8F8F8F, 3.2:1 on white */
   --line-strong: 196 196 196; /* text at 24% */
   --tint: 246 246 246;        /* text at 4%: panels, sidebar */
   --accent-hover: 255 123 76; /* orange at 80% */
@@ -161,3 +162,10 @@
     animation: none;
   }
 }
+
+/* Field borders need 3:1 against white. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea:not([hidden]), select:not([hidden]) {
+  border-color: rgb(var(--field-line));
+}
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; color: #0a0a0a; border: 2px solid #0a0a0a; padding: 8px 12px; }
+.skip-link:focus { left: 8px; }

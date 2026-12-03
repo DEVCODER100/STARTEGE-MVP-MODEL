@@ -16,6 +16,7 @@ import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const Body = z.object({
   input: z.string().min(3).max(4000),

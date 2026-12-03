@@ -7,10 +7,12 @@ import { chat } from "@/lib/claude";
 import { generateImages } from "@/lib/ideogram";
 import { SAFE_ZONE_RULE } from "@/lib/prompt-constants";
 import { limits } from "@/lib/security";
+import { canGenerateImage, withImages, MVP_LIMIT_MESSAGE } from "@/lib/usage";
 import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const Body = z.object({
   // Optional user nudge: "make it about new launch", "festival flavor", etc.
@@ -91,6 +93,11 @@ export async function POST(req: Request) {
         { error: "Invalid input", details: parsed.error.flatten() },
         { status: 400 }
       );
+    }
+
+    // Check the image cap before any credit or model spend.
+    if (!(await canGenerateImage(user.id, 3))) {
+      return NextResponse.json({ error: MVP_LIMIT_MESSAGE, mvpLimit: true }, { status: 429 });
     }
 
     // 3) Fetch brand profile
@@ -197,7 +204,16 @@ export async function POST(req: Request) {
         : `A clean professional ad for ${brand.brand_name || "the brand"} — ${task.idea}. Match Indian context if relevant. Format 1080x1350 portrait. Ultra high quality.`;
     const imagePrompt = `${baseImagePrompt} ${SAFE_ZONE_RULE}`;
 
-    const imgs = await generateImages({ prompt: imagePrompt, count: 3 });
+    const refund = async () => {
+      if (!creditsUsed) return;
+      await sql`UPDATE users SET credits = credits + ${creditsUsed} WHERE id = ${user.id}`;
+      await sql`INSERT INTO credit_transactions (user_id, amount, type, description)
+        VALUES (${user.id}, ${creditsUsed}, 'refund', 'Auto-refund: generation failed')`;
+    };
+    const imgs = await withImages(user.id, 3, () => generateImages({ prompt: imagePrompt, count: 3 })).catch(async (e) => {
+      await refund();
+      throw e;
+    });
 
     // 7) Persist campaign
     const inserted = await sql`
@@ -212,7 +228,10 @@ export async function POST(req: Request) {
         ${0}, ${creditsUsed}
       )
       RETURNING *
-    `;
+    `.catch(async (e) => {
+      await refund();
+      throw e;
+    });
 
     return NextResponse.json({
       campaign: inserted[0],

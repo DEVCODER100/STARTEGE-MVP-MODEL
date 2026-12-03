@@ -8,11 +8,13 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { logEvent } from "@/lib/events";
+import { allow, clientIp, logSecurity, tag } from "@/lib/rate-limit";
 
 declare module "next-auth" {
   interface Session {
     user: {
       id: string;
+      provider?: string;
     } & DefaultSession["user"];
   }
 }
@@ -22,6 +24,9 @@ const Creds = z.object({
   password: z.string().min(6).max(200),
 });
 
+// A fixed hash of a throwaway string; only its cost matters. (Not computed here: this module also loads in middleware.)
+const DUMMY_HASH = "$2b$11$xzqapvgrGN1rQO4yyUWzpuiCFf2a/QwSMQXRiiqU5MKY4bWL4vQg.";
+
 const providers: NextAuthConfig["providers"] = [
   Credentials({
     name: "Email",
@@ -29,10 +34,25 @@ const providers: NextAuthConfig["providers"] = [
       email: { label: "Email", type: "email" },
       password: { label: "Password", type: "password" },
     },
-    async authorize(raw) {
+    async authorize(raw, request) {
       const parsed = Creds.safeParse(raw);
       if (!parsed.success) return null;
       const { email, password } = parsed.data;
+
+      // Per account and address, then per account across addresses.
+      const account = await tag(email.toLowerCase());
+      const ip = await tag(clientIp(request));
+      if (
+        !(await allow(`login:pair:${account}:${ip}`, 10, 900)) ||
+        !(await allow(`login:account:${account}`, 50, 900))
+      ) {
+        logSecurity("login_throttled", { account, ip });
+        return null;
+      }
+      const failed = () => {
+        logSecurity("login_failed", { account, ip });
+        return null;
+      };
 
       const sql = getDb();
       const rows = await sql`
@@ -40,9 +60,13 @@ const providers: NextAuthConfig["providers"] = [
         FROM users WHERE email = ${email.toLowerCase()} LIMIT 1
       `;
       const user = rows[0];
-      if (!user || !user.password_hash) return null;
+      // Unknown email still costs one bcrypt compare, so timing doesn't reveal accounts.
+      if (!user || !user.password_hash) {
+        await bcrypt.compare(password, DUMMY_HASH);
+        return failed();
+      }
       const ok = await bcrypt.compare(password, user.password_hash);
-      if (!ok) return null;
+      if (!ok) return failed();
       return {
         id: user.id,
         email: user.email,
@@ -119,14 +143,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) token.uid = user.id;
+      if (account) token.provider = account.provider;
       // For credentials sign-in the id is already on user; OAuth path sets it above.
       return token;
     },
     async session({ session, token }) {
       if (token.uid && session.user) {
         session.user.id = token.uid as string;
+        session.user.provider = token.provider as string | undefined;
       }
       return session;
     },

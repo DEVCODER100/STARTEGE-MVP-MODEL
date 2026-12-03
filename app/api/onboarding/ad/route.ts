@@ -3,7 +3,7 @@ import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import { AdRequest, makeFirstAd, once } from "@/lib/first-ad";
 import { recentStyles, recordStyle } from "@/lib/repeat-guard";
-import { consumeImage } from "@/lib/usage";
+import { withImages } from "@/lib/usage";
 import { logEvent } from "@/lib/events";
 import { limits } from "@/lib/security";
 import { errorJson } from "@/lib/http";
@@ -22,9 +22,8 @@ export async function POST(req: Request) {
     const ad = await once(`${user.id}:${body.requestId}`, async () => {
       if (!limits.generation(user.id).ok) throw new Error("RATE_LIMIT");
       const avoidStyles = [...(await recentStyles(user.id)), ...body.avoidStyles];
-      const made = await makeFirstAd({ ...body, avoidStyles }, user.id);
-      // Counted only after success: a failed generation costs the user nothing.
-      await consumeImage(user.id);
+      // A failed generation is refunded, so it costs the user nothing.
+      const made = await withImages(user.id, 1, () => makeFirstAd({ ...body, avoidStyles }, user.id));
       await recordStyle(user.id, made.state.styleId);
       await logEvent(user.id, "first_ad", { styleId: made.state.styleId, mock: made.mock });
       try {

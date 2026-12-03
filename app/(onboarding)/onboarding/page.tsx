@@ -4,7 +4,7 @@ import { LogoMark } from "@/components/ui/Logo";
 
 export default function OnboardingPage() {
   return (
-    <main className="min-h-screen bg-paper">
+    <main id="main" className="min-h-screen bg-paper">
       <header className="flex h-14 items-center justify-between border-b border-rule bg-paper/85 px-5 backdrop-blur">
         <Link href="/" className="flex items-center gap-2">
           <LogoMark size={22} />

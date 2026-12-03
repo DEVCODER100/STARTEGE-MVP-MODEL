@@ -4,6 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { safeNext } from "@/lib/safe-next";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton } from "@/components/ui/primitives";
 
@@ -44,8 +45,7 @@ export default function LoginForm() {
   // Only accept same-origin relative paths — never "//evil.com" or absolute
   // URLs — so `next` can't be used as an open redirect.
   const rawNext = search.get("next") || "/dashboard";
-  const next =
-    rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+  const next = safeNext(rawNext);
   const hasGoogle = !!process.env.NEXT_PUBLIC_GOOGLE_ENABLED;
 
   const [email, setEmail] = useState("");
@@ -61,9 +61,17 @@ export default function LoginForm() {
       email: email.trim(),
       password,
       redirect: false,
-    });
+    }).catch(() => undefined);
     setBusy(false);
-    if (!res || res.error) {
+    if (!res) {
+      setError("Couldn't reach the server. Check your connection and try again.");
+      return;
+    }
+    if (res.error === "RateLimit") {
+      setError("Too many attempts. Wait a few minutes and try again.");
+      return;
+    }
+    if (res.error) {
       setError("Wrong email or password.");
       return;
     }
@@ -72,7 +80,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-5">
+    <div id="main" className="flex min-h-screen items-center justify-center bg-paper px-5">
       <div className="w-full max-w-sm">
         <Link href="/" className="tap flex items-center justify-center gap-2.5" aria-label="Stratège home">
           <LogoMark size={28} />

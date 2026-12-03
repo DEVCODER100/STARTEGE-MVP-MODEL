@@ -16,18 +16,23 @@ export default function TaskOutput({
   banner?: React.ReactNode;
 }) {
   const [posted, setPosted] = useState(campaign.posted);
+  const [feedbackError, setFeedbackError] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(campaign.feedback);
 
   const sendFeedback = async (
     payload: Partial<{ posted: boolean; feedback: string }>
   ) => {
+    setFeedbackError(false);
     try {
-      await fetch("/api/campaign/feedback", {
+      const res = await fetch("/api/campaign/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ campaignId: campaign.id, ...payload }),
       });
-    } catch {}
+      if (!res.ok) setFeedbackError(true);
+    } catch {
+      setFeedbackError(true);
+    }
   };
 
   const handlePosted = () => {
@@ -42,6 +47,7 @@ export default function TaskOutput({
   return (
     <div className="max-w-[720px] mx-auto px-5 py-8 space-y-5">
       {banner}
+      {feedbackError && <p role="alert" className="text-sm text-red-600">That wasn&apos;t saved. Tap again to retry.</p>}
 
       <div className="flex flex-wrap gap-2">
         <Tag>{campaign.platform}</Tag>

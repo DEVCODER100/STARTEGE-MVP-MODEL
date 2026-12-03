@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import { errorJson } from "@/lib/http";
+import { isAllowedImageUrl } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ const FieldSchema = z.object({
   country: z.string().max(80).optional(),
   role: z.string().max(80).optional(),
   industry: z.string().max(80).optional(),
-  logo_url: z.string().max(2000).optional(),
+  logo_url: z.string().max(2000).refine((u) => u === "" || isAllowedImageUrl(u), "bad image").optional(),
   // Brand DNA (jsonb). Needs `npm run db:migrate:dna` to have been run.
   visual_dna: z.record(z.string(), z.unknown()).refine((v) => JSON.stringify(v).length < 20000, "too large").optional(),
   visual_dna_confirmed: z.boolean().optional(),

@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
-import { safeFetch } from "./net-guard";
+import { readCapped, safeFetch } from "./net-guard";
+
+const MAX_REMOTE_BYTES = 20 * 1024 * 1024;
 
 // A file we stored locally: one plain filename, no sub-folders, no "..".
 const LOCAL_GENERATED = /^\/generated\/(?!\.)[A-Za-z0-9_.-]+$/;
@@ -102,7 +104,9 @@ export async function loadImageBuffer(url: string): Promise<Buffer> {
   if (/^https?:\/\//i.test(url)) {
     const res = await safeFetch(url, { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`Failed to fetch image (${res.status})`);
-    return Buffer.from(await res.arrayBuffer());
+    const body = await readCapped(res, MAX_REMOTE_BYTES + 1);
+    if (body.length > MAX_REMOTE_BYTES) throw new Error("Image too large");
+    return body;
   }
   return readFile(publicPath(url));
 }

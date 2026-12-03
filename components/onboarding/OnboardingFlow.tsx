@@ -1,5 +1,6 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -63,7 +64,7 @@ export default function OnboardingFlow() {
   }, [router]);
 
   const save = async (patch: Partial<Profile>) => {
-    const response = await fetch("/api/brand/update", {
+    const response = await send("/api/brand/update", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(patch),
@@ -77,7 +78,7 @@ export default function OnboardingFlow() {
   const uploadImage = async (file: File): Promise<string> => {
     const form = new FormData();
     form.append("file", file);
-    const response = await fetch("/api/upload", { method: "POST", body: form });
+    const response = await send("/api/upload", { method: "POST", body: form });
     const data = await response.json();
     if (!response.ok || !data.url) throw new Error(data.error || "Upload failed.");
     return data.url as string;
@@ -85,7 +86,7 @@ export default function OnboardingFlow() {
 
   // Merge founder-supplied input (logo / screenshot / chips) into the current DNA draft.
   const applyInput = async (input: { logoUrl?: string; screenshotUrl?: string; chips?: DnaChips }): Promise<VisualDna> => {
-    const response = await fetch("/api/brand/dna", {
+    const response = await send("/api/brand/dna", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ draft: dna ?? undefined, ...input }),
@@ -134,7 +135,7 @@ export default function OnboardingFlow() {
     setError(null);
     setNotice(null);
     try {
-      const response = await fetch("/api/brand/scrape", {
+      const response = await send("/api/brand/scrape", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: url.trim() }),

@@ -239,3 +239,15 @@ CREATE TABLE IF NOT EXISTS security_logs (
 );
 CREATE INDEX IF NOT EXISTS idx_security_logs_created
   ON security_logs(created_at DESC);
+
+-- Shared rate limits and webhook de-duplication (scripts/sql/rate-limits.sql)
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key          text PRIMARY KEY,
+  window_start timestamptz NOT NULL DEFAULT now(),
+  count        integer NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS webhook_events (
+  event_id    text PRIMARY KEY,
+  received_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_daily_usage_day ON daily_usage(day);

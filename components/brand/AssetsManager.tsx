@@ -1,5 +1,7 @@
 "use client";
 
+import { json, request, send } from "@/lib/client-fetch";
+
 import { useEffect, useRef, useState } from "react";
 import { Label } from "@/components/ui/primitives";
 import {
@@ -33,20 +35,25 @@ export default function AssetsManager() {
   const [assets, setAssets] = useState<BrandAsset[]>([]);
   const [limit, setLimit] = useState<number>(25);
   const [loading, setLoading] = useState(true);
+  const [failure, setFailure] = useState<string | null>(null);
   const [modal, setModal] = useState(false);
 
+  // Runs an action and shows why it failed.
+  const attempt = (work: () => Promise<void>) => {
+    setFailure(null);
+    return work().catch((e: Error) => setFailure(e.message));
+  };
+
   const load = () =>
-    fetch("/api/brand-assets/list")
-      .then((r) => r.json())
-      .then((d) => {
-        if (Array.isArray(d.assets)) setAssets(d.assets);
-        if (typeof d.limit === "number") setLimit(d.limit);
-      })
-      .catch(() => undefined)
-      .finally(() => setLoading(false));
+    attempt(async () => {
+      const d = await request<{ assets?: BrandAsset[]; limit?: number }>("/api/brand-assets/list");
+      if (Array.isArray(d.assets)) setAssets(d.assets);
+      if (typeof d.limit === "number") setLimit(d.limit);
+    }).finally(() => setLoading(false));
 
   useEffect(() => {
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const atLimit = assets.length >= limit;
@@ -54,27 +61,25 @@ export default function AssetsManager() {
   const rename = async (a: BrandAsset) => {
     const name = prompt("Rename asset", a.asset_name);
     if (!name || name.trim() === a.asset_name) return;
-    const res = await fetch(`/api/brand-assets/${a.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim().slice(0, 80) }),
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, json("PATCH", { name: name.trim().slice(0, 80) }));
+      await load();
     });
-    if (res.ok) load();
   };
 
   const changeType = async (a: BrandAsset, type: AssetType) => {
-    const res = await fetch(`/api/brand-assets/${a.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type, frame: frameDefaultForType(type) }),
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, json("PATCH", { type, frame: frameDefaultForType(type) }));
+      await load();
     });
-    if (res.ok) load();
   };
 
   const remove = async (a: BrandAsset) => {
     if (!confirm(`Delete "${a.asset_name}"? Past ads already made with it are not affected.`)) return;
-    const res = await fetch(`/api/brand-assets/${a.id}`, { method: "DELETE" });
-    if (res.ok) setAssets((xs) => xs.filter((x) => x.id !== a.id));
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, { method: "DELETE" });
+      setAssets((xs) => xs.filter((x) => x.id !== a.id));
+    });
   };
 
   return (
@@ -98,6 +103,13 @@ export default function AssetsManager() {
         </div>
       </div>
 
+      {failure && (
+        <p role="alert" className="mt-4 text-sm text-red-600">
+          {failure}{" "}
+          <button type="button" onClick={() => load()} className="underline">Try again</button>
+        </p>
+      )}
+
       {loading ? (
         <p className="mt-6 text-sm text-muted">Loading…</p>
       ) : assets.length === 0 ? (
@@ -118,7 +130,7 @@ export default function AssetsManager() {
               <div key={a.id} className="rounded-card border border-rule bg-white p-3">
                 <div className="flex justify-center overflow-hidden rounded bg-canvas">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy"
                     src={a.thumbnail_url || a.asset_url}
                     alt={a.asset_name}
                     className={`rounded object-cover ${portrait ? "h-40 w-[90px]" : "h-[90px] w-40"}`}
@@ -205,7 +217,7 @@ function UploadAssetModal({
       form.append("asset_type", type);
       form.append("asset_name", name.trim());
       form.append("device_frame_default", frame);
-      const res = await fetch("/api/brand-assets/upload", { method: "POST", body: form });
+      const res = await send("/api/brand-assets/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok || !data.asset) {
         setError(data.error || "Upload failed.");
@@ -222,7 +234,26 @@ function UploadAssetModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative max-h-[90vh] w-full max-w-md overflow-auto rounded-artifact border border-rule bg-paper p-5">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Add a product asset"
+        tabIndex={-1}
+        ref={(el) => {
+          if (el && !el.contains(document.activeElement)) el.focus();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") onClose();
+          if (e.key !== "Tab") return;
+          // Keep focus inside the dialog.
+          const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(.hidden), select, textarea"));
+          const edge = e.shiftKey ? items[0] : items[items.length - 1];
+          if (items.length && (document.activeElement === edge || document.activeElement === e.currentTarget)) {
+            e.preventDefault();
+            (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+          }
+        }}
+        className="relative max-h-[90vh] w-full max-w-md overflow-auto rounded-artifact border border-rule bg-paper p-5">
         <h3 className="font-display text-xl text-ink">Add a product asset</h3>
 
         {/* Step 1 — file */}
@@ -243,7 +274,7 @@ function UploadAssetModal({
         ) : (
           <div className="mt-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview} alt="Preview" className="max-h-40 w-full rounded-card border border-rule object-contain bg-white" />
+            <img loading="lazy" src={preview} alt="Preview" className="max-h-40 w-full rounded-card border border-rule object-contain bg-white" />
             <button onClick={() => fileRef.current?.click()} className="mt-1 text-xs text-muted underline">Choose a different file</button>
           </div>
         )}

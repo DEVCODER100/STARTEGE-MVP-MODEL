@@ -4,10 +4,12 @@ import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import { generateImages } from "@/lib/ideogram";
 import { limits } from "@/lib/security";
+import { withImages } from "@/lib/usage";
 import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const Body = z.object({
   campaignId: z.string().uuid().optional(),
@@ -37,7 +39,7 @@ export async function POST(req: Request) {
 
     const { campaignId, prompt, count } = parsed.data;
 
-    const result = await generateImages({ prompt, count });
+    const result = await withImages(user.id, count, () => generateImages({ prompt, count }));
 
     if (campaignId) {
       const sql = getDb();
@@ -51,7 +53,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       urls: result.urls,
       fallback: result.fallback,
-      reason: result.reason,
+      reason: process.env.NODE_ENV === "production" ? undefined : result.reason,
     });
   } catch (e: unknown) {
     return errorJson(e);

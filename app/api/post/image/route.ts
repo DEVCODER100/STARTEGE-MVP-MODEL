@@ -7,7 +7,7 @@ import { SAFE_ZONE_RULE } from "@/lib/prompt-constants";
 import { inspect, logSecurityEvent } from "@/lib/security";
 import {
   canGenerateImage,
-  consumeImage,
+  withImages,
   getUsage,
   MVP_LIMIT_MESSAGE,
 } from "@/lib/usage";
@@ -16,6 +16,7 @@ import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const Body = z.object({
   postId: z.string().uuid().optional(),
@@ -76,15 +77,11 @@ TEXT RULES — CRITICAL (image models garble long text):
 SAFE ZONE: ${SAFE_ZONE_RULE}
 MOOD: focused, credible, indie-hacker.`;
 
-    const result = await generateImages({
-      prompt,
-      count: 1,
-      aspectRatio: "ASPECT_1_1",
-    });
+    const result = await withImages(user.id, 1, () =>
+      generateImages({ prompt, count: 1, aspectRatio: "ASPECT_1_1" })
+    );
     const url = result.urls[0];
 
-    // Count it (1 image = 1 unit).
-    await consumeImage(user.id);
     await logEvent(user.id, "image_generated", {
       postId: postId ?? null,
       fallback: result.fallback,
@@ -102,7 +99,7 @@ MOOD: focused, credible, indie-hacker.`;
     return NextResponse.json({
       url,
       fallback: result.fallback,
-      reason: result.reason,
+      reason: process.env.NODE_ENV === "production" ? undefined : result.reason,
       usage,
     });
   } catch (e: unknown) {

@@ -1,7 +1,10 @@
+import { NOINDEX } from "@/lib/site";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getDb } from "@/lib/db";
-import { isAdmin } from "@/lib/events";
+import { isAdmin } from "@/lib/access";
+import { logEvent } from "@/lib/events";
+import { getOrCreateUser } from "@/lib/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,17 +33,23 @@ function ago(d: unknown): string {
   return `${Math.floor(h / 24)}d ago`;
 }
 
+export const metadata = NOINDEX;
+
 export default async function AdminPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
-  if (!isAdmin(session.user.email)) {
+  // Also rejects a stale password session (see lib/access.ts).
+  await getOrCreateUser().catch(() => redirect("/login"));
+  if (!isAdmin(session.user)) {
+    await logEvent(session.user.id, "admin_denied");
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <main id="main" className="min-h-screen flex items-center justify-center">
         <div className="text-text-secondary text-sm">Not authorized.</div>
       </main>
     );
   }
 
+  await logEvent(session.user.id, "admin_view");
   const sql = getDb();
 
   // Per-tester aggregates
@@ -84,7 +93,7 @@ export default async function AdminPage() {
   const t = totals[0] ?? {};
 
   return (
-    <main className="min-h-screen bg-bg-primary">
+    <main id="main" className="min-h-screen bg-bg-primary">
       <div className="max-w-[1100px] mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="font-display text-3xl text-text-primary">

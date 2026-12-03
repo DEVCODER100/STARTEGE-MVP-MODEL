@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
-import { canGenerateImage, consumeImage, getUsage, MVP_LIMIT_MESSAGE } from "@/lib/usage";
+import { canGenerateImage, withImages, getUsage, MVP_LIMIT_MESSAGE } from "@/lib/usage";
 import { editAd, type AdImageMeta } from "@/lib/ad-imagegen";
 import { isColorCombo, type AdCopy } from "@/lib/ad-brief";
 import { logEvent } from "@/lib/events";
@@ -75,8 +75,7 @@ export async function POST(req: Request) {
     };
     const newColor = color && isColorCombo(color) ? color : undefined;
 
-    const result = await editAd(brand, meta, patchedCopy, newColor);
-    await consumeImage(user.id);
+    const result = await withImages(user.id, 1, () => editAd(brand, meta, patchedCopy, newColor));
     await logEvent(user.id, "image_generated", {
       kind: "edit",
       fallback: result.fallback,

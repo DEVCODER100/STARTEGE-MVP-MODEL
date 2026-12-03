@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { getOrCreateUser } from "@/lib/users";
 import { storeImage } from "@/lib/storage";
 import { limits } from "@/lib/security";
+import { tooLarge } from "@/lib/upload-check";
 import {
   countAssets,
   createAsset,
@@ -41,6 +42,10 @@ export async function POST(req: Request) {
       );
     }
 
+    if (tooLarge(req, MAX_BYTES)) {
+      return NextResponse.json({ error: "Image is too large (max 10 MB)." }, { status: 413 });
+    }
+
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof Blob)) {
@@ -62,7 +67,8 @@ export async function POST(req: Request) {
     // Validate it's a real image + read dimensions.
     let meta;
     try {
-      meta = await sharp(buf).metadata();
+      meta = await sharp(buf, { limitInputPixels: 40_000_000 }).metadata();
+      if (!["jpeg", "png", "webp"].includes(meta.format ?? "")) throw new Error("format");
     } catch {
       return NextResponse.json({ error: "Unsupported file. Upload a JPG or PNG." }, { status: 415 });
     }

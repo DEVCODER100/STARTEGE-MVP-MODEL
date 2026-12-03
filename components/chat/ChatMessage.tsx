@@ -1,5 +1,7 @@
 "use client";
 
+import { json, request } from "@/lib/client-fetch";
+
 import { useState } from "react";
 import type { ImageMeta, MessageActions, BriefField } from "@/hooks/useChat";
 
@@ -59,18 +61,15 @@ export default function ChatMessage({
             headline,
             cta,
           };
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
+      const data = await request<{ url?: string }>(endpoint, json("POST", body));
       if (data.url) {
         setUrl(data.url);
         setEditing(false);
       } else {
-        setEditError(data.error || "Couldn't update the image.");
+        setEditError("Couldn't update the image.");
       }
+    } catch (e) {
+      setEditError((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -146,7 +145,7 @@ export default function ChatMessage({
               <div className="mt-3 max-w-[340px]">
                 <div className="overflow-hidden rounded-artifact border border-rule bg-canvas shadow-artifact">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt="Generated ad" className="w-full" />
+                  <img loading="lazy" src={url} alt="Generated ad" className="w-full" />
                 </div>
 
                 <div className="mt-2 flex items-center gap-3">

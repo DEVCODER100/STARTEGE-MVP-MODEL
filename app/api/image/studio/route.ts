@@ -4,7 +4,7 @@ import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import {
   canGenerateImage,
-  consumeImage,
+  withImages,
   getUsage,
   MVP_LIMIT_MESSAGE,
 } from "@/lib/usage";
@@ -122,7 +122,7 @@ export async function POST(req: Request) {
     const seed = `${user.id}:${Date.now()}`;
     const mood = brief?.mood && isMood(brief.mood) ? brief.mood : undefined;
 
-    const result = screenshotUrl
+    const result = await withImages(user.id, 1, async () => screenshotUrl
       ? await generateScreenshotAd(brand, { description, screenshotUrl, frameType }, seed)
       : await generateFromDescription(
           brand,
@@ -157,9 +157,8 @@ export async function POST(req: Request) {
               : undefined,
           },
           seed
-        );
+        ));
 
-    await consumeImage(user.id);
     await logEvent(user.id, "image_generated", { kind: "studio", fallback: result.fallback });
     await recordArchetype(user.id, result.archetype); // repeat-guard history
     const styleId = (result.debug.levers as { styleId?: unknown }).styleId;
@@ -181,7 +180,7 @@ export async function POST(req: Request) {
       copy: result.copy,
       fallback: result.fallback,
       usage,
-      debug: result.debug,
+      debug: process.env.NODE_ENV === "production" ? undefined : result.debug,
     });
   } catch (e: unknown) {
     return errorJson(e);

@@ -3,10 +3,6 @@ import { getDb } from "./db";
 // Who can see the /admin dashboard.
 export const ADMIN_EMAILS = ["dg19121912@gmail.com"];
 
-export function isAdmin(email?: string | null): boolean {
-  return !!email && ADMIN_EMAILS.includes(email.toLowerCase());
-}
-
 export type EventType =
   | "login"
   | "signup"
@@ -20,7 +16,9 @@ export type EventType =
   | "onboarding_started"
   | "onboarding_step"
   | "first_ad"
-  | "ad_feedback";
+  | "ad_feedback"
+  | "admin_view"
+  | "admin_denied";
 
 /**
  * Fire-and-forget behaviour log. Never throws — analytics must not break UX.

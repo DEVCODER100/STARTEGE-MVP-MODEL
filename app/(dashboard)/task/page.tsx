@@ -1,5 +1,6 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Label } from "@/components/ui/primitives";
@@ -96,8 +97,8 @@ export default function ImageStudioPage() {
   const [pendingPreview, setPendingPreview] = useState<string | null>(null);
   const [uploadFrame, setUploadFrame] = useState<Frame>("laptop");
   const [uploadRole, setUploadRole] = useState<ImageRole>("screenshot");
-  const [saveToBrand, setSaveToBrand] = useState(true);
-  const [saveLogoDefault, setSaveLogoDefault] = useState(true);
+  const [saveToBrand, setSaveToBrand] = useState(false);
+  const [saveLogoDefault, setSaveLogoDefault] = useState(false);
   // Opt-in: place the saved brand logo on this ad (no logo is added otherwise).
   const [useBrandLogo, setUseBrandLogo] = useState(false);
 
@@ -175,7 +176,7 @@ export default function ImageStudioPage() {
   const uploadRoleImage = async (file: File): Promise<string> => {
     const form = new FormData();
     form.append("file", file);
-    const res = await fetch("/api/upload", { method: "POST", body: form });
+    const res = await send("/api/upload", { method: "POST", body: form });
     const d = await res.json();
     if (!res.ok || !d.url) throw new Error(d.error || "Image upload failed.");
     return d.url;
@@ -202,13 +203,13 @@ export default function ImageStudioPage() {
       if (saveToBrand) {
         form.append("asset_type", assetTypeFromFrame(uploadFrame));
         form.append("device_frame_default", uploadFrame);
-        const res = await fetch("/api/brand-assets/upload", { method: "POST", body: form });
+        const res = await send("/api/brand-assets/upload", { method: "POST", body: form });
         const d = await res.json();
         if (!res.ok || !d.asset) throw new Error(d.error || "Could not save the asset.");
         setAssets((a) => [d.asset, ...a]);
         return { kind: "screenshot", screenshotUrl: d.asset.asset_url, frameType: frameOf(d.asset.device_frame_default) };
       }
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await send("/api/upload", { method: "POST", body: form });
       const d = await res.json();
       if (!res.ok || !d.url) throw new Error(d.error || "Screenshot upload failed.");
       return { kind: "screenshot", screenshotUrl: d.url, frameType: uploadFrame };
@@ -229,7 +230,7 @@ export default function ImageStudioPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/image/studio", {
+      const res = await send("/api/image/studio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -271,7 +272,7 @@ export default function ImageStudioPage() {
     const images = prep?.kind === "image" ? [{ url: prep.url, role: prep.role }] : [];
     setInterpreting(true);
     try {
-      const res = await fetch("/api/brief/interpret", {
+      const res = await send("/api/brief/interpret", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, images }),
