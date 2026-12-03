@@ -250,3 +250,4 @@ CREATE TABLE IF NOT EXISTS webhook_events (
   event_id    text PRIMARY KEY,
   received_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX IF NOT EXISTS idx_daily_usage_day ON daily_usage(day);

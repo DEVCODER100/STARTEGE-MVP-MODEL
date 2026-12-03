@@ -1,5 +1,7 @@
 "use client";
 
+import { json, request } from "@/lib/client-fetch";
+
 import { useEffect, useRef, useState } from "react";
 import { Label } from "@/components/ui/primitives";
 import {
@@ -33,17 +35,21 @@ export default function AssetsManager() {
   const [assets, setAssets] = useState<BrandAsset[]>([]);
   const [limit, setLimit] = useState<number>(25);
   const [loading, setLoading] = useState(true);
+  const [failure, setFailure] = useState<string | null>(null);
   const [modal, setModal] = useState(false);
 
+  // Runs an action and shows why it failed.
+  const attempt = (work: () => Promise<void>) => {
+    setFailure(null);
+    return work().catch((e: Error) => setFailure(e.message));
+  };
+
   const load = () =>
-    fetch("/api/brand-assets/list")
-      .then((r) => r.json())
-      .then((d) => {
-        if (Array.isArray(d.assets)) setAssets(d.assets);
-        if (typeof d.limit === "number") setLimit(d.limit);
-      })
-      .catch(() => undefined)
-      .finally(() => setLoading(false));
+    attempt(async () => {
+      const d = await request<{ assets?: BrandAsset[]; limit?: number }>("/api/brand-assets/list");
+      if (Array.isArray(d.assets)) setAssets(d.assets);
+      if (typeof d.limit === "number") setLimit(d.limit);
+    }).finally(() => setLoading(false));
 
   useEffect(() => {
     load();
@@ -54,27 +60,25 @@ export default function AssetsManager() {
   const rename = async (a: BrandAsset) => {
     const name = prompt("Rename asset", a.asset_name);
     if (!name || name.trim() === a.asset_name) return;
-    const res = await fetch(`/api/brand-assets/${a.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim().slice(0, 80) }),
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, json("PATCH", { name: name.trim().slice(0, 80) }));
+      await load();
     });
-    if (res.ok) load();
   };
 
   const changeType = async (a: BrandAsset, type: AssetType) => {
-    const res = await fetch(`/api/brand-assets/${a.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type, frame: frameDefaultForType(type) }),
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, json("PATCH", { type, frame: frameDefaultForType(type) }));
+      await load();
     });
-    if (res.ok) load();
   };
 
   const remove = async (a: BrandAsset) => {
     if (!confirm(`Delete "${a.asset_name}"? Past ads already made with it are not affected.`)) return;
-    const res = await fetch(`/api/brand-assets/${a.id}`, { method: "DELETE" });
-    if (res.ok) setAssets((xs) => xs.filter((x) => x.id !== a.id));
+    await attempt(async () => {
+      await request(`/api/brand-assets/${a.id}`, { method: "DELETE" });
+      setAssets((xs) => xs.filter((x) => x.id !== a.id));
+    });
   };
 
   return (
@@ -97,6 +101,13 @@ export default function AssetsManager() {
           </button>
         </div>
       </div>
+
+      {failure && (
+        <p role="alert" className="mt-4 text-sm text-red-600">
+          {failure}{" "}
+          <button type="button" onClick={() => load()} className="underline">Try again</button>
+        </p>
+      )}
 
       {loading ? (
         <p className="mt-6 text-sm text-muted">Loading…</p>

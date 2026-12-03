@@ -68,7 +68,7 @@ export async function chat(opts: ChatOptions): Promise<ChatResult> {
       temperature: opts.temperature ?? 0.7,
       max_tokens: opts.maxTokens ?? 1500,
     }),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(40_000),
   });
 
   if (!res.ok) {

@@ -21,9 +21,13 @@ export async function GET(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
     const messages = await sql`
-      SELECT id, role, content, image_url, image_meta, actions, created_at
-      FROM chat_messages
-      WHERE chat_id = ${params.id}
+      SELECT * FROM (
+        SELECT id, role, content, image_url, image_meta, actions, created_at
+        FROM chat_messages
+        WHERE chat_id = ${params.id}
+        ORDER BY created_at DESC
+        LIMIT 200
+      ) newest
       ORDER BY created_at ASC
     `;
     return NextResponse.json({ chat: chats[0], messages });

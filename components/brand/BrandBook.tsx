@@ -1,5 +1,7 @@
 "use client";
 
+import { json, request } from "@/lib/client-fetch";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Label } from "@/components/ui/primitives";
@@ -38,6 +40,7 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
   const [saving, setSaving] = useState(false);
   const [logoBusy, setLogoBusy] = useState(false);
   const [logoError, setLogoError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
   const colors = (profile.brand_colors || "#087A55, #171713, #F5F1E8")
@@ -49,26 +52,19 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
   const save = async (key: keyof BrandProfile) => {
     setSaving(true);
     try {
-      const response = await fetch("/api/brand/update", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ [key]: draft }),
-      });
-      const data = await response.json();
+      setSaveError(null);
+      const data = await request<{ profile?: BrandProfile }>("/api/brand/update", json("POST", { [key]: draft }));
       if (data.profile) setProfile(data.profile);
       setEditing(null);
+    } catch (e) {
+      setSaveError((e as Error).message); // the editor stays open, so Save retries
     } finally {
       setSaving(false);
     }
   };
 
   const saveLogoUrl = async (url: string) => {
-    const response = await fetch("/api/brand/update", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ logo_url: url }),
-    });
-    const data = await response.json();
+    const data = await request<{ profile?: BrandProfile }>("/api/brand/update", json("POST", { logo_url: url }));
     if (data.profile) setProfile(data.profile);
     else setProfile((p) => ({ ...p, logo_url: url }));
   };
@@ -100,7 +96,10 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
   const removeLogo = async () => {
     setLogoBusy(true);
     try {
+      setLogoError(null);
       await saveLogoUrl("");
+    } catch (e) {
+      setLogoError((e as Error).message);
     } finally {
       setLogoBusy(false);
     }
@@ -117,6 +116,7 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
       </header>
 
       <div className="mx-auto max-w-3xl px-5 py-9 sm:px-8">
+        {saveError && <p role="alert" className="mb-4 text-sm text-red-600">{saveError}</p>}
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <Label>Brand book</Label>

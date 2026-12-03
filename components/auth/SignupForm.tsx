@@ -138,6 +138,8 @@ export default function SignupForm() {
       }
       router.push("/onboarding");
       router.refresh();
+    } catch {
+      setError("Couldn't reach the server. Check your connection and try again.");
     } finally {
       setBusy(false);
     }

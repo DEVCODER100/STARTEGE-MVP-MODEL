@@ -102,7 +102,10 @@ export async function refundImages(userId: string, n: number, sql = getDb()): Pr
 export async function withImages<T>(userId: string, n: number, run: () => Promise<T>, sql = getDb()): Promise<T> {
   if (!(await reserveImages(userId, n, sql))) throw new LimitError(MVP_LIMIT_MESSAGE);
   try {
-    return await run();
+    const result = await run();
+    // A placeholder after a provider failure is not something the user should pay for.
+    if ((result as { fallback?: unknown } | null | undefined)?.fallback === true) await refundImages(userId, n, sql);
+    return result;
   } catch (e) {
     await refundImages(userId, n, sql);
     throw e;

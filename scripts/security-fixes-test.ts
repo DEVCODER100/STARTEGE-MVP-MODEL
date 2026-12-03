@@ -79,6 +79,9 @@ const check = (name: string, ok: boolean) => {
   const err = await withImages(a, 1, async () => { ran = true; }, sql).catch((e) => e);
   check("over the cap: provider is never called", err instanceof LimitError && !ran);
 
+  await withImages(b, 1, async () => ({ fallback: true }), sql);
+  check("placeholder result is refunded", (await sql`SELECT image_count FROM daily_usage WHERE user_id = ${b}`)[0].image_count === 0);
+
   // wrong user's ID: the ownership filter the routes use
   const chat = (await sql`INSERT INTO chats (user_id, title, mode) VALUES (${a}, 't', 'coach') RETURNING id`)[0].id;
   check("other user's chat id returns nothing", (await sql`SELECT id FROM chats WHERE id = ${chat} AND user_id = ${b}`).length === 0);

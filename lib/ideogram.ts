@@ -82,7 +82,7 @@ export async function generateImages(
         "Api-Key": process.env.IDEOGRAM_API_KEY,
       },
       body: form,
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(45_000),
     });
 
     if (!res.ok) {
@@ -161,7 +161,7 @@ export async function remixImage(
       method: "POST",
       headers: { "Api-Key": process.env.IDEOGRAM_API_KEY },
       body: form,
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(45_000),
     });
 
     if (!res.ok) {

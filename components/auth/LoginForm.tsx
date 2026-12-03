@@ -61,9 +61,17 @@ export default function LoginForm() {
       email: email.trim(),
       password,
       redirect: false,
-    });
+    }).catch(() => undefined);
     setBusy(false);
-    if (!res || res.error) {
+    if (!res) {
+      setError("Couldn't reach the server. Check your connection and try again.");
+      return;
+    }
+    if (res.error === "RateLimit") {
+      setError("Too many attempts. Wait a few minutes and try again.");
+      return;
+    }
+    if (res.error) {
       setError("Wrong email or password.");
       return;
     }
