@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { guardApi } from "@/lib/api-guard";
+import { safeNext } from "@/lib/safe-next";
 
 const PROTECTED = [
   /^\/dashboard(\/|$)/,
@@ -32,6 +33,12 @@ export default auth(async (req) => {
       const url = new URL("/login?error=RateLimit", nextUrl.origin).toString();
       return NextResponse.json({ error: denied.error, url }, { status: denied.status });
     }
+  }
+
+  // Already signed in: don't ask again. "expired" marks a session the server refused,
+  // which must be able to reach the form (otherwise it would bounce back and forth).
+  if (path === "/login" && session?.user?.id && !nextUrl.searchParams.has("expired")) {
+    return NextResponse.redirect(new URL(safeNext(nextUrl.searchParams.get("next") ?? ""), nextUrl.origin));
   }
 
   if (isProtected(path) && !isAuthed) {
