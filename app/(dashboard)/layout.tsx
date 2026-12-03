@@ -14,7 +14,7 @@ export default async function DashboardLayout({
   if (!session?.user?.id) redirect("/login");
 
   // Force onboarding until the brand profile is complete.
-  const user = await getOrCreateUser();
+  const user = await getOrCreateUser().catch(() => redirect("/login"));
   const sql = getDb();
   const rows = await sql`
     SELECT onboarding_complete FROM brand_profiles WHERE user_id = ${user.id} LIMIT 1

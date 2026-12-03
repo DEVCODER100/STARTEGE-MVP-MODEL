@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getDb } from "@/lib/db";
-import { isAdmin } from "@/lib/events";
+import { isAdmin } from "@/lib/access";
+import { logEvent } from "@/lib/events";
+import { getOrCreateUser } from "@/lib/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,7 +35,10 @@ function ago(d: unknown): string {
 export default async function AdminPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
-  if (!isAdmin(session.user.email)) {
+  // Also rejects a stale password session (see lib/access.ts).
+  await getOrCreateUser().catch(() => redirect("/login"));
+  if (!isAdmin(session.user)) {
+    await logEvent(session.user.id, "admin_denied");
     return (
       <main className="min-h-screen flex items-center justify-center">
         <div className="text-text-secondary text-sm">Not authorized.</div>
@@ -41,6 +46,7 @@ export default async function AdminPage() {
     );
   }
 
+  await logEvent(session.user.id, "admin_view");
   const sql = getDb();
 
   // Per-tester aggregates
@@ -69,6 +75,7 @@ export default async function AdminPage() {
   const recentEvents = (await sql`
     SELECT e.type, e.metadata, e.created_at, u.email
     FROM events e LEFT JOIN users u ON u.id = e.user_id
+    WHERE e.type NOT IN ('login_attempt')
     ORDER BY e.created_at DESC
     LIMIT 60
   `) as Row[];

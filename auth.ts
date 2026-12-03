@@ -13,6 +13,7 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string;
+      provider?: string;
     } & DefaultSession["user"];
   }
 }
@@ -119,14 +120,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) token.uid = user.id;
+      if (account) token.provider = account.provider;
       // For credentials sign-in the id is already on user; OAuth path sets it above.
       return token;
     },
     async session({ session, token }) {
       if (token.uid && session.user) {
         session.user.id = token.uid as string;
+        session.user.provider = token.provider as string | undefined;
       }
       return session;
     },
