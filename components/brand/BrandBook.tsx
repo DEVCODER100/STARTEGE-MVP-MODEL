@@ -1,6 +1,6 @@
 "use client";
 
-import { json, request } from "@/lib/client-fetch";
+import { json, request, send } from "@/lib/client-fetch";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -81,7 +81,7 @@ export default function BrandBook({ initial }: { initial: BrandProfile }) {
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await send("/api/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Upload failed");
       await saveLogoUrl(data.url);

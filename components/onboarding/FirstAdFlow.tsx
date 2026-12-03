@@ -1,5 +1,6 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DeskButton, Label, Pill } from "@/components/ui/primitives";
@@ -74,7 +75,7 @@ export default function FirstAdFlow() {
   useEffect(() => {
     (async () => {
       try {
-        const data = await (await fetch("/api/brand", { cache: "no-store" })).json();
+        const data = await (await send("/api/brand", { cache: "no-store" })).json();
         if (data.profile?.onboarding_complete) return router.replace("/dashboard");
         const key = `stratege.firstad.${data.user?.id ?? "me"}`;
         let saved: Saved | null = null;
@@ -184,7 +185,7 @@ export default function FirstAdFlow() {
 
   const download = () =>
     run("Preparing your download…", async () => {
-      const blob = await (await fetch(s.ad!.url)).blob();
+      const blob = await (await send(s.ad!.url)).blob();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `${(s.facts.name || "ad").replace(/[^\w-]+/g, "-").toLowerCase()}-ad.jpg`;

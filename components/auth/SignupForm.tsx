@@ -1,5 +1,6 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -119,7 +120,7 @@ export default function SignupForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/register", {
+      const res = await send("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), password, name: name.trim(), captchaToken }),

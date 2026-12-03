@@ -1,5 +1,6 @@
 "use client";
 
+import { send } from "@/lib/client-fetch";
 import { useEffect, useRef, useState } from "react";
 
 export default function ChatInput({
@@ -77,7 +78,7 @@ export default function ChatInput({
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await send("/api/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Upload failed");
       setPhotoUrl(data.url);

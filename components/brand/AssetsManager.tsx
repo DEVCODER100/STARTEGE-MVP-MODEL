@@ -1,6 +1,6 @@
 "use client";
 
-import { json, request } from "@/lib/client-fetch";
+import { json, request, send } from "@/lib/client-fetch";
 
 import { useEffect, useRef, useState } from "react";
 import { Label } from "@/components/ui/primitives";
@@ -217,7 +217,7 @@ function UploadAssetModal({
       form.append("asset_type", type);
       form.append("asset_name", name.trim());
       form.append("device_frame_default", frame);
-      const res = await fetch("/api/brand-assets/upload", { method: "POST", body: form });
+      const res = await send("/api/brand-assets/upload", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok || !data.asset) {
         setError(data.error || "Upload failed.");
