@@ -1,9 +1,12 @@
+import { NOINDEX } from "@/lib/site";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import Sidebar from "@/components/dashboard/Sidebar";
 import MobileNav from "@/components/dashboard/MobileNav";
+
+export const metadata = NOINDEX;
 
 export default async function DashboardLayout({
   children,
@@ -26,7 +29,7 @@ export default async function DashboardLayout({
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileNav />
-        <main className="flex min-h-0 flex-1 flex-col">{children}</main>
+        <main id="main" className="flex min-h-0 flex-1 flex-col">{children}</main>
       </div>
     </div>
   );

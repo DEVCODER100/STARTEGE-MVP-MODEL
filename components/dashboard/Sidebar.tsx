@@ -102,6 +102,7 @@ export default function Sidebar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-white font-medium text-ink">{initial}</span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-ink">{name}</p>
+            <Link href="/account" className="mr-3 text-xs text-muted hover:text-ink">Account</Link>
             <button onClick={() => signOut({ callbackUrl: "/" })} className="text-xs text-muted hover:text-ink">
               Sign out
             </button>

@@ -38,6 +38,28 @@ try {
   check("rapid signups from one address get 429", codes.includes(429), codes.join(","));
   const bad = await call("/api/auth/register", { method: "POST", headers: { "x-real-ip": "9.9.9.3", "content-type": "application/json" }, body: JSON.stringify({ email: "x", password: " " }) });
   check("bad input → 400", bad.status === 400, `(got ${bad.status})`);
+  const noLogin = await call("/api/account", { method: "DELETE", headers: { "x-real-ip": "9.9.9.4" } });
+  check("account deletion needs login", noLogin.status === 401, `(got ${noLogin.status})`);
+  const msg = (body, ip) => call("/api/contact", { method: "POST", headers: { "x-real-ip": ip, "content-type": "application/json" }, body: JSON.stringify(body) });
+  const good = { name: "Test", email: "t@example.com", message: "A long enough test message." };
+  check("contact: bad input → 400", (await msg({ name: "" }, "9.9.9.5")).status === 400);
+  check("contact: never claims delivery when not connected", (await msg(good, "9.9.9.6")).status === 503);
+  check("contact: trap field is dropped", (await msg({ ...good, website: "spam" }, "9.9.9.7")).status === 200);
+  const many = [];
+  for (let i = 0; i < 7; i++) many.push((await msg(good, "9.9.9.8")).status);
+  check("contact: rate limited", many.includes(429), many.join(","));
+  for (const p of ["/robots.txt", "/sitemap.xml", "/og.png", "/contact", "/privacy", "/terms", "/refunds", "/cookies"]) {
+    check(`${p} → 200`, (await call(p)).status === 200);
+  }
+  const titles = new Set();
+  for (const p of ["/", "/pricing", "/signup", "/contact", "/login", "/privacy"]) {
+    const html = await (await call(p)).text();
+    titles.add(html.match(/<title>([^<]*)/)?.[1]);
+    check(`${p}: one h1, canonical, og:image`, (html.match(/<h1[ >]/g) || []).length === 1 && html.includes('rel="canonical"') && html.includes("og:image"));
+    check(`${p}: indexing`, /name="robots" content="noindex/.test(html) === ["/login", "/privacy"].includes(p));
+    check(`${p}: no analytics script before consent`, !html.includes("googletagmanager.com/gtag"));
+  }
+  check("titles are unique", titles.size === 6);
   const hook = await call("/api/payment/webhook", { method: "POST", body: "{}" });
   check("fake webhook refused", hook.status === 503 || hook.status === 401, `(got ${hook.status})`);
   const health = await call("/api/health");

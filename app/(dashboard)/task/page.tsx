@@ -97,8 +97,8 @@ export default function ImageStudioPage() {
   const [pendingPreview, setPendingPreview] = useState<string | null>(null);
   const [uploadFrame, setUploadFrame] = useState<Frame>("laptop");
   const [uploadRole, setUploadRole] = useState<ImageRole>("screenshot");
-  const [saveToBrand, setSaveToBrand] = useState(true);
-  const [saveLogoDefault, setSaveLogoDefault] = useState(true);
+  const [saveToBrand, setSaveToBrand] = useState(false);
+  const [saveLogoDefault, setSaveLogoDefault] = useState(false);
   // Opt-in: place the saved brand logo on this ad (no logo is added otherwise).
   const [useBrandLogo, setUseBrandLogo] = useState(false);
 

@@ -1,3 +1,4 @@
+import { pageMeta, SITE_NAME, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { MarketingNav, MarketingFooter } from "@/components/marketing/Chrome";
 import { HeroLinkForm } from "@/components/marketing/HeroLinkForm";
@@ -14,18 +15,25 @@ const faqs = [
   ["What if I don't have a website?", "Describe your business in your own words and Stratège works from that."],
   ["Can I change the text on my ad?", "Yes. You can edit the offer and button text after the ad is made."],
   ["What does it cost?", "Stratège is free while it is in private beta. No credit card is needed."],
-  ["Is my brand data private?", "Your brand memory is yours. We don't train shared models on it or show it to anyone else."],
+  ["Is my brand data private?", "Your brand memory is yours. We don't sell it. To create your ads we send what you enter to our AI and hosting providers, listed in the privacy policy. Uploaded and generated images are stored at web addresses that anyone with the link can open."],
 ];
 
 const section = "mx-auto max-w-6xl scroll-mt-16 px-5 py-20 sm:px-8 sm:py-24";
 const heading = "text-3xl leading-tight sm:text-4xl";
+
+export const metadata = pageMeta("/", "Stratège: turn your business link into ads", "Paste your website link and get a marketing plan and ad images you can post. Free during private beta.");
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
 
-      <main>
+      <script
+        type="application/ld+json"
+        // Static values from our own code only.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/stratege-logomark.png` }) }}
+      />
+      <main id="main">
         <section className="relative isolate overflow-hidden">
           <div className="hero-glow" aria-hidden />
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-36 lg:grid-cols-[minmax(0,1fr)_360px]">

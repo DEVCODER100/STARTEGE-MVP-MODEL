@@ -130,7 +130,7 @@ export default function AssetsManager() {
               <div key={a.id} className="rounded-card border border-rule bg-white p-3">
                 <div className="flex justify-center overflow-hidden rounded bg-canvas">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy"
                     src={a.thumbnail_url || a.asset_url}
                     alt={a.asset_name}
                     className={`rounded object-cover ${portrait ? "h-40 w-[90px]" : "h-[90px] w-40"}`}
@@ -234,7 +234,26 @@ function UploadAssetModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative max-h-[90vh] w-full max-w-md overflow-auto rounded-artifact border border-rule bg-paper p-5">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Add a product asset"
+        tabIndex={-1}
+        ref={(el) => {
+          if (el && !el.contains(document.activeElement)) el.focus();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") onClose();
+          if (e.key !== "Tab") return;
+          // Keep focus inside the dialog.
+          const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(.hidden), select, textarea"));
+          const edge = e.shiftKey ? items[0] : items[items.length - 1];
+          if (items.length && (document.activeElement === edge || document.activeElement === e.currentTarget)) {
+            e.preventDefault();
+            (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+          }
+        }}
+        className="relative max-h-[90vh] w-full max-w-md overflow-auto rounded-artifact border border-rule bg-paper p-5">
         <h3 className="font-display text-xl text-ink">Add a product asset</h3>
 
         {/* Step 1 — file */}
@@ -255,7 +274,7 @@ function UploadAssetModal({
         ) : (
           <div className="mt-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview} alt="Preview" className="max-h-40 w-full rounded-card border border-rule object-contain bg-white" />
+            <img loading="lazy" src={preview} alt="Preview" className="max-h-40 w-full rounded-card border border-rule object-contain bg-white" />
             <button onClick={() => fileRef.current?.click()} className="mt-1 text-xs text-muted underline">Choose a different file</button>
           </div>
         )}

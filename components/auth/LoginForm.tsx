@@ -80,7 +80,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-paper px-5">
+    <div id="main" className="flex min-h-screen items-center justify-center bg-paper px-5">
       <div className="w-full max-w-sm">
         <Link href="/" className="tap flex items-center justify-center gap-2.5" aria-label="Stratège home">
           <LogoMark size={28} />

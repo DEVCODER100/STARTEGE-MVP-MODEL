@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettings } from "@/components/legal/CookieSettings";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton } from "@/components/ui/primitives";
 
@@ -44,19 +45,21 @@ export function MarketingFooter() {
           <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
             <div className="space-y-2">
               <p className="text-muted">Product</p>
-              <Link href="/dashboard" className="tap block text-ink/80 hover:text-ink">The desk</Link>
-              <Link href="/brand" className="tap block text-ink/80 hover:text-ink">Brand book</Link>
               <Link href="/pricing" className="tap block text-ink/80 hover:text-ink">Pricing</Link>
+              <Link href="/contact" className="tap block text-ink/80 hover:text-ink">Contact</Link>
             </div>
             <div className="space-y-2">
               <p className="text-muted">Start</p>
-              <Link href="/onboarding" className="tap block text-ink/80 hover:text-ink">Onboarding</Link>
               <Link href="/signup" className="tap block text-ink/80 hover:text-ink">Sign up</Link>
               <Link href="/login" className="tap block text-ink/80 hover:text-ink">Log in</Link>
             </div>
             <div className="space-y-2">
-              <p className="text-muted">More</p>
-              <Link href="/styleguide" className="tap block text-ink/80 hover:text-ink">Design system</Link>
+              <p className="text-muted">Legal</p>
+              <Link href="/privacy" className="tap block text-ink/80 hover:text-ink">Privacy</Link>
+              <Link href="/terms" className="tap block text-ink/80 hover:text-ink">Terms</Link>
+              <Link href="/refunds" className="tap block text-ink/80 hover:text-ink">Refunds</Link>
+              <Link href="/cookies" className="tap block text-ink/80 hover:text-ink">Cookies</Link>
+              <CookieSettings />
             </div>
           </div>
         </div>

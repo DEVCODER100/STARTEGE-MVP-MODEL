@@ -1,3 +1,4 @@
+import { NOINDEX } from "@/lib/site";
 import Link from "next/link";
 import { DeskButton, Pill, StatusTag } from "@/components/ui/primitives";
 import { LogoMark } from "@/components/ui/Logo";
@@ -7,9 +8,11 @@ const colors = [
   ["Border", "line"], ["Strong border", "line-strong"], ["Tint", "tint"], ["Accent tint", "accent-tint"],
 ];
 
+export const metadata = NOINDEX;
+
 export default function StyleGuidePage() {
   return (
-    <main className="min-h-screen bg-paper">
+    <main id="main" className="min-h-screen bg-paper">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-rule bg-paper/90 px-5 backdrop-blur">
         <Link href="/" className="tap flex items-center gap-2">
           <LogoMark size={22} />

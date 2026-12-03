@@ -1,35 +1,38 @@
+import { pageMeta } from "@/lib/site";
 import { MarketingNav, MarketingFooter } from "@/components/marketing/Chrome";
 import { Label } from "@/components/ui/primitives";
 
 const compare = [
-  ["Conversations & strategy", "Unlimited", "Unlimited"],
-  ["Generated visuals", "20 / month", "150 / month"],
+  ["Text generations", "10 / day", "To be decided"],
+  ["Generated visuals", "20 / day, shared daily total applies", "150 / month"],
   ["Brand profiles", "1", "3"],
-  ["Campaign history", "30 days", "Unlimited"],
+  ["Campaign history", "Latest 30", "Longer history"],
   ["Export resolution", "Standard", "High-res"],
   ["Support", "Community", "Priority"],
 ];
 
 const faqs = [
-  ["What uses an image credit?", "Generating a new image direction or a final visual uses 1 credit each. Editing text on a visual you already made, regenerating a caption, or planning a campaign is free."],
-  ["Do conversations cost anything?", "No. Talking to Stratège, planning campaigns, and editing text artifacts are unlimited on both plans."],
-  ["Can I cancel anytime?", "Yes. Pro is month-to-month. You keep access until the end of the period."],
-  ["Is my brand data private?", "Your brand memory is yours. We don't train shared models on it or show it to anyone else."],
+  ["What counts toward the image limit?", "Each image made or re-rendered, including after a text edit in chat, counts once. A failed generation is not counted."],
+  ["Does it cost anything?", "No. The beta is free and has daily usage limits."],
+  ["Can I buy Pro now?", "No. Pro is planned. We take no payments yet."],
+  ["Is my brand data private?", "Your brand memory is yours. We don't sell it. To create your ads we send what you enter to our AI and hosting providers, listed in the privacy policy."],
 ];
+
+export const metadata = pageMeta("/pricing", "Pricing | Stratège", "Stratège is free during private beta. See today's limits and the paid plans we are planning.");
 
 export default function PricingPage() {
   return (
     <div className="min-h-screen bg-paper">
       <MarketingNav />
+      <main id="main">
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
         <div className="text-center">
           <Label>Pricing</Label>
           <h1 className="mt-2 font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Priced in product, not buzzwords.
+            Free while in beta.
           </h1>
           <p className="mx-auto mt-3 max-w-md text-muted">
-            One free beta plan, one Pro plan, and credit packs only if you generate a lot of
-            visuals. You always know what a credit buys before you spend it.
+            Everything open today is free, within daily limits. The Pro plan is planned and cannot be bought yet.
           </p>
         </div>
 
@@ -42,7 +45,7 @@ export default function PricingPage() {
                 <tr className="bg-canvas text-left">
                   <th className="px-2.5 py-3 sm:px-4 font-medium text-muted">Feature</th>
                   <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Beta</th>
-                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Pro</th>
+                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Pro (planned, ₹1,499 / month)</th>
                 </tr>
               </thead>
               <tbody>
@@ -74,6 +77,7 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+      </main>
       <MarketingFooter />
     </div>
   );

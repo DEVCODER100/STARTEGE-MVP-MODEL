@@ -7,6 +7,7 @@ const AI = /^\/api\/(chat$|image\/|campaign\/generate$|post\/|brief\/|onboarding
 const WEBHOOK = "/api/payment/webhook";
 
 export function ruleFor(method: string, path: string): Rule {
+  if (method === "POST" && path === "/api/contact") return { name: "contact", max: 5, seconds: 900 };
   if (method === "POST" && path === "/api/auth/register") return { name: "signup", max: 5, seconds: 900 };
   if (method === "POST" && /^\/api\/auth\/(callback|signin)/.test(path)) return { name: "login", max: 10, seconds: 900 };
   if (method === "POST" && AI.test(path)) return { name: "ai", max: 40, seconds: 600 };

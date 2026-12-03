@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-6 text-center">
+    <main id="main" className="flex min-h-screen flex-col items-center justify-center bg-canvas px-6 text-center">
       <span className="label">Error · 404</span>
       <h1 className="mt-3 font-display text-4xl text-ink">This page isn’t on the desk.</h1>
       <p className="mt-3 max-w-md text-sm text-muted">

@@ -12,6 +12,7 @@ const PROTECTED = [
   /^\/onboarding(\/|$)/,
   /^\/shipped(\/|$)/,
   /^\/admin(\/|$)/,
+  /^\/account(\/|$)/,
 ];
 
 function isProtected(path: string) {

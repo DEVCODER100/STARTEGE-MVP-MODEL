@@ -179,6 +179,7 @@ export default function MobileNav() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-ink">{name}</p>
+                  <Link href="/account" className="mr-3 text-xs text-muted hover:text-ink" onClick={() => setOpen(false)}>Account</Link>
                   <button
                     onClick={() => signOut({ callbackUrl: "/" })}
                     className="text-xs text-muted hover:text-ink"

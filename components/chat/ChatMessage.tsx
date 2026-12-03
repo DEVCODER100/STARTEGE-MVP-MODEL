@@ -145,7 +145,7 @@ export default function ChatMessage({
               <div className="mt-3 max-w-[340px]">
                 <div className="overflow-hidden rounded-artifact border border-rule bg-canvas shadow-artifact">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt="Generated ad" className="w-full" />
+                  <img loading="lazy" src={url} alt="Generated ad" className="w-full" />
                 </div>
 
                 <div className="mt-2 flex items-center gap-3">

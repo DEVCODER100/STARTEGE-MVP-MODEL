@@ -52,7 +52,7 @@ export default function ImageCard({
 
       <div className="relative w-full aspect-[4/5] rounded-card overflow-hidden bg-bg-soft border border-border">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <img loading="lazy"
           src={main}
           alt="Generated ad"
           className="w-full h-full object-cover"
@@ -101,7 +101,7 @@ export default function ImageCard({
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy"
                     src={u}
                     alt={`Variation ${i + 1}`}
                     className="w-full h-full object-cover"

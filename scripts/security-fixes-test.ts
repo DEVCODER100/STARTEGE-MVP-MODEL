@@ -2,6 +2,7 @@
  * Attack tests for the security fixes. In-memory Postgres (PGlite) built from lib/schema.sql;
  * no network, no real database, no paid calls.   npx tsx scripts/security-fixes-test.ts
  */
+import { deleteAccount } from "../lib/account";
 import { readFileSync } from "node:fs";
 import { createHmac } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
@@ -32,7 +33,18 @@ const check = (name: string, ok: boolean) => {
   const sql: any = async (s: TemplateStringsArray, ...v: unknown[]) =>
     (await db.query(s.reduce((q, part, i) => q + "$" + i + part), v)).rows;
   const user = async (email: string) => (await sql`INSERT INTO users (email) VALUES (${email}) RETURNING id`)[0].id as string;
-  const [a, b] = [await user("a@test.invalid"), await user("b@test.invalid")];
+  let [a, b] = [await user("a@test.invalid"), await user("b@test.invalid")];
+
+  // account deletion (in-memory database only)
+  await sql`INSERT INTO security_logs (user_id, input, reason) VALUES (${a}, 'x', 'y')`;
+  await sql`INSERT INTO brand_assets (user_id, asset_name, asset_type, asset_url) VALUES (${a}, 'n', 'other', 'https://x.public.blob.vercel-storage.com/a.png')`;
+  const c = await user("c@test.invalid");
+  const removed: string[] = [];
+  await deleteAccount(a, sql, async (u) => void removed.push(u));
+  const count = async (id: string) => (await sql`SELECT (SELECT count(*) FROM users WHERE id = ${id}) + (SELECT count(*) FROM security_logs WHERE user_id = ${id}) + (SELECT count(*) FROM brand_assets WHERE user_id = ${id}) AS n`)[0].n;
+  check("deleteAccount removes rows and stored images", Number(await count(a)) === 0 && removed.length === 1);
+  check("deleteAccount leaves other users", Number(await count(c)) === 1);
+  a = await user("a@test.invalid");
 
   // identity
   check("password user with the admin email is NOT admin", !isAdmin({ id: a, email: "dg19121912@gmail.com", provider: "credentials" }));

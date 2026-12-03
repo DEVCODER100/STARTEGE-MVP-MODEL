@@ -1,8 +1,39 @@
 # Stratège launch checklist
 
-Audited 2026-12-03, branch `security-audit` @ 7164cbd, under the rules at the top of `SECURITY_AUDIT.md`. **Audit only: nothing below has been fixed. Waiting for approval.** There was no earlier version of this file.
+Audited 2026-12-03, branch `security-audit` @ 7164cbd, under the rules at the top of `SECURITY_AUDIT.md`. The sections after the status table record the state before the fixes.
 
 Evidence: code reading, `next build` output, HTML from a local production build with dummy settings, calculated contrast ratios. Not checked: the live site, Vercel/Neon/provider dashboards, a real browser pass with keyboard or screen reader.
+
+Fixes approved and applied 2026-12-03 on branch `security-audit`; not deployed or pushed. Checked with type check, ESLint, production build, `scripts/security-fixes-test.ts`, `scripts/security-check.ts`, `scripts/runtime-check.mjs` (all passed) and one browser look at `/signup`. Logged-in screens (account page, upload dialog, task page) were **not** exercised in a browser.
+
+## Status after fixes
+
+|Item|Status|Evidence or what is left|
+|---|---|---|
+|Static public pages|PASS|build output|
+|robots.txt, sitemap, noindex on private pages|PASS|runtime check; private layouts export noindex (logged-in HTML not fetched)|
+|Title, description, H1, canonical, OG image|PASS|runtime check; `public/og.png`|
+|301 redirects|NOT VERIFIED|need your list of old URLs|
+|Alt text, lazy loading|PARTIAL|lazy loading added to in-app lists; alt wording not reviewed|
+|WebP|**FAIL**|stored ads stay JPG/PNG so downloads work on social platforms; public pages use no photos. Unused PNGs in `public/` left in place|
+|Organization schema, internal links|PASS|`app/(marketing)/page.tsx`, footer. Breadcrumbs not needed (no nesting)|
+|Google Analytics and PostHog after consent|PARTIAL|banner with equal Accept/Reject, no script before consent (runtime check, browser). Live only once keys are set; not tested with real keys|
+|Contact form|**FAIL (delivery)**|form, validation, trap field, bot check hook and rate limit pass; **no email service chosen**, so it says the message was not sent|
+|Policies|DRAFT|`/privacy`, `/terms`, `/refunds`, `/cookies`; noindex, out of sitemap; TO CONFIRM items open|
+|Consent on signup|PASS|unticked required box, enforced by the API; task-page save boxes now off by default. Google sign-up shows a notice only. Consent time and policy version are not recorded|
+|Account deletion|PARTIAL|`/account`, `lib/account.ts`, in-memory database test. Uploads not referenced by any record, provider copies and backups are not removed. No data export|
+|Data minimisation|PARTIAL|PostHog gets no name, email or query strings; prompts not logged in production. Flagged-prompt text still stored|
+|Age check|OPEN|your instruction: decide later|
+|Unsubscribe|N.A.|no marketing email|
+|Claims|PARTIAL|examples labelled as made up; paid plan marked planned; limits and privacy wording corrected. `PricingPlans.tsx` is unused and still lists unbuilt features|
+|DPDP|PARTIAL|notice and consent drafted; breach process, retention rules, processor terms, grievance contact and consent records still open|
+|Licences|PARTIAL|`THIRD_PARTY_NOTICES.md`, Inter and Fraunces licences present; Anton, Archivo Black, Barlow Condensed and Orbitron licence files and image origins still needed|
+|Contrast|PASS (calculated)|field borders now #8F8F8F; theme unchanged|
+|Keyboard|PARTIAL|skip link, upload dialog role, Escape and focus trap added; no full keyboard or screen-reader pass|
+
+New settings: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_URL` (defaults to https://stratege.in).
+
+## Original audit, before fixes
 
 ## A. Search and launch
 

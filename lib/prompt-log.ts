@@ -6,6 +6,7 @@ import path from "path";
 // File writes are best-effort and skipped on Vercel (read-only repo dir).
 
 export function logPromptConsole(prompt: string): void {
+  if (process.env.NODE_ENV === "production") return; // prompts hold users' business details
   console.log("═══════ IDEOGRAM PROMPT ═══════");
   console.log(prompt);
   console.log(`═══════ (${prompt.length} chars) ═══════`);
