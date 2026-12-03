@@ -1,37 +1,18 @@
 import Link from "next/link";
 import { getOrCreateUser } from "@/lib/users";
-import { getDb } from "@/lib/db";
+import { listAds } from "@/lib/ads";
 import { Label } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
 
-interface Row {
-  url: string;
-  headline: string | null;
-}
-
 export default async function LibraryPage() {
   const user = await getOrCreateUser();
-  const sql = getDb();
-
-  // Studio creations + every chat-generated image, newest first.
-  const rows = (await sql`
-    SELECT url, headline, created_at FROM generated_images WHERE user_id = ${user.id}
-    UNION ALL
-    SELECT m.image_url AS url,
-           COALESCE(m.image_meta->'copy'->>'headline', m.image_meta->>'headline') AS headline,
-           m.created_at
-    FROM chat_messages m
-    JOIN chats c ON c.id = m.chat_id
-    WHERE c.user_id = ${user.id} AND m.image_url IS NOT NULL
-    ORDER BY created_at DESC
-    LIMIT 300
-  `) as Row[];
+  const rows = await listAds(user.id);
 
   return (
     <div className="min-h-0 flex-1 overflow-auto bg-paper">
       <div className="border-b border-rule bg-paper/85 px-6 py-4">
-        <Label>Library</Label>
+        <Label>My ads</Label>
         <h1 className="mt-1 font-display text-2xl leading-tight text-ink">
           Everything you&apos;ve generated
         </h1>

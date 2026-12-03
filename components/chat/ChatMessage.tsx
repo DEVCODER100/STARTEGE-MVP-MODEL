@@ -3,6 +3,7 @@
 import { json, request } from "@/lib/client-fetch";
 
 import { useState } from "react";
+import { STUDIO_BRIEF_KEY } from "@/lib/studio-brief";
 import type { ImageMeta, MessageActions, BriefField } from "@/hooks/useChat";
 
 export type Role = "user" | "assistant";
@@ -109,7 +110,24 @@ export default function ChatMessage({
               {content}
             </div>
 
-            {actions && actions.options.length > 0 && (
+            {actions?.field === "make_ad" && (
+              <button
+                type="button"
+                className="mt-3 min-h-11 rounded bg-accent px-4 text-sm font-semibold text-ink hover:bg-accent-hover"
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem(STUDIO_BRIEF_KEY, actions.options[0]?.value ?? "");
+                  } catch {
+                    /* storage blocked: the Studio opens empty */
+                  }
+                  window.location.assign("/task");
+                }}
+              >
+                Make this ad
+              </button>
+            )}
+
+            {actions && actions.field !== "make_ad" && actions.options.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {actions.options.map((opt) => {
                   const isPicked = actions.resolvedValue === opt.value;

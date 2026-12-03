@@ -6,27 +6,22 @@ import { Label } from "@/components/ui/primitives";
 import HubMenu from "@/components/app/HubMenu";
 import GuidedTour, { type TourStep } from "@/components/app/GuidedTour";
 
-export type Mode = "coach" | "strategy" | "create";
-
 const jobs = [
-  ["Make today’s post", "Turn a real update into finished content", "create"],
-  ["Plan a campaign", "Build the angle, sequence, and next move", "strategy"],
-  ["Create a visual", "Direct a brand-aware image concept", "create"],
-  ["Find my next move", "Get practical marketing guidance", "coach"],
+  ["Make today’s post", "Turn a real update into finished content"],
+  ["Plan a campaign", "Build the angle, sequence, and next move"],
+  ["Create a visual", "Direct a brand-aware image concept"],
+  ["Find my next move", "Get practical marketing guidance"],
 ] as const;
 
+const CHIPS = ["What should I post today?", "Write me a hook for my reel", "Caption for my product"];
+
 export default function DashboardChat({
-  greeting,
-  subline,
-  chips,
   initialChatId,
+  starter,
 }: {
-  greeting: React.ReactNode;
-  subline: string;
-  chips: string[];
   initialChatId: string | null;
+  starter: string | null;
 }) {
-  const [mode, setMode] = useState<Mode>("coach");
   const [mobileView, setMobileView] = useState<"talk" | "work">("talk");
   const [hubOpen, setHubOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
@@ -72,13 +67,13 @@ export default function DashboardChat({
   useEffect(() => {
     const seen = !!localStorage.getItem("stratege_strategy_desk_tour");
     setTourSeen(seen);
-    if (seen) return;
+    if (seen || starter) return; // never cover a request that was just sent
     const timer = window.setTimeout(() => setTourOpen(true), 800);
     return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const startJob = (nextMode: Mode, prompt: string) => {
-    setMode(nextMode);
+  const startJob = (prompt: string) => {
     setMobileView("talk");
     window.dispatchEvent(new CustomEvent("stratege:prefill", { detail: prompt }));
   };
@@ -117,28 +112,17 @@ export default function DashboardChat({
           <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
             <Label>Conversation</Label>
             <div className="flex items-center gap-2">
-              <div className="flex rounded-full border border-rule bg-white p-0.5">
-                {(["coach", "strategy", "create"] as Mode[]).map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => setMode(item)}
-                    className={`tap justify-center rounded-full px-2.5 py-1 text-xs capitalize ${mode === item ? "bg-strategy-tint font-medium text-strategy-deep" : "text-muted"}`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
               <HubMenu open={hubOpen} onOpenChange={setHubOpen} onStartGuide={() => setTourOpen(true)} />
             </div>
           </div>
           <div className="flex min-h-0 flex-1 flex-col" data-tour="conversation">
             <ChatInterface
               key={initialChatId ?? "new"}
-              mode={mode}
-              greeting={greeting}
-              subline={subline}
-              chips={chips.slice(0, 3)}
+              greeting="What are we working on?"
+              subline="Tell me what happened, what you need to make, or where the business feels stuck."
+              chips={CHIPS}
               initialChatId={initialChatId}
+              autoSend={starter ?? undefined}
               desk
             />
           </div>
@@ -230,10 +214,10 @@ export default function DashboardChat({
               <div className="mt-6">
                 <Label>Start a job</Label>
                 <div data-tour="jobs" className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {jobs.map(([title, hint, nextMode]) => (
+                  {jobs.map(([title, hint]) => (
                     <button
                       key={title}
-                      onClick={() => startJob(nextMode, title)}
+                      onClick={() => startJob(title)}
                       className="group flex min-h-[76px] items-center justify-between gap-3 rounded-card border border-rule bg-white p-4 text-left transition-colors hover:border-strategy hover:bg-strategy-tint/30"
                     >
                       <span>
@@ -281,7 +265,7 @@ export default function DashboardChat({
           { target: "conversation", placement: "right", title: "Start with a real business moment", body: "Describe what happened or what you need. No prompt engineering required.", before: () => setHubOpen(false) },
           { target: "hubpanel", placement: "bottom", title: "History, library, creations, and guide", body: "This one menu keeps your recent work and product images close.", before: () => setHubOpen(true) },
           { target: "briefing", placement: "left", title: "Your daily briefing", body: "The desk surfaces one useful opportunity and explains why it fits.", before: () => setHubOpen(false) },
-          { target: "jobs", placement: "left", title: "Or choose a job", body: "Start a post, campaign, visual, or coaching conversation from a clear outcome." },
+          { target: "jobs", placement: "left", title: "Or choose a job", body: "Start a post, campaign, visual, or question from a clear outcome." },
         ] satisfies TourStep[]}
       />
     </div>

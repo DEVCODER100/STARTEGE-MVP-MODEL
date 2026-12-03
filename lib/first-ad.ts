@@ -1,3 +1,4 @@
+import { isAdvisory } from "./poster-verify";
 import { z } from "zod";
 import { createStyledAd, offerToExtras, type CreateAdInput } from "./ad-create";
 import { mockRender } from "./mock-render";
@@ -75,6 +76,7 @@ export async function makeFirstAd(body: AdRequestBody, userId: string): Promise<
   });
   const [url, backgroundUrl] = [await storeImage(ad.image, "jpg"), await storeImage(ad.base, "jpg")];
   const cta = ad.extras.cta ?? "";
+  if (ad.warnings.length) console.warn("[ad-warnings]", ad.warnings);
   return {
     url,
     state: { backgroundUrl, presetId: ad.presetId, zoneFrac: ad.zoneFrac, styleId: ad.styleId, accent: ad.accent, ctaLook: ad.ctaLook },
@@ -82,7 +84,8 @@ export async function makeFirstAd(body: AdRequestBody, userId: string): Promise<
     subhead: ad.subhead,
     caption: captionFor(ad.headline, ad.subhead, body.offer, cta),
     cta,
-    warnings: ad.warnings,
+    // Layout and fitting notes are logged above, never shown.
+    warnings: ad.warnings.filter((w) => !isAdvisory(w) && !/reserved area|does not fit|stacked|headline margins|inside the .* margin|misspelled:/i.test(w)),
     mock,
   };
 }

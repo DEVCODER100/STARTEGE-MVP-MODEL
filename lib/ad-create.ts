@@ -1,3 +1,4 @@
+import { advisoryNote, isAdvisory } from "./poster-verify";
 import sharp from "sharp";
 import { createCanvas } from "@napi-rs/canvas";
 import { pickStyle, businessKind, AD_STYLES, type AdStyle, type BusinessKind } from "./ad-styles";
@@ -89,8 +90,18 @@ async function composePanel(picture: Buffer, color: string): Promise<Buffer> {
     top = await sharp(scaled).extend({ left: side, right: CANVAS.w - w - side, extendWith: "copy" }).png().toBuffer();
   }
   const bottom = await band(CANVAS.w, PANEL_H, color);
+  const FADE = Math.round(CANVAS.w * 0.1);
+  const fade = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${CANVAS.w}" height="${FADE}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0" stop-color="${color}" stop-opacity="0"/><stop offset="0.6" stop-color="${color}" stop-opacity="0.65"/>` +
+      `<stop offset="1" stop-color="${color}" stop-opacity="1"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`
+  );
   return sharp({ create: { width: CANVAS.w, height: CANVAS.h, channels: 3, background: "#000000" } })
-    .composite([{ input: top, left: 0, top: 0 }, { input: bottom, left: 0, top: CANVAS.w }])
+    .composite([
+      { input: top, left: 0, top: 0 },
+      { input: bottom, left: 0, top: CANVAS.w },
+      { input: fade, left: 0, top: CANVAS.w - FADE },
+    ])
     .jpeg({ quality: 94 })
     .toBuffer();
 }
@@ -153,12 +164,12 @@ export async function createStyledAd(
     imageCalls++;
     if (!deps.check) break;
     const v = await deps.check(picture, copy);
-    if (v.spellingOk) {
-      warnings.push(...v.issues);
-      break;
-    }
-    if (attempt === 1) warnings.push("The text in the picture may be misspelt — check it before posting.", ...v.issues);
-    retryNote = `Spell every letter exactly: "${copy.headline}" and "${copy.subhead}".`;
+    const advisories = v.issues.filter(isAdvisory);
+    if (v.issues.length) console.warn("[ad-check]", { attempt, issues: v.issues });
+    // At most one retry, shared by spelling and layout advisories. The user is not charged for it.
+    if (v.spellingOk && (!advisories.length || attempt === 1)) break;
+    if (attempt === 1) warnings.push("The text in the picture may be misspelt — check it before posting.");
+    retryNote = [`Spell every letter exactly: "${copy.headline}" and "${copy.subhead}".`, advisoryNote(v.issues)].filter(Boolean).join(" ");
   }
 
   // Compose the layout so the text layer never sits on the product.

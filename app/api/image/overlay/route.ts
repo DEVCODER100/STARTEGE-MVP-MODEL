@@ -61,9 +61,9 @@ export async function POST(req: Request) {
       direction: previousMeta.direction ?? null,
     });
     await sql`
-      UPDATE chat_messages
-      SET image_url = ${url}, image_meta = ${meta}::jsonb
-      WHERE id = ${messageId}
+      INSERT INTO chat_messages (chat_id, role, content, image_url, image_meta)
+      SELECT chat_id, 'assistant', 'Updated the ad text.', ${url}, ${meta}::jsonb
+      FROM chat_messages WHERE id = ${messageId}
     `;
 
     return NextResponse.json({ url, headline: headline.trim(), cta: cta.trim() });

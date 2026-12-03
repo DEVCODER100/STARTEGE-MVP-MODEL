@@ -8,7 +8,7 @@ export default function UpgradePage() {
         <div className="flex items-center justify-between gap-3">
           <Label>Plans</Label>
           <Link href="/dashboard" className="tap text-sm text-muted hover:text-ink">
-            ← Back to desk
+            ← Back to home
           </Link>
         </div>
         <h1 className="mt-2 font-display text-3xl leading-tight text-ink">

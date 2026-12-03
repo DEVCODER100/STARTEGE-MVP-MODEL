@@ -16,9 +16,10 @@ export default function ChatInterface({
   greeting,
   subline,
   chips = DEFAULT_CHIPS,
-  mode = "coach",
+  mode,
   initialChatId = null,
   desk = false,
+  autoSend,
 }: {
   greeting: React.ReactNode;
   subline: string;
@@ -26,6 +27,7 @@ export default function ChatInterface({
   mode?: "coach" | "strategy" | "create";
   initialChatId?: string | null;
   desk?: boolean;
+  autoSend?: string; // sent once, when the chat opens with a request already made
 }) {
   const { messages, sending, fallback, send, sendBriefAnswer, reset } = useChat({
     mode,
@@ -35,6 +37,14 @@ export default function ChatInterface({
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => setHasStarted(messages.length > 0), [messages.length]);
+
+  const autoSent = useRef(false);
+  useEffect(() => {
+    if (!autoSend || autoSent.current) return;
+    autoSent.current = true;
+    // Deferred so it runs after the hook has finished resetting an empty chat.
+    window.setTimeout(() => send(autoSend), 0);
+  }, [autoSend, send]);
 
   useEffect(() => {
     const handler = () => {

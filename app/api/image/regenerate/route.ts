@@ -88,9 +88,9 @@ export async function POST(req: Request) {
       lever: result.lever,
     };
     await sql`
-      UPDATE chat_messages
-      SET image_url = ${result.url}, image_meta = ${JSON.stringify(newMeta)}::jsonb
-      WHERE id = ${messageId}
+      INSERT INTO chat_messages (chat_id, role, content, image_url, image_meta)
+      SELECT chat_id, 'assistant', 'Updated the ad text.', ${result.url}, ${JSON.stringify(newMeta)}::jsonb
+      FROM chat_messages WHERE id = ${messageId}
     `;
 
     const usage = await getUsage(user.id);

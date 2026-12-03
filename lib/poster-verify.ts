@@ -105,3 +105,10 @@ export async function verifyPosterText(
     return { checked: false, ok: false, issues: ["vision check unavailable"], error: e instanceof Error ? e.message : String(e) };
   }
 }
+
+// "advisory: …" lines are for us, not for users: they are logged and drive one free retry.
+export const isAdvisory = (issue: string) => issue.startsWith("advisory:");
+export const advisoryNote = (issues: string[]) =>
+  issues.some(isAdvisory)
+    ? "Make the subheadline larger and keep the bottom zone completely empty: no text, buttons or product there."
+    : undefined;

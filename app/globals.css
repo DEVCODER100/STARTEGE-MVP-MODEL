@@ -10,14 +10,14 @@
  */
 :root {
   --bg: 255 255 255;          /* #FFFFFF */
-  --fg: 10 10 10;             /* #0A0A0A */
+  --fg: 22 22 22;             /* #161616 */
   --accent: 255 90 31;        /* #FF5A1F */
 
   --fg-muted: 96 96 96;       /* text at 65%, 6.3:1 on white */
-  --line: 226 226 226;        /* text at 12% */
+  --line: 236 236 236;        /* #ECECEC */
   --field-line: 143 143 143;   /* #8F8F8F, 3.2:1 on white */
   --line-strong: 196 196 196; /* text at 24% */
-  --tint: 246 246 246;        /* text at 4%: panels, sidebar */
+  --tint: 244 244 244;        /* #F4F4F4: surfaces */
   --accent-hover: 255 123 76; /* orange at 80% */
   --accent-tint: 255 239 233; /* orange at 10% */
 
@@ -51,13 +51,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--fg));
     outline-offset: 2px;
   }
 
   /* Element + pseudo-class, so the ring wins over `outline-none`. */
   input:focus-visible, textarea:focus-visible, select:focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--fg));
     outline-offset: 2px;
   }
 
@@ -167,5 +167,29 @@
 input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea:not([hidden]), select:not([hidden]) {
   border-color: rgb(var(--field-line));
 }
-.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; color: #0a0a0a; border: 2px solid #0a0a0a; padding: 8px 12px; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; color: #161616; border: 2px solid #161616; padding: 8px 12px; }
 .skip-link:focus { left: 8px; }
+
+/* Image Studio: waiting, reveal (3.6 s) and question transitions. CSS only. */
+.ad-wash {
+  background: radial-gradient(closest-side, rgb(var(--accent) / 0.18), transparent) 20% 20% / 80% 70% no-repeat,
+    radial-gradient(closest-side, rgb(var(--fg) / 0.07), transparent) 90% 80% / 80% 70% no-repeat;
+  animation: ad-wash 3s ease-in-out infinite alternate;
+}
+@keyframes ad-wash { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes ad-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ad-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes ad-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ad-slide { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.ad-picture { animation: ad-in 0.9s ease both; }
+.ad-layer { animation: ad-up 0.45s ease both; }
+.ad-final { animation: ad-in 0.4s ease 3.2s both; }
+.ad-layers { background: #fff; animation: ad-out 0.1s linear 3.6s forwards; }
+.ad-fade { animation: ad-in 0.5s ease both; }
+.ad-out { animation: ad-out 0.5s ease forwards; }
+.q-slide { animation: ad-slide 0.3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-wash, .ad-picture, .ad-layer, .ad-final, .ad-fade, .q-slide { animation: none; }
+  .ad-layers, .ad-out { display: none; }
+}

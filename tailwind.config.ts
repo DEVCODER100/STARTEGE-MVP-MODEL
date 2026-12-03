@@ -63,7 +63,7 @@ const config: Config = {
         artifact: "none",
         raised: "none",
         elevated: "0 8px 24px -12px rgb(var(--fg) / 0.18)",
-        focus: "0 0 0 2px rgb(var(--accent))",
+        focus: "0 0 0 2px rgb(var(--fg))",
       },
       transitionTimingFunction: {
         desk: "cubic-bezier(0.22, 1, 0.36, 1)",

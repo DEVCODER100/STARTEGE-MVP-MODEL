@@ -11,7 +11,7 @@ import { mergeWithDefaults } from "./ad-brief-merger";
 import { writeAdCopy, writeBullets, describeScreenshot } from "./ad-copy";
 import { buildPosterPrompt, posterEnabled, POSTER_DEFAULT_ASPECT } from "./poster-prompt";
 import { getPosterPreset, POSTER_PRESET_IDS } from "./poster-presets";
-import { verifyPosterText, type PosterVerification } from "./poster-verify";
+import { advisoryNote, verifyPosterText, type PosterVerification } from "./poster-verify";
 import { createStyledAd } from "./ad-create";
 import { goalFrom } from "./ad-brief-v3";
 import { drawPosterExtras, requiredZoneFrac, type PosterExtras, type PosterRenderState } from "./poster-extras";
@@ -19,6 +19,7 @@ import { isStrategeBrand } from "./brand-locks";
 import { pickStrategePalette, fnv1a } from "./prompt-constants";
 import { compositeScreenshotInFrame, type FrameType } from "./device-frames";
 import { drawSplitAdText } from "./text-overlay";
+import type { Layers } from "./text-overlay";
 import { resolveArchetypeConfig, pickArchetype, isCopyHeavy, type Corner } from "./layout-archetypes";
 import { logPromptConsole, logPromptFile } from "./prompt-log";
 import type { AdBrief, AdCopy, AdLever, AdMode, ColorCombo } from "./ad-brief";
@@ -77,6 +78,8 @@ export interface AdRenderState {
   discount?: string;
   logoUrl?: string;
   logoCorner?: Corner; // "move logo" edits override the archetype's default slot
+  headlineScale?: number;
+  layers?: Layers; // where the text layers landed on the final image
   productPhotoUrl?: string; // uploaded hero (already baked into backgroundUrl)
   productName?: string; // named hero (for a background regen)
   // Set transiently when a background edit is proposed but awaiting confirmation.
@@ -416,8 +419,12 @@ export async function generatePosterAd(opts: {
       { marginFrac: 0.06, zoneFrac }
     );
     history.push({ attempt, ok: verification.ok, checked: verification.checked, issues: verification.issues });
-    if (verification.ok || !verification.checked) break; // pass, or the checker itself is unavailable
-    retryNote = `IMPORTANT: spell the headline EXACTLY "${copy.headline}" and the subheadline EXACTLY "${copy.subhead}", letter for letter, and keep every letter inside a 6% margin from all edges.`;
+    if (verification.issues.length) console.warn("[ad-check]", { attempt, issues: verification.issues });
+    if (!verification.checked) break; // the checker itself is unavailable
+    // A layout advisory earns one regeneration only; spelling and margins keep their own limit.
+    const advisory = attempt === 0 ? advisoryNote(verification.issues) : undefined;
+    if (verification.ok && !advisory) break;
+    retryNote = (advisory ? advisory + " " : "") + `IMPORTANT: spell the headline EXACTLY "${copy.headline}" and the subheadline EXACTLY "${copy.subhead}", letter for letter, and keep every letter inside a 6% margin from all edges.`;
   }
 
   // Store the Ideogram image UNTOUCHED (no code text on it) — the edit path re-draws over it.
@@ -839,7 +846,9 @@ async function renderFullCanvasAd(opts: {
     }
   }
 
+  let layers: Layers | undefined;
   const final = await drawSplitAdText(bg, {
+    onLayout: (l) => (layers = l),
     textSide,
     headline: copy.headline,
     subhead: copy.subhead,
@@ -872,6 +881,7 @@ async function renderFullCanvasAd(opts: {
     logoUrl,
     productPhotoUrl,
     productName: product,
+    layers,
   };
   return { url, fallback: result.fallback, prompt, archetype: chosenArchetype, state };
 }
@@ -893,7 +903,10 @@ export async function rerenderOverBackground(
       /* optional */
     }
   }
+  let layers: Layers | undefined;
   const final = await drawSplitAdText(bg, {
+    onLayout: (l) => (layers = l),
+    headlineScale: state.headlineScale,
     textSide: state.textSide,
     headline: state.copy.headline,
     subhead: state.copy.subhead ?? "",
@@ -907,7 +920,17 @@ export async function rerenderOverBackground(
     discount: state.discount,
   });
   const url = await storeImage(final, "jpg");
-  return { url, state: { ...state, pendingEdit: null } };
+  return { url, state: { ...state, layers, pendingEdit: null } };
+}
+
+// Resize: crop the stored picture to the new shape and redraw the text. No image call, no credit.
+export async function resizeAd(state: AdRenderState, aspectRatio: string) {
+  const { w, h } = canvasFor(aspectRatio);
+  const bg = await sharp(await loadImageBuffer(state.backgroundUrl))
+    .resize(w, h, { fit: "cover", position: sharp.strategy.attention })
+    .jpeg({ quality: 95 })
+    .toBuffer();
+  return rerenderOverBackground({ ...state, aspectRatio, backgroundUrl: await storeImage(bg, "jpg") });
 }
 
 // Regenerate the Ideogram background for a background-side edit (mood / product),
@@ -929,9 +952,13 @@ export async function regenerateFromState(state: AdRenderState): Promise<Generat
     price: state.price,
     discount: state.discount,
   });
-  const nextState: AdRenderState = { ...r.state, logoCorner: state.logoCorner, pendingEdit: null };
+  let nextState: AdRenderState = { ...r.state, logoCorner: state.logoCorner, pendingEdit: null };
+  let url = r.url;
+  if (state.headlineScale) {
+    ({ url, state: nextState } = await rerenderOverBackground({ ...nextState, headlineScale: state.headlineScale }));
+  }
   return {
-    url: r.url,
+    url,
     copy: state.copy,
     mode: "text",
     color: "brand",

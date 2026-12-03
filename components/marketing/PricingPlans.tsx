@@ -72,7 +72,7 @@ export function PricingPlans({
                 <li key={f} className="flex items-start gap-2.5">
                   <svg className="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                     <circle cx="8" cy="8" r="8" fill="#F6F6F6" />
-                    <path d="M4.5 8.2 7 10.5 11.5 5.5" stroke="#0A0A0A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M4.5 8.2 7 10.5 11.5 5.5" stroke="#161616" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <span className="text-ink/90">{f}</span>
                 </li>

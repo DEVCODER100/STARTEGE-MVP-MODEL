@@ -47,7 +47,12 @@ export interface SplitTextPalette {
   text: string;
 }
 
+export type Box = { x: number; y: number; w: number; h: number }; // % of the canvas
+export type Layers = Partial<Record<"headline" | "subhead" | "logo" | "button", Box>>;
+
 export interface SplitTextOptions {
+  headlineScale?: number; // "make the headline bigger" (1 = the archetype's size)
+  onLayout?: (layers: Layers) => void; // where each text layer landed, for the reveal animation
   textSide: "left" | "right";
   headline: string;
   subhead: string;
@@ -294,7 +299,9 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
 
   // ── size everything ──────────────────────────────────────────────────────
   const head = applyCase(opts.headline, cfg.headline.case);
-  const { size: hSize, lines: hLines } = sizeHeadline(ctx, head, cfg.headline, colW, refDim);
+  const { size: hSize, lines: hLines } = sizeHeadline(
+    ctx, head, { ...cfg.headline, scaleFrac: cfg.headline.scaleFrac * (opts.headlineScale ?? 1), fit: opts.headlineScale ? "fixed" : cfg.headline.fit }, colW, refDim
+  );
   const hFont = `${cfg.headline.weight} ${hSize}px ${familyFor(cfg.headline.weight)}`;
   const hLineH = Math.round(hSize * cfg.headline.lineHeight);
 
@@ -310,8 +317,8 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
   const clItems = cfg.checklist ? benefits.slice(0, cfg.checklist.maxItems) : [];
   const clLineH = Math.round(clSize * 1.7);
 
-  const priceStr = cfg.price ? [opts.price, opts.discount].filter(Boolean).join("  ") : "";
-  const pSize = cfg.price ? Math.round(cfg.price.scaleFrac * refDim) : 0;
+  const priceStr = [opts.price, opts.discount].filter(Boolean).join("  ");
+  const pSize = priceStr ? Math.round((cfg.price?.scaleFrac ?? 0.045) * refDim) : 0;
   const pLineH = Math.round(pSize * 1.3);
 
   const cta = opts.cta?.trim();
@@ -354,15 +361,23 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
     }
   }
 
+  const layers: Layers = {};
+  const box = (x: number, y: number, w: number, h: number): Box => ({
+    x: (Math.max(0, x) / W) * 100, y: (Math.max(0, y) / H) * 100,
+    w: (Math.min(w, W) / W) * 100, h: (Math.min(h, H) / H) * 100,
+  });
+
   // ── draw headline ──────────────────────────────────────────────────────────
   ctx.fillStyle = textColor;
   ctx.font = hFont;
   ctx.textAlign = align;
+  layers.headline = box(colX - safeX * 0.5, top - hLineH * 0.15, colW + safeX, hLines.length * hLineH + hLineH * 0.3);
   for (const ln of hLines) {
     ctx.fillText(ln, textX, top);
     top += hLineH;
   }
 
+  const detailTop = top;
   // subhead
   if (sLines.length) {
     top += gapHS;
@@ -398,6 +413,8 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
     top += pLineH;
   }
 
+  if (top > detailTop) layers.subhead = box(colX - safeX * 0.5, detailTop, colW + safeX, top - detailTop);
+
   // ── CTA pill ────────────────────────────────────────────────────────────────
   let ctaRect: { x: number; y: number; w: number; h: number } | null = null;
   if (cta) {
@@ -418,6 +435,7 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
       else pillX = safeX + Math.round(W * 0.04);
     }
     ctaRect = { x: pillX, y: pillY, w: pillW, h: ctaH };
+    layers.button = box(pillX - 6, pillY - 6, pillW + 12, ctaH + 12);
     roundRect(ctx, pillX, pillY, pillW, ctaH, Math.round(ctaH / 2));
     ctx.fillStyle = accent;
     ctx.fill();
@@ -454,6 +472,8 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
         if (hitX && hitY) ly = Math.max(safeY, ctaRect.y - gap - logoH);
       }
 
+      layers.logo = box(lx - 6, ly - 6, logoW + 12, logoH + 12);
+
       // Sample the slot region on the COMPOSITED bg, before drawing the logo.
       const slotLum = zoneLuminance(ctx, lx, ly, logoW, logoH, W, H);
       const dark = slotLum === null || slotLum < 0.5; // dark slot → needs a light logo
@@ -481,5 +501,6 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
     }
   }
 
+  opts.onLayout?.(layers);
   return canvas.toBuffer("image/jpeg", 92);
 }

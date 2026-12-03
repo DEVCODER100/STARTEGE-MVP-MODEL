@@ -1,7 +1,6 @@
 export const NAV = [
-  ["/brand", "Your business"],
-  ["/library", "Ads"],
-  ["/upgrade", "Credits"],
-  ["/dashboard", "The desk"],
-  ["/task", "Image studio"],
+  ["/dashboard", "Home"],
+  ["/task", "Image Studio"],
+  ["/library", "My ads"],
+  ["/brand", "Brand"],
 ] as const;

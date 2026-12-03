@@ -21,7 +21,7 @@ export interface ImageMeta {
   messageId?: string;
 }
 
-export type BriefField = "mode" | "color";
+export type BriefField = "mode" | "action" | "color" | "make_ad";
 export interface MessageActions {
   field: BriefField;
   intro?: string;
@@ -63,7 +63,7 @@ export interface UseChatResult {
 }
 
 export function useChat({
-  mode = "coach",
+  mode,
   initialChatId = null,
 }: {
   mode?: "coach" | "strategy" | "create";
