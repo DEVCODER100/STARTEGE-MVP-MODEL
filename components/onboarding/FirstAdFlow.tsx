@@ -53,7 +53,7 @@ const GOALS: [Goal, string, string][] = [
 const REASONS = ["layout", "text", "image", "off-brand"];
 
 const post = (url: string, body: unknown) =>
-  fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  send(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const track = (type: string, metadata?: Record<string, string | number | boolean>) => {
   post("/api/events", { type, metadata }).catch(() => undefined);
 };
