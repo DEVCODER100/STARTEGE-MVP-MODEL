@@ -8,75 +8,84 @@
 - Don't break existing features or lock out existing users.
 
 ## Scope
-2026-12-03, `main` @ 1bd277d, branch `security-audit`. No application code changed. NextAuth stays. The uncommitted `firebase-auth` work was **not** audited.
+Re-checked from scratch 2026-12-03, branch `security-audit` @ 816bf84. Not deployed or pushed. NextAuth kept. The uncommitted `firebase-auth` work was **not** audited.
 
-**Evidence:** code reading, `tsc`, `next lint`, `next build`, `npm audit`, git-history and client-bundle secret scans. The app was not run and nothing was attacked, so PASS means static evidence. An earlier 46-item version (also covering cost, reliability and operations) is in commit 47acec8; its findings on those still stand.
+**Evidence at 816bf84:** `tsc --noEmit` exit 0; eslint on app, components, lib, hooks, middleware, auth exit 0 (`next lint` itself fails in this nested worktree: plugin conflict with the parent folder); `next build` exit 0; `scripts/security-fixes-test.ts` all passed (in-memory Postgres); `scripts/security-check.ts` all passed; `scripts/runtime-check.mjs` all passed (local production build, no database); `npm audit --omit=dev`; git history and `.next/static` secret scans: no hits. No logged-in browser test, no real database, no paid API calls.
 
-**Stack:** Next.js 14.2.35 App Router, Neon Postgres (raw SQL), NextAuth v5 beta (Credentials + bcrypt, Google, JWT), OpenRouter/Claude, Ideogram, Vercel Blob, PostHog, Razorpay stubs. Vercel hosting is inferred from `process.env.VERCEL`; confirm.
-
-## Problems, worst first
-| # | Sev | Problem | Evidence | Proposed fix |
-|---|---|---|---|---|
-|P1|**Critical**|Admin takeover: admin is an unverified email match, so whoever registers that address first sees all users' data.|`lib/events.ts:4`, `app/admin/page.tsx:36`, `api/auth/register/route.ts`|Require a Google-provider session or a DB admin flag.|
-|P2|**Critical**|Unlimited paid image generation, no global spend cap.|`lib/usage.ts:8`; no limiter in `image/regenerate`, `post/image`, `image/overlay`|Atomic per-user and global caps.|
-|P3|**Critical**|Vulnerable packages: 3 critical, 22 high, 12 moderate.|`npm audit --omit=dev` on 1bd277d|Update `next-auth`; drop unused Clerk; plan `next` and `sharp` upgrades.|
-|P4|**High**|`GET /api/brand` returns the whole user row, **including `password_hash`**, to the browser.|`app/api/brand/route.ts:16`, `lib/users.ts` (`SELECT *`)|Return only id, email, name.|
-|P5|**High**|No login throttling; register limiter is per instance.|`auth.ts:36-50`, `lib/security.ts`|DB-backed limiter on login and register.|
-|P6|**High**|No email verification and no password reset.|No such routes; `api/auth/register` creates usable accounts|DB tokens plus an email provider.|
-|P7|**High**|Sessions cannot be revoked. A pre-registered squatter stays signed in after the real owner links Google.|`auth.ts:67` (JWT), `auth.ts:97`|Session version, or reject credential sessions once the password is removed.|
-|P8|Medium|Open redirect after login: `?next=/%09/evil.example` passes the check and resolves to `evil.example`.|`components/auth/LoginForm.tsx:46-48`; confirmed with Node `new URL()`, not in a browser|Resolve against our origin and compare origins.|
-|P9|Medium|Signup reveals registered emails (409); login likely differs in timing for unknown emails (not measured).|`api/auth/register/route.ts`, `auth.ts:43`|Neutral reply (needs email); dummy bcrypt compare.|
-|P10|Medium|No CSP.|`next.config.mjs` headers|Report-only CSP first.|
-|P11|Medium|No Origin check on POST routes (relies on SameSite=Lax).|`middleware.ts`|Check Origin.|
-|P12|Medium|Unvalidated URLs fetched server-side; DNS rebinding possible; no download size cap.|`image/overlay` `baseUrl`, `brand/update` `logo_url`, `lib/net-guard.ts`, `lib/storage.ts`|Allow-list, size cap, pin IP.|
-|P13|Medium|Prompt injection: only the latest message is checked, client-sent assistant turns are trusted, internal `brain.md` is in every chat prompt.|`api/chat/route.ts` (`messages`, `inspect`), `lib/brain.ts`|History from DB; public-only knowledge file.|
-|P14|Medium|Uploads: public storage, no expiry; `brand-assets/upload` accepts any format `sharp` decodes (incl. SVG); size checked after buffering; originals keep EXIF.|`lib/storage.ts`, both upload routes|Allow-list formats, check length early, re-encode. Private storage is a product decision.|
-|P15|Medium|Production responses include debug data and provider error reasons.|`api/chat/route.ts:438,609`, `image/studio:184`, `image/generate:54`, `post/image:105`|Strip in production.|
-|P16|Medium|Weak validation on some fields; 6-character minimum password.|`brand/dna` `draft`, `image/overlay`, `auth/register`|Stricter schemas; min 8 for new passwords only.|
-|P17|Low|No startup env validation; `.gitignore` misses plain `.env`.|`.gitignore:29`|Env module; ignore `.env*`.|
-|P18|Low|No row-level security; admin access not logged.|`lib/schema.sql`, `app/admin/page.tsx`|Ownership tests; log admin views.|
+## Problems from the first audit
+| # | Now | Evidence | What is left |
+|---|---|---|---|
+|P1 admin takeover|PASS|`lib/access.ts:8`, `app/admin/page.tsx:40`; fix tests|Admin needs Google sign-in or `ADMIN_USER_IDS`|
+|P2 image spend|PARTIAL|`lib/usage.ts:17-18,102`; every image route uses `withImages`; parallel-request test|Cap covers images, not text AI calls; simultaneous users can overshoot the global cap slightly|
+|P3 packages|**FAIL**|`npm audit`: 1 critical, 11 high (was 3, 22, 12 moderate)|Major upgrades: next 16, sharp 0.35, puppeteer-core 26|
+|P4 hash sent to browser|PASS|`app/api/brand/route.ts:17`, `lib/access.ts:23`; test||
+|P5 login throttling|PARTIAL|`auth.ts:46-47`; signup 429 in runtime check|Counts are per server instance until the migration is run|
+|P6 verification and reset|**FAIL**|No such routes|Needs an email provider|
+|P7 session revocation|PARTIAL|`lib/access.ts:18`, `lib/users.ts:20`; test|No general "sign out everywhere"|
+|P8 open redirect|PASS|`lib/safe-next.ts:2`; test||
+|P9 enumeration|PARTIAL|`auth.ts:65` dummy compare|Signup still says an email is registered (409)|
+|P10 CSP|PARTIAL|`next.config.mjs:30`; header seen at runtime|Report-only, not enforced|
+|P11 Origin check|PASS|`lib/api-guard.ts:17,44`; cross-site POST got 403|Requests without an Origin header are allowed|
+|P12 server-side fetches|PARTIAL|`lib/storage.ts:85,108`, `image/overlay:17`, `brand/update:30`|DNS rebinding|
+|P13 prompt injection|**FAIL**|`api/chat/route.ts:243` checks latest message only; `:630` adds `brain.md`|Server-side history; public-only knowledge file|
+|P14 uploads|PARTIAL|`lib/upload-check.ts:7,19`; fake and oversized file tests|Blob storage is public, no expiry|
+|P15 debug in production|PASS|`api/chat:436,606`, `image/studio:183`, `image/generate:56`, `post/image:102`||
+|P16 validation|PARTIAL|signup min 8 and bad input 400; URL and draft size checks|Not every field reviewed|
+|P17 env|PARTIAL|`.gitignore:29`|No startup env validation|
+|P18 row security, logging|PARTIAL|admin views and denials logged|No row-level security|
 
 ## Checklist
 | Check | Status | Evidence / ref |
 |---|---|---|
-|**Secrets and config**|||
-|No secrets in client, logs, repo, history|PASS (static)|Bundle and history scans: no hits. No log line prints a key or hash. Prompts and user text are logged (`lib/prompt-log.ts`).|
-|Server-only env, validated; `.env` ignored|PARTIAL|P17|
-|HTTPS; debug off; no internal errors|PARTIAL|HSTS in `next.config.mjs`; `lib/http.ts` generic; P15; host redirect NEEDS ME|
-|DB not public; not root|NEEDS ME|Set by `DATABASE_URL` role and Neon IP settings|
-|**Authentication**|||
-|Argon2id/bcrypt, never logged or returned|**FAIL**|bcrypt cost 11 (`register/route.ts:42`) is fine, but P4 returns the hash|
-|Sessions expire; secure cookies; reset ends sessions|**FAIL**|NextAuth default expiry and cookie flags (no override, not observed over HTTPS); no reset, no revocation: P6, P7|
-|Email verification enforced|**FAIL**|P6|
-|Tokens random, hashed, expiring, single-use|NOT APPLICABLE|No such tokens exist (P6)|
-|No email enumeration|**FAIL**|P9; no reset flow|
-|OAuth takeover by email; redirects on-site|PARTIAL|Google requires `email_verified` and drops the password (`auth.ts:78-98`); P7, P8|
-|**Access control**|||
-|Every private page/route checks session|PASS (static)|Non-stub routes call `getOrCreateUser()`; pages via `(dashboard)/layout.tsx`, `admin/page.tsx`. `/onboarding` relies on `middleware.ts` and its APIs. No server actions.|
-|Ownership before read/change/delete|PASS (static)|`user_id` filters and ownership joins; no two-user test|
-|Frontend not trusted for ID, role, price, plan, credits|PASS (static)|ID from session; no client field writes plan or credits|
-|Row-level ownership on tables|PARTIAL|P18|
-|Admin protected; actions logged|**FAIL**|P1, P18|
-|**Input and uploads**|||
-|Server validation and sanitising|PARTIAL|P16|
-|SQL/command/script injection|PASS (static)|Parameterised queries; one `sql.query` with zod-whitelisted columns (`brand/update:75`); no `child_process`, `eval`, `new Function`|
-|XSS incl. AI output|PASS (static)|No `dangerouslySetInnerHTML`/`innerHTML`; React escaping. SVG builders not exhaustively reviewed.|
-|CSRF|PARTIAL|P11|
-|SSRF|PARTIAL|P12|
-|CORS|PASS|No `Access-Control-*` headers set|
-|Security headers|PARTIAL|P10|
-|Webhook signatures|NOT APPLICABLE|`payment/webhook` is a stub; verify before Razorpay goes live|
-|Uploads and private storage|**FAIL**|P14|
-|AI cannot reveal secrets or others' data|PARTIAL|No secrets or other users' data go into prompts; P13|
+|No secrets in client, repo, history, logs|PASS (static)|Scans above|
+|HTTPS, no internal errors|PARTIAL|HSTS header seen; HTTPS redirect not verified|
+|Database not public, not root|NOT VERIFIED|Neon settings|
+|Password hashing, never returned|PASS|bcrypt 11 (`register/route.ts:35`), P4|
+|Cookies secure; sessions revocable|PARTIAL|HttpOnly, Secure, SameSite seen; P7|
+|Email verification, reset, single-use tokens|**FAIL**|P6|
+|Private routes need a session|PASS|401/redirect probes; stub routes return fixed text only|
+|Ownership before read, change, delete|PASS (static)|`user_id` filters in every id route and `lib/brand-assets.ts`; two-user test against the app not done|
+|SQL, script, command injection; XSS|PASS (static)|Parameterised queries; no `innerHTML`, `eval`, `child_process`|
+|CORS|PASS|No `Access-Control-*` headers|
+|Rate limits on API routes|PARTIAL|`lib/api-guard.ts`; shared store needs migration; NextAuth routes other than credentials are not limited by it|
+|CAPTCHA|PARTIAL|Signup only, off until Turnstile keys are set|
+|Webhook signature, replay|PASS (test)|`lib/webhook.ts:9`; fake and repeated events. Payments are still stubs|
+|Duplicate submissions|PARTIAL|409 within 5s (`lib/api-guard.ts:55`); not on uploads or first ad|
+|Security logging|PARTIAL|Hashed identifiers, no passwords; console only. Flagged prompts are stored in `security_logs`|
+
+## Reliability and operations
+| Check | Status | Evidence / gap |
+|---|---|---|
+|Errors with clear message and retry|PARTIAL|`lib/client-fetch.ts`; the user can press the action again. Not exercised screen by screen|
+|Timeouts on external calls|PARTIAL|OpenRouter 40s, Ideogram 45s, Turnstile 8s, scraping and downloads capped. None on Neon or Blob|
+|No credit lost on failure|PASS (test)|Refund on error or fallback; a killed function can still lose one slot. Daily post limit is skipped when `only` is sent to `post/generate`|
+|Loading, empty, 404, error pages|PARTIAL|`app/{loading,error,global-error,not-found}.tsx`; 404 probe. Empty states seen in code for library, assets, admin only|
+|Slow queries, N+1, indexes|PARTIAL|Indexes in `lib/schema.sql`; `/admin` runs per-user subqueries; no query plans taken|
+|Pagination|**FAIL**|Hard limits only: chats 30, messages 200, library 300; no next page|
+|Caching, no cross-user sharing|PARTIAL|API replies `private, no-store` (`next.config.mjs:22`). Repeat AI requests are not cached|
+|Error logging, health, uptime|PARTIAL|`lib/http.ts:19` console only; `/api/health` returns 503 when the database is unreachable; no monitor set up|
+|Backups and restore test|NOT VERIFIED|No non-production database available|
+|Load test|PARTIAL|Local, 50 concurrent, 500 requests: /, /pricing, /login, 401 API: p95 under 200ms, no errors. Database and AI paths untested|
+|Vulnerable packages|**FAIL**|P3|
 
 ## Needs you
-- Sign in with Google as the admin address now, if not done (P1).
-- Neon: confirm the app role is not the owner, restrict IPs, check backups.
-- Vercel: confirm HTTPS redirect and env variables are server-only.
-- OpenRouter and Ideogram: set spending limits (P2).
-- Decide: email provider (P6), private or public image storage (P14).
+1. Create a Neon branch (non-production). Run `scripts/sql/rate-limits.sql` on it, check, then approve it for production.
+2. Put that branch's URL in `.env.test.local` so logged-in, two-user and database load tests can run.
+3. Neon: restore the history to a past time into a new branch and compare row counts (this is the restore test). Check retention, use a non-owner role, restrict IPs.
+4. Set spending limits in OpenRouter and Ideogram, and usage alerts in Vercel and Blob.
+5. Admin access: set `GOOGLE_CLIENT_SECRET` (appears empty locally) or `ADMIN_USER_IDS`.
+6. Optional until public launch: `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Before payments: `RAZORPAY_WEBHOOK_SECRET`.
+7. Add an uptime monitor on `/api/health`. Confirm the HTTPS redirect and server-only variables in Vercel.
+8. Decide: major upgrades, email provider, private or public image storage.
+
+No leaked keys were found, so nothing needs rotating on this evidence.
+
+## Behaviour changes
+Images capped at 20 per user and 200 in total per day; admin needs Google or `ADMIN_USER_IDS`; new passwords need 8 characters; identical AI requests within 5s get 409; no debug data in production; `logo_url` must be in our storage.
 
 ## Inventory
+
+Taken at 1bd277d; line numbers have moved since. Added since: `app/api/health` (GET), tables `rate_limits`, `webhook_events` (not yet created in any real database).
 
 ### Pages
 - app/(auth)/login/page.tsx
