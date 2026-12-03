@@ -4,6 +4,7 @@ import { getOrCreateUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import { reoverlayImage } from "@/lib/imagegen";
 import { errorJson } from "@/lib/http";
+import { isAllowedImageUrl } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export const maxDuration = 30;
 // (text-free) image is reused, only the SVG text is recomposited.
 const Body = z.object({
   messageId: z.string().uuid(),
-  baseUrl: z.string().min(3),
+  baseUrl: z.string().max(2000).refine(isAllowedImageUrl, "bad image"),
   headline: z.string().max(300).default(""),
   cta: z.string().max(60).default(""),
 });

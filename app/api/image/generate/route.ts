@@ -52,7 +52,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       urls: result.urls,
       fallback: result.fallback,
-      reason: result.reason,
+      reason: process.env.NODE_ENV === "production" ? undefined : result.reason,
     });
   } catch (e: unknown) {
     return errorJson(e);

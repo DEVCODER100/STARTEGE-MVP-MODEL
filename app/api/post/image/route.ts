@@ -98,7 +98,7 @@ MOOD: focused, credible, indie-hacker.`;
     return NextResponse.json({
       url,
       fallback: result.fallback,
-      reason: result.reason,
+      reason: process.env.NODE_ENV === "production" ? undefined : result.reason,
       usage,
     });
   } catch (e: unknown) {

@@ -180,7 +180,7 @@ export async function POST(req: Request) {
       copy: result.copy,
       fallback: result.fallback,
       usage,
-      debug: result.debug,
+      debug: process.env.NODE_ENV === "production" ? undefined : result.debug,
     });
   } catch (e: unknown) {
     return errorJson(e);

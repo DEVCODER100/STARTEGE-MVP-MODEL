@@ -433,7 +433,7 @@ export async function POST(req: Request) {
             fallback: result.fallback,
             usage,
             chatId,
-            debug: result.debug,
+            debug: process.env.NODE_ENV === "production" ? undefined : result.debug,
           });
         }
       }
@@ -603,7 +603,7 @@ export async function POST(req: Request) {
         fallback: result.fallback,
         usage,
         chatId,
-        debug: result.debug,
+        debug: process.env.NODE_ENV === "production" ? undefined : result.debug,
       });
     }
 

@@ -7,6 +7,7 @@ const PROTECTED = [
   /^\/dashboard(\/|$)/,
   /^\/task(\/|$)/,
   /^\/brand(\/|$)/,
+  /^\/library(\/|$)/,
   /^\/upgrade(\/|$)/,
   /^\/coach(\/|$)/,
   /^\/onboarding(\/|$)/,
@@ -26,7 +27,11 @@ export default auth(async (req) => {
 
   if (path.startsWith("/api/")) {
     const denied = await guardApi(req as unknown as Request, path, session?.user?.id);
-    if (denied) return NextResponse.json({ error: denied.error }, { status: denied.status });
+    if (denied) {
+      // next-auth's client reads `url`; without it a refused sign-in throws in the browser.
+      const url = new URL("/login?error=RateLimit", nextUrl.origin).toString();
+      return NextResponse.json({ error: denied.error, url }, { status: denied.status });
+    }
   }
 
   if (isProtected(path) && !isAuthed) {

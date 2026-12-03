@@ -4,6 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Turnstile from "./Turnstile";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton, Label } from "@/components/ui/primitives";
@@ -104,6 +105,8 @@ export default function SignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRound, setCaptchaRound] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -119,9 +122,10 @@ export default function SignupForm() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password, name: name.trim() }),
+        body: JSON.stringify({ email: email.trim(), password, name: name.trim(), captchaToken }),
       });
       const data = await res.json();
+      setCaptchaRound((n) => n + 1); // tokens are single-use
       if (!res.ok) {
         setError(data.error || "Could not create your account.");
         return;
@@ -158,6 +162,7 @@ export default function SignupForm() {
             <Field label="Your name" placeholder="Aarohi Mehta" value={name} onChange={setName} autoComplete="name" />
             <Field label="Work email" type="email" placeholder="you@brand.in" value={email} onChange={setEmail} autoComplete="email" />
             <Field label="Password" type="password" placeholder="At least 8 characters" value={password} onChange={setPassword} autoComplete="new-password" />
+            <Turnstile key={captchaRound} onToken={setCaptchaToken} />
             {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
             <DeskButton type="submit" size="lg" className="w-full" disabled={busy}>
               {busy ? "Creating your account…" : "Create your first ad"}

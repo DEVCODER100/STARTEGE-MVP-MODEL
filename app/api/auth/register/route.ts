@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { getDb } from "@/lib/db";
 import { limits } from "@/lib/security";
 import { errorJson } from "@/lib/http";
+import { humanCheck } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ const Body = z.object({
   email: z.string().email().max(200),
   password: z.string().min(8).max(200).refine((p) => p.trim().length > 0, "Password cannot be blank"),
   name: z.string().max(120).optional(),
+  captchaToken: z.string().max(2048).optional(),
 });
 
 export async function POST(req: Request) {
@@ -35,6 +37,9 @@ export async function POST(req: Request) {
         { error: "Invalid input", details: parsed.error.flatten() },
         { status: 400 }
       );
+    }
+    if (!(await humanCheck(parsed.data.captchaToken, ip))) {
+      return NextResponse.json({ error: "Please complete the check and try again." }, { status: 400 });
     }
     const email = parsed.data.email.toLowerCase();
     const name = parsed.data.name?.trim() || null;
