@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { getDb } from "@/lib/db";
-import { limits } from "@/lib/security";
+import { clientIp } from "@/lib/rate-limit";
 import { errorJson } from "@/lib/http";
 import { humanCheck } from "@/lib/turnstile";
 
@@ -18,27 +18,15 @@ const Body = z.object({
 
 export async function POST(req: Request) {
   try {
-    // Rate-limit by IP (best-effort)
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
-    const rl = limits.login(ip);
-    if (!rl.ok) {
-      return NextResponse.json(
-        { error: "Too many attempts. Try again later.", retryAfterMs: rl.retryAfterMs },
-        { status: 429 }
-      );
-    }
-
-    const parsed = Body.safeParse(await req.json());
+    // Rate limiting happens in middleware (lib/api-guard.ts).
+    const parsed = Body.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid input", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
-    if (!(await humanCheck(parsed.data.captchaToken, ip))) {
+    if (!(await humanCheck(parsed.data.captchaToken, clientIp(req)))) {
       return NextResponse.json({ error: "Please complete the check and try again." }, { status: 400 });
     }
     const email = parsed.data.email.toLowerCase();
