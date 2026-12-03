@@ -139,6 +139,7 @@ export default function ChatInput({
           autoFocus={autoFocus}
           rows={1}
           value={text}
+          maxLength={4000}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {

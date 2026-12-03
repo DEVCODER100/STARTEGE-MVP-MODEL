@@ -12,8 +12,8 @@ export const MVP_LIMIT_MESSAGE =
   "You've reached today's free limit — nice work getting through it. Everything resets tomorrow, so come back then and pick up right where you left off. Limits stay small during early access so every creation comes back fast and reliable for you.";
 
 function today(): string {
-  // YYYY-MM-DD in the server's local time. Good enough for MVP.
-  return new Date().toISOString().slice(0, 10);
+  // YYYY-MM-DD in India time, so "resets tomorrow" means midnight IST, not 5:30 am.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 }
 
 export interface UsageSnapshot {
