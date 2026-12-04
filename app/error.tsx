@@ -17,25 +17,14 @@ export default function Error({
   }, [error]);
 
   return (
-    <main id="main" className="flex min-h-screen flex-col items-center justify-center bg-canvas px-6 text-center">
-      <span className="label">Something broke</span>
-      <h1 className="mt-3 font-display text-3xl text-ink">That didn’t go through.</h1>
-      <p className="mt-3 max-w-md text-sm text-muted">
-        A hiccup on our end interrupted this. Try again — your work is saved.
-      </p>
-      <div className="mt-7 flex gap-3">
-        <button
-          onClick={reset}
-          className="inline-flex h-11 items-center rounded bg-strategy px-5 text-sm font-medium text-white hover:bg-strategy-deep"
-        >
+    <main id="main" className="mx-auto flex min-h-screen max-w-xl flex-col items-start justify-center bg-white px-6">
+      <h1 className="text-3xl leading-tight">Something went wrong</h1>
+      <p className="mt-3 text-muted">This page did not load. Try again.</p>
+      <div className="mt-6 flex flex-wrap items-center gap-5">
+        <button onClick={reset} className="inline-flex h-11 items-center rounded bg-accent px-5 font-medium text-ink hover:bg-accent-hover">
           Try again
         </button>
-        <a
-          href="/dashboard"
-          className="inline-flex h-11 items-center rounded border border-rule bg-white px-5 text-sm font-medium text-ink hover:border-ink/30"
-        >
-          Back to the desk
-        </a>
+        <a href="/" className="tap underline underline-offset-4">Go to the home page</a>
       </div>
     </main>
   );

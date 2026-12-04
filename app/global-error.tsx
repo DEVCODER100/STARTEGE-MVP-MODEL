@@ -14,7 +14,7 @@ export default function GlobalError({
   void error;
   return (
     <html lang="en">
-      <body className="flex min-h-screen items-center justify-center p-6 text-center font-sans">
+      <body className="flex min-h-screen items-center justify-center p-6 font-sans">
         <div>
           <h1 className="mb-2 text-2xl">Something went wrong.</h1>
           <p className="mb-5 text-muted">Please reload the page.</p>

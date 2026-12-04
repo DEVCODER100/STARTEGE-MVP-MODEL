@@ -131,38 +131,6 @@
   }
 }
 
-/* Landing hero: a slow, soft orange glow. The only background motion. */
-.hero-glow {
-  position: absolute;
-  z-index: -1;
-  inset: -30% -20% 0 20%;
-  background:
-    radial-gradient(closest-side, rgb(var(--accent) / 0.28), transparent) 70% 40% / 70% 80% no-repeat,
-    radial-gradient(closest-side, rgb(var(--accent) / 0.16), transparent) 30% 70% / 60% 60% no-repeat;
-  animation: glow-drift 18s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes glow-drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8%, 6%, 0) scale(1.12); }
-}
-
-.sample-in {
-  animation: sample-in 700ms ease both;
-}
-
-@keyframes sample-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-glow, .sample-in {
-    animation: none;
-  }
-}
-
 /* Field borders need 3:1 against white. */
 input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea:not([hidden]), select:not([hidden]) {
   border-color: rgb(var(--field-line));

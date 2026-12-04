@@ -15,9 +15,9 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Stratège — Your personal strategy desk",
+  title: "Stratège: turn your business link into ad images",
   description:
-    "Stratège turns everyday business moments into clear marketing decisions and finished creative work.",
+    "Stratège turns your business link into a marketing plan, an ad image and a caption.",
 };
 
 export default function RootLayout({

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stratege.in";
 export const SITE_NAME = "Stratège";
-const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Stratège: your business link in, your next ad out" };
+// TODO before deploying: set the public contact email. Empty shows a visible TODO on the site.
+export const CONTACT_EMAIL: string = "";
+const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Stratège: turn your business link into ad images" };
 
 /** Title, description, canonical and social tags for one public page. */
 export function pageMeta(path: string, title: string, description: string, index = true): Metadata {
