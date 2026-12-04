@@ -41,7 +41,7 @@ export default function LandingPage() {
       <main id="main">
         <section className="mx-auto grid max-w-5xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0">
-            <h1 className="max-w-xl text-3xl leading-tight sm:text-[2.5rem]">
+            <h1 className="max-w-xl text-balance text-3xl leading-tight sm:text-[2.5rem]">
               Turn your business link into ad images
             </h1>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">

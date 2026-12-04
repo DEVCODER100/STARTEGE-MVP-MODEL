@@ -16,6 +16,7 @@ const SAMPLES: Sample[] = [
   { layout: "centre", bg: "#F4D35E", fg: "#1F1A17", pop: "#C8452D", brand: "Chai Adda", line: "Rain outside. Chai inside.", note: "Open till 11" },
   { layout: "price", bg: "#E9F0E4", fg: "#1F3B2C", pop: "#3C7A52", brand: "Leaf & Loaf", line: "Sourdough, baked today", note: "₹180" },
   { layout: "split", bg: "#F6D9D5", fg: "#4A1E2B", pop: "#9C3D54", brand: "Studio Mira", line: "Bridal trials now booking", note: "Weekends" },
+  { layout: "stack", bg: "#17202A", fg: "#F2F4F5", pop: "#4FC3B0", brand: "Pedal Works", line: "Your cycle, serviced in a day", note: "Pick-up included" },
 ];
 
 function Art({ s }: { s: Sample }) {
@@ -71,19 +72,13 @@ export function HeroSample() {
   );
 }
 
-// Alternating rows: artwork left, then right.
+// Compact grid: 2 across on phones and tablets, 4 on desktop. The first sample is the hero's.
 export function SampleAds() {
   return (
-    <ul className="space-y-8">
-      {SAMPLES.slice(1).map((s, i) => (
-        <li key={s.brand} className={`flex items-center gap-5 sm:gap-8 ${i % 2 ? "flex-row-reverse justify-end" : ""}`}>
-          <div className="w-40 shrink-0 sm:w-56">
-            <Art s={s} />
-          </div>
-          <div className="w-40 sm:w-56">
-            <h3 className="text-lg">{s.brand}</h3>
-            <p className="mt-1 text-sm text-muted">Sample layout for a made-up business.</p>
-          </div>
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {SAMPLES.slice(1).map((s) => (
+        <li key={s.brand}>
+          <Art s={s} />
         </li>
       ))}
     </ul>
