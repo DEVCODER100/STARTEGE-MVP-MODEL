@@ -2,6 +2,7 @@ import { createCanvas, loadImage, GlobalFonts } from "@napi-rs/canvas";
 import path from "path";
 import { ARCHETYPE_CONFIGS, LOGO_WIDTH_MIN, LOGO_WIDTH_MAX, type ArchetypeConfig, type Corner } from "./layout-archetypes";
 import { stripChecks } from "./resolved-brief";
+import { planLayout, PlacementError, type FracBox, type TextItem } from "./placement";
 
 // Deterministic display-typography rendering. Ideogram makes only the text-free
 // background; here Sharp/canvas draws the headline + subhead + checklist + CTA +
@@ -56,7 +57,8 @@ export interface SplitTextOptions {
   textSide: "left" | "right";
   headline: string;
   subhead: string;
-  cta?: string;
+  cta?: string | null; // empty = no button
+  productBox?: FracBox; // set → text goes only above/below the product
   palette: SplitTextPalette;
   logo?: Buffer; // brand logo — drawn small in the archetype's slot, never by Ideogram
   logoCorner?: Corner; // override the archetype slot (e.g. a "move logo top-left" edit)
@@ -280,6 +282,10 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
   ctx.drawImage(img, 0, 0, W, H);
 
   const cfg = opts.archetype ?? ARCHETYPE_CONFIGS.HERO_LEFT;
+  if (opts.productBox) {
+    await drawAroundProduct(ctx, W, H, cfg, opts, opts.productBox);
+    return canvas.toBuffer("image/jpeg", 92);
+  }
   const safeX = Math.round(W * 0.05);
   const safeY = Math.round(H * 0.05);
   const textColor = opts.palette.text || (isLight(opts.palette.bg) ? "#171713" : "#FFFFFF");
@@ -503,4 +509,111 @@ export async function drawSplitAdText(image: Buffer, opts: SplitTextOptions): Pr
 
   opts.onLayout?.(layers);
   return canvas.toBuffer("image/jpeg", 92);
+}
+
+// Product-aware layout: same faces and colours, but every element (text, button, logo)
+// sits in the free space above or below the product. Throws PlacementError if it cannot.
+async function drawAroundProduct(
+  ctx: Ctx,
+  W: number,
+  H: number,
+  cfg: ArchetypeConfig,
+  opts: SplitTextOptions,
+  productBox: FracBox
+): Promise<void> {
+  const ref = Math.min(W, H);
+  const min = Math.round(ref * 0.024);
+  const product = { x: productBox.x * W, y: productBox.y * H, w: productBox.w * W, h: productBox.h * H };
+  const align = cfg.block.hAlign === "left" ? "left" : "center";
+  const safeX = Math.round(W * 0.05);
+
+  const weights: Record<string, number> = { headline: cfg.headline.weight, price: 700, cta: 600 };
+  const font = (id: string, px: number) => {
+    const weight = weights[id] ?? 400;
+    return `${weight} ${px}px ${id === "headline" ? familyFor(weight) : SERIF}`;
+  };
+  const items: TextItem[] = [];
+  const add = (id: string, text: string | null | undefined, frac: number, maxLines: number, lineHeight: number, extra?: Partial<TextItem>) => {
+    const value = (text ?? "").trim();
+    if (value) items.push({ id, text: value, size: Math.round(ref * frac), min, maxLines, lineHeight, ...extra });
+  };
+  add("headline", applyCase(opts.headline, cfg.headline.case), 0.085 * (opts.headlineScale ?? 1), cfg.headline.maxLines, cfg.headline.lineHeight, { min: Math.round(ref * 0.042) });
+  add("subhead", opts.subhead, 0.032, 2, 1.3);
+  (opts.benefits ?? []).map(stripChecks).filter(Boolean).slice(0, 3).forEach((b, i) => add(`benefit${i}`, `• ${b}`, 0.028, 1, 1.3));
+  add("price", [opts.price, opts.discount].filter(Boolean).join("  "), 0.04, 1, 1.3);
+  add("cta", opts.cta, 0.028, 1, 2.4, { padX: 1.2 });
+
+  const plan = planLayout({ w: W, h: H }, product, items, (id, text, size) => {
+    ctx.font = font(id, size);
+    return ctx.measureText(text).width;
+  });
+  if (!plan) throw new PlacementError();
+
+  const layers: Layers = {};
+  const box = (x: number, y: number, w: number, h: number): Box => ({ x: (x / W) * 100, y: (y / H) * 100, w: (w / W) * 100, h: (h / H) * 100 });
+  const ink = (y: number, h: number) => {
+    const bg = zoneLuminance(ctx, safeX, y, W - safeX * 2, h, W, H) ?? 0;
+    return contrastRatio(1, bg) >= contrastRatio(0.009, bg) ? "#FFFFFF" : "#171713";
+  };
+
+  ctx.textBaseline = "middle";
+  for (const el of plan) {
+    const x = align === "center" ? (W - el.w) / 2 : safeX;
+    ctx.font = font(el.id, el.size);
+    ctx.textAlign = "left";
+    if (el.id === "cta") {
+      roundRect(ctx, x, el.y, el.w, el.h, el.h / 2);
+      ctx.fillStyle = opts.palette.accent;
+      ctx.fill();
+      ctx.fillStyle = isLight(opts.palette.accent) ? "#171713" : "#FFFFFF";
+      ctx.fillText(el.lines[0], x + el.size * 1.2, el.y + el.h / 2 + 1);
+      layers.button = box(x, el.y, el.w, el.h);
+      continue;
+    }
+    ctx.fillStyle = ink(el.y, el.h);
+    const lineH = el.h / el.lines.length;
+    el.lines.forEach((line, i) => {
+      const lx = align === "center" ? (W - ctx.measureText(line).width) / 2 : safeX;
+      ctx.fillText(line, lx, el.y + lineH * (i + 0.5));
+    });
+    const key = el.id === "headline" ? "headline" : "subhead";
+    const prev = layers[key];
+    const next = box(x, el.y, el.w, el.h);
+    layers[key] = prev
+      ? { x: Math.min(prev.x, next.x), y: prev.y, w: Math.max(prev.w, next.w), h: next.y + next.h - prev.y }
+      : next;
+  }
+
+  // Logo: only into a corner that touches neither the product nor the text.
+  if (opts.logo) {
+    try {
+      const logo = await loadImage(opts.logo);
+      const w = Math.round(W * Math.min(LOGO_WIDTH_MAX, Math.max(LOGO_WIDTH_MIN, cfg.logoSlot.widthFrac)));
+      const h = Math.round((logo.height / logo.width) * w);
+      const m = Math.round(W * 0.05);
+      const spots: Record<Corner, [number, number]> = {
+        br: [W - m - w, H - m - h],
+        bl: [m, H - m - h],
+        tr: [W - m - w, m],
+        tl: [m, m],
+        bc: [(W - w) / 2, H - m - h],
+      };
+      const taken = [
+        product,
+        ...plan.map((p) => ({ x: align === "center" ? (W - p.w) / 2 : safeX, y: p.y, w: p.w, h: p.h })),
+      ];
+      const wanted = opts.logoCorner ?? cfg.logoSlot.corner;
+      const free = [wanted, "br", "bl", "tr", "tl", "bc"]
+        .map((c) => spots[c as Corner])
+        .find(([x, y]) => taken.every((t) => x + w <= t.x || x >= t.x + t.w || y + h <= t.y || y >= t.y + t.h));
+      if (free) {
+        const [x, y] = free;
+        ctx.drawImage(logo, x, y, w, h);
+        layers.logo = box(x, y, w, h);
+      }
+    } catch {
+      /* logo drawing is best-effort */
+    }
+  }
+  opts.onLayout?.(layers);
 }

@@ -47,7 +47,7 @@ export interface ResolvedBrief {
     headline: string;
     subhead?: string;
     benefits?: string[]; // max 3; ✓ characters stripped
-    cta: string;
+    cta: string | null;
     price?: string;
     discount?: string;
   };

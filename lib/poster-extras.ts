@@ -23,7 +23,7 @@ export interface PosterExtras {
   discount?: string; // "-38%" / "SAVE 38%"
   urgency?: string; // "Ends Sunday"
   bullets?: string[]; // ≤3
-  cta?: string; // "Shop Now"
+  cta?: string | null; // "Shop Now"; empty = no button
   finePrint?: string; // "T&Cs apply. While stocks last."
 }
 
@@ -206,7 +206,7 @@ export function applyTextBudget(input: PosterExtras): { extras: PosterExtras; wa
     discount: exact(input.discount),
     urgency: exact(input.urgency),
     bullets: bullets.slice(0, 3),
-    cta: clip(input.cta, 24, "cta"),
+    cta: clip(input.cta ?? undefined, 24, "cta"),
     finePrint: clip(input.finePrint, 90, "finePrint"),
   };
   if (input.oldPrice && !price) warnings.push("oldPrice ignored (no price)");

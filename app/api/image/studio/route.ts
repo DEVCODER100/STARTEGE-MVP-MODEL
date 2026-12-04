@@ -21,7 +21,7 @@ import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 // Image Studio generation. Preferred input: the interpreted ResolvedBrief
 // (`brief` + `images` with roles). Legacy fields (photoUrl/screenshotUrl/…)
@@ -62,7 +62,7 @@ const Body = z.object({
         .object({
           headline: z.string().max(120).optional(),
           subhead: z.string().max(200).optional(),
-          cta: z.string().max(40).optional(),
+          cta: z.string().max(40).nullable().optional(),
           bullets: z.array(z.string().max(40)).max(3).optional(),
           price: z.string().max(40).optional(),
           discount: z.string().max(40).optional(),

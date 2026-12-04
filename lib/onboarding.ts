@@ -85,5 +85,5 @@ export async function readFromUrl(url: string): Promise<ReadResult | null> {
 
 export function captionFor(headline: string, subhead: string, offer: Offer, cta: string): string {
   const offerLine = [offer.price, offer.discount, offer.date].filter(Boolean).join(" · ");
-  return [headline, subhead, offerLine, `${cta}.`].filter(Boolean).join("\n");
+  return [headline, subhead, offerLine, cta && `${cta}.`].filter(Boolean).join("\n");
 }

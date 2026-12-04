@@ -48,7 +48,7 @@ export async function POST(req: Request) {
         ...state.copy,
         headline: headline ?? state.copy.headline,
         subhead: subhead ?? state.copy.subhead,
-        cta: cta ?? state.copy.cta,
+        cta: cta === undefined ? state.copy.cta : cta || null,
       },
       price: price === undefined ? state.price : price || undefined,
     };

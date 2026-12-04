@@ -24,6 +24,16 @@ import { resolveArchetypeConfig, pickArchetype, isCopyHeavy, type Corner } from 
 import { logPromptConsole, logPromptFile } from "./prompt-log";
 import type { AdBrief, AdCopy, AdLever, AdMode, ColorCombo } from "./ad-brief";
 import { isMood, type Archetype, type Mood } from "./resolved-brief";
+import {
+  detectProductBox,
+  isCutOff,
+  placeInLowerArea,
+  fitWithoutCrop,
+  PlacementError,
+  PLACEMENT_RETRIES,
+  withPlacementRetries,
+  type FracBox,
+} from "./placement";
 
 // Ad generation pipeline. Ideogram renders ONLY a text-free background (a hero
 // scene / the product / a flat brand field); ALL ad text is drawn afterward by
@@ -82,6 +92,9 @@ export interface AdRenderState {
   layers?: Layers; // where the text layers landed on the final image
   productPhotoUrl?: string; // uploaded hero (already baked into backgroundUrl)
   productName?: string; // named hero (for a background regen)
+  productBox?: FracBox; // where the product is on backgroundUrl; text stays clear of it
+  sourceUrl?: string; // the first background, so a resize never compounds earlier ones
+  sourceBox?: FracBox;
   // Set transiently when a background edit is proposed but awaiting confirmation.
   pendingEdit?: { changes: string[]; next: Partial<AdRenderState> } | null;
 }
@@ -211,15 +224,15 @@ export async function generateFromDescription(
   const product = String(brand.product ?? "the product").slice(0, 120);
   // Copy: the interpreted brief wins; otherwise auto-write.
   let copy: AdCopy;
-  if (brief?.copy?.headline && brief.copy.cta) {
+  if (brief?.copy?.headline) {
     copy = {
       headline: brief.copy.headline,
       subhead: brief.copy.subhead ?? "",
-      cta: brief.copy.cta,
+      cta: brief.copy.cta ?? null,
       bullets: brief.copy.bullets,
     };
   } else {
-    const written = await writeAdCopy({ product, description: opts.description, brand });
+    const written = await writeAdCopy({ product, description: opts.description, brand, request: opts.description });
     copy = {
       headline: merged.headline_text || written.headline,
       subhead: written.subhead,
@@ -588,7 +601,7 @@ async function generateStyledPosterAd(
 
   return {
     url,
-    copy: { headline: ad.headline, subhead: ad.subhead, cta: ad.extras.cta ?? "" },
+    copy: { headline: ad.headline, subhead: ad.subhead, cta: ad.extras.cta ?? null },
     mode: "text",
     color: "brand",
     lever: pickLever(seed),
@@ -642,7 +655,7 @@ export async function generateScreenshotAd(
 
   // 4) Copy (Stratège voice / SaaS voice, with the 2-3 word split cap).
   const product = String(brand.product ?? "your product").slice(0, 120);
-  const copy = await writeAdCopy({ product, description: visionDesc, brand, screenshot: true });
+  const copy = await writeAdCopy({ product, description: visionDesc, brand, screenshot: true, request: opts.description });
 
   // 5) DETERMINISTIC SPLIT LAYOUT. Ideogram makes ONLY a text-free background;
   //    the framed screenshot and the text are composited by us afterward, so
@@ -664,27 +677,8 @@ export async function generateScreenshotAd(
     .jpeg({ quality: 95 })
     .toBuffer();
 
-  // The mockup must stay within its own half (never cross the centre line),
-  // so the text half stays clean for the Sharp-rendered copy.
-  const isPortrait = framed.height > framed.width;
-  const half = AD_SIZE / 2;
-  const boxW = (isPortrait ? 0.36 : 0.42) * AD_SIZE;
-  const boxH = (isPortrait ? 0.74 : 0.6) * AD_SIZE;
-  const scale = Math.min(boxW / framed.width, boxH / framed.height);
-  const drawW = Math.round(framed.width * scale);
-  const drawH = Math.round(framed.height * scale);
-  const resizedFramed = await sharp(framed.buffer).resize(drawW, drawH).toBuffer();
-  // Centre the mockup within its half.
-  const left =
-    mockupSide === "left"
-      ? Math.round((half - drawW) / 2)
-      : Math.round(half + (half - drawW) / 2);
-  const top = Math.round((AD_SIZE - drawH) / 2);
-  const composited = await sharp(bg)
-    .composite([{ input: resizedFramed, left, top }])
-    .jpeg({ quality: 95 })
-    .toBuffer();
-
+  // The framed screenshot sits in the lower 60%; the copy goes in the free space.
+  const { image: composited, box: productBox } = await placeInLowerArea(bg, framed.buffer, AD_SIZE, AD_SIZE);
   // Persist the pre-text background (flat field + framed screenshot) so a
   // text-only edit can re-render over these exact pixels (Part C).
   const backgroundUrl = await storeImage(composited, "jpg");
@@ -692,6 +686,7 @@ export async function generateScreenshotAd(
   // 6b) Draw headline + subhead + CTA on the text side, inside a 5% safe zone,
   //     in the brand serif — guaranteed placement.
   const finalBuf = await drawSplitAdText(composited, {
+    productBox,
     textSide,
     headline: copy.headline,
     subhead: copy.subhead,
@@ -714,6 +709,9 @@ export async function generateScreenshotAd(
     // A screenshot ad's background is a composed device frame, not an Ideogram
     // field — only text-side edits are meaningful (no mood/product regen).
     productPhotoUrl: opts.screenshotUrl,
+    productBox,
+    sourceUrl: backgroundUrl,
+    sourceBox: productBox,
   };
   return {
     url,
@@ -787,54 +785,9 @@ async function renderFullCanvasAd(opts: {
     render,
     forRemix,
     mood,
+    aspectRatio: opts.aspectRatio,
   });
   logPromptConsole(prompt);
-
-  let result;
-  if (forRemix) {
-    const buf = await loadImageBuffer(photoUrl!);
-    result = await remixImage({
-      prompt,
-      imageBuffer: buf,
-      imageWeight: REMIX_IMAGE_WEIGHT,
-      aspectRatio: ideoAspect,
-    });
-  } else {
-    result = await generateImages({ prompt, count: 1, aspectRatio: ideoAspect });
-  }
-
-  let bg = await sharp(await loadImageBuffer(result.urls[0]))
-    .resize(W, H, { fit: "cover" })
-    .toBuffer();
-
-  // Composite an uploaded product photo as the hero (floating treatment:
-  // rounded corners + soft shadow), centred in the hero half.
-  if (productPhotoUrl) {
-    try {
-      const photoBuf = await loadImageBuffer(productPhotoUrl);
-      const framed = await compositeScreenshotInFrame(photoBuf, "floating");
-      const half = W / 2;
-      const isPortrait = framed.height > framed.width;
-      const boxW = (isPortrait ? 0.38 : 0.44) * W;
-      const boxH = (isPortrait ? 0.76 : 0.62) * H;
-      const scale = Math.min(boxW / framed.width, boxH / framed.height);
-      const drawW = Math.round(framed.width * scale);
-      const drawH = Math.round(framed.height * scale);
-      const resized = await sharp(framed.buffer).resize(drawW, drawH).toBuffer();
-      const left =
-        textSide === "left"
-          ? Math.round(half + (half - drawW) / 2)
-          : Math.round((half - drawW) / 2);
-      const top = Math.round((H - drawH) / 2);
-      bg = await sharp(bg).composite([{ input: resized, left, top }]).jpeg({ quality: 95 }).toBuffer();
-    } catch {
-      /* photo compositing is best-effort — the ad still works without it */
-    }
-  }
-
-  // Persist the pre-text background so a text-only edit can re-render Sharp over
-  // these exact pixels later with NO Ideogram call and NO credit (Part C).
-  const backgroundUrl = await storeImage(bg, "jpg");
 
   // Logo: loaded here (fs/network), drawn by the text overlay — never Ideogram.
   let logoBuf: Buffer | undefined;
@@ -846,20 +799,54 @@ async function renderFullCanvasAd(opts: {
     }
   }
 
+  // Does the model have to draw something the text must avoid?
+  const drawsSubject = !productPhotoUrl && (forRemix || brandLocked || !!product?.trim());
+  const remixSource = forRemix ? await loadImageBuffer(photoUrl!) : undefined;
+
   let layers: Layers | undefined;
-  const final = await drawSplitAdText(bg, {
-    onLayout: (l) => (layers = l),
-    textSide,
-    headline: copy.headline,
-    subhead: copy.subhead,
-    cta: copy.cta,
-    palette,
-    logo: logoBuf,
-    archetype: archCfg,
-    benefits: copy.bullets,
-    price: opts.price,
-    discount: opts.discount,
-  });
+  const drawText = (image: Buffer, productBox?: FracBox) =>
+    drawSplitAdText(image, {
+      onLayout: (l) => (layers = l),
+      productBox,
+      textSide,
+      headline: copy.headline,
+      subhead: copy.subhead,
+      cta: copy.cta,
+      palette,
+      logo: logoBuf,
+      archetype: archCfg,
+      benefits: copy.bullets,
+      price: opts.price,
+      discount: opts.discount,
+    });
+
+  // Generate, check the product is whole and leaves room for the text; retry at most twice.
+  const attempt = async () => {
+    const result = remixSource
+      ? await remixImage({ prompt, imageBuffer: remixSource, imageWeight: REMIX_IMAGE_WEIGHT, aspectRatio: ideoAspect })
+      : await generateImages({ prompt, count: 1, aspectRatio: ideoAspect });
+    let bg = await sharp(await loadImageBuffer(result.urls[0]))
+      .resize(W, H, { fit: "cover" })
+      .toBuffer();
+    let productBox: FracBox | undefined;
+    if (productPhotoUrl) {
+      // An uploaded product photo is composited by us, so its box is exact.
+      const framed = await compositeScreenshotInFrame(await loadImageBuffer(productPhotoUrl), "floating");
+      ({ image: bg, box: productBox } = await placeInLowerArea(bg, framed.buffer, W, H));
+    } else if (drawsSubject && !result.fallback) {
+      // (placeholder pictures have no product to check)
+      const found = await detectProductBox(bg);
+      if (!found || isCutOff(found)) throw new PlacementError();
+      productBox = found;
+    }
+    return { result, bg, productBox, final: await drawText(bg, productBox) };
+  };
+
+  const { result, bg, productBox, final } = await withPlacementRetries(attempt, drawsSubject ? PLACEMENT_RETRIES : 0);
+
+  // Persist the pre-text background so a text-only edit can re-render Sharp over
+  // these exact pixels later with NO Ideogram call and NO credit (Part C).
+  const backgroundUrl = await storeImage(bg, "jpg");
   const url = await storeImage(final, "jpg");
   await logPromptFile(prompt, url);
 
@@ -882,6 +869,9 @@ async function renderFullCanvasAd(opts: {
     productPhotoUrl,
     productName: product,
     layers,
+    productBox,
+    sourceUrl: backgroundUrl,
+    sourceBox: productBox,
   };
   return { url, fallback: result.fallback, prompt, archetype: chosenArchetype, state };
 }
@@ -906,6 +896,7 @@ export async function rerenderOverBackground(
   let layers: Layers | undefined;
   const final = await drawSplitAdText(bg, {
     onLayout: (l) => (layers = l),
+    productBox: state.productBox,
     headlineScale: state.headlineScale,
     textSide: state.textSide,
     headline: state.copy.headline,
@@ -926,6 +917,27 @@ export async function rerenderOverBackground(
 // Resize: crop the stored picture to the new shape and redraw the text. No image call, no credit.
 export async function resizeAd(state: AdRenderState, aspectRatio: string) {
   const { w, h } = canvasFor(aspectRatio);
+  if (state.productBox) {
+    // Never crop a product: fit the original whole, shrinking it if the text needs more room.
+    const sourceUrl = state.sourceUrl ?? state.backgroundUrl;
+    const sourceBox = state.sourceBox ?? state.productBox;
+    const source = await loadImageBuffer(sourceUrl);
+    for (const shrink of [1, 0.85, 0.7]) {
+      const fitted = await fitWithoutCrop(source, sourceBox, w, h, shrink);
+      try {
+        return await rerenderOverBackground({
+          ...state,
+          aspectRatio,
+          sourceUrl,
+          sourceBox,
+          productBox: fitted.box,
+          backgroundUrl: await storeImage(fitted.image, "jpg"),
+        });
+      } catch (e) {
+        if (!(e instanceof PlacementError) || shrink === 0.7) throw e;
+      }
+    }
+  }
   const bg = await sharp(await loadImageBuffer(state.backgroundUrl))
     .resize(w, h, { fit: "cover", position: sharp.strategy.attention })
     .jpeg({ quality: 95 })

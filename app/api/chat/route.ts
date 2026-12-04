@@ -12,7 +12,6 @@ import {
   isAdMode,
   isColorCombo,
   nextAdQuestion,
-  ACTION_OPTIONS,
   AD_MODE_LABELS,
   AD_MODE_IDS,
   COLOR_COMBO_LABELS,
@@ -46,7 +45,7 @@ import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60; // image pipeline can take ~10-25s
+export const maxDuration = 120; // a rejected picture is regenerated up to twice
 
 const Body = z.object({
   mode: z.enum(["coach", "strategy", "create"]).optional(), // older clients; otherwise inferred
@@ -62,7 +61,7 @@ const Body = z.object({
     .max(40),
   briefAnswer: z
     .object({
-      field: z.enum(["mode", "action", "color"]),
+      field: z.enum(["mode", "color"]),
       value: z.string().min(1).max(400),
     })
     .nullable()
@@ -79,13 +78,6 @@ interface AdActions {
 }
 
 function buildAdActions(field: AdField): AdActions {
-  if (field === "action") {
-    return {
-      field,
-      intro: "What should people do after seeing it?",
-      options: ACTION_OPTIONS.map((a) => ({ label: a, value: a })),
-    };
-  }
   if (field === "mode") {
     return {
       field,
@@ -561,8 +553,6 @@ async function handle(req: Request, step: (label: string) => void): Promise<Resp
       if (briefAnswer) {
         if (briefAnswer.field === "mode" && isAdMode(briefAnswer.value)) {
           brief = { ...brief, mode: briefAnswer.value };
-        } else if (briefAnswer.field === "action" && ACTION_OPTIONS.includes(briefAnswer.value)) {
-          brief = { ...brief, action: briefAnswer.value };
         } else if (briefAnswer.field === "color" && isColorCombo(briefAnswer.value)) {
           brief = { ...brief, color: briefAnswer.value };
         }
@@ -574,7 +564,7 @@ async function handle(req: Request, step: (label: string) => void): Promise<Resp
       // 3) What's still missing?
       // The Studio does not ask for colours the brand profile already has.
       if (studio && !brief.color && String(brand.brand_colors ?? "").trim()) brief = { ...brief, color: "brand" };
-      const need = nextAdQuestion(brief, { askAction: studio });
+      const need = nextAdQuestion(brief);
       if (need !== null) {
         const actions = buildAdActions(need);
         const reply = actions.intro;
@@ -635,10 +625,10 @@ async function handle(req: Request, step: (label: string) => void): Promise<Resp
           product: productName,
           description: brief.productDescription,
           brand,
+          request: brief.request,
         });
         brief.copy = { headline: copy.headline, subhead: copy.subhead, cta: copy.cta };
       }
-      if (brief.action) brief.copy = { ...brief.copy, cta: brief.action };
 
       step("Creating the picture and adding your text");
       const result = await withImages(user.id, 1, () => generateAd(brand, brief, `${chatId}:${Date.now()}`));

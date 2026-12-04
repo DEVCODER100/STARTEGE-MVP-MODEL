@@ -10,7 +10,7 @@ import { errorJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 // Regenerate an Ad Studio image with edited copy and/or color. Unlike the old
 // /api/image/overlay (which only recomposited text), this calls Ideogram again,
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     const patchedCopy: AdCopy = {
       headline: (headline ?? meta.copy.headline).trim() || meta.copy.headline,
       subhead: (subhead ?? meta.copy.subhead).trim(),
-      cta: (cta ?? meta.copy.cta).trim(),
+      cta: (cta ?? meta.copy.cta ?? "").trim() || null,
     };
     const newColor = color && isColorCombo(color) ? color : undefined;
 

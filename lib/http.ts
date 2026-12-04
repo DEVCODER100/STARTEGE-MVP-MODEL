@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { LimitError } from "./limit-error";
+import { PlacementError } from "./placement";
 
 // Central error responder for API routes. Logs the real error server-side and
 // returns a generic message to the client so DB/driver internals never leak.
@@ -10,6 +11,9 @@ export function errorJson(
 ): NextResponse {
   if (e instanceof LimitError) {
     return NextResponse.json({ error: e.message, mvpLimit: true }, { status: 429 });
+  }
+  if (e instanceof PlacementError) {
+    return NextResponse.json({ error: e.message }, { status: 422 });
   }
   const isUnauth = e instanceof Error && e.message === "Unauthenticated";
   const status = isUnauth ? 401 : opts.status ?? 500;

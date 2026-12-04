@@ -20,8 +20,8 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "₹1,499",
-    cadence: "per month",
+    price: "To be decided",
+    cadence: "",
     blurb: "For founders posting and selling every week.",
     cta: "Choose Pro",
     href: "/signup",

@@ -140,7 +140,7 @@ export const STYLE_IDS: StyleId[] = [
 export interface AdCopy {
   headline: string;
   subhead: string;
-  cta: string;
+  cta: string | null; // null = no button
   bullets?: string[]; // optional 3 short feature points for rich poster ads
 }
 
@@ -153,7 +153,7 @@ export interface AdLever {
 
 // The fields we still need to ask the user. Copy is never asked — it's
 // auto-written and editable afterward via natural language.
-export type AdField = "mode" | "action" | "color";
+export type AdField = "mode" | "color";
 
 export interface AdBrief {
   v: 2;
@@ -165,7 +165,6 @@ export interface AdBrief {
   mode?: AdMode; // only relevant when productSource === "upload"
   frame?: string; // device frame, only when productSource === "screenshot"
   color?: ColorCombo;
-  action?: string; // button text: what people should do after seeing the ad
   copy?: AdCopy;
   lever?: AdLever;
 }
@@ -214,12 +213,8 @@ export function isAdBrief(b: unknown): b is AdBrief {
 }
 
 // State machine: ask mode (only for uploads), then color. Copy is automatic.
-export const ACTION_OPTIONS = ["Order now", "Shop now", "Visit us", "Message us", "Book now"];
-const ACTION_RX = /\b(order|buy|shop|visit|book|message|whatsapp|call|sign ?up|register|subscribe|download|join)\b/i;
-
-export function nextAdQuestion(brief: AdBrief, opts: { askAction?: boolean } = {}): AdField | null {
+export function nextAdQuestion(brief: AdBrief): AdField | null {
   if (brief.productSource === "upload" && !brief.mode) return "mode";
-  if (opts.askAction && !brief.action && !ACTION_RX.test(brief.request)) return "action";
   if (!brief.color) return "color";
   return null;
 }

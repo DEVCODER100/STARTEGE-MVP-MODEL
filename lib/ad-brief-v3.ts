@@ -32,7 +32,9 @@ const GOAL: Record<Goal, { direction: string; cta: Record<"default" | "food" | "
   followers: { direction: "It should feel candid and share-worthy, like a moment worth stopping for in a feed.", cta: { default: "Follow us", food: "Follow us", education: "Follow us", software: "Follow us" } },
 };
 
-export function ctaFor(goal: Goal, kind: BusinessKind): string {
+// A button only when the chosen goal asks people to do something (buy, or get in touch).
+export function ctaFor(goal: Goal, kind: BusinessKind): string | null {
+  if (goal === "launch" || goal === "followers") return null;
   const k = kind === "food" || kind === "education" || kind === "software" ? kind : "default";
   return GOAL[goal].cta[k];
 }

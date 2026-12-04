@@ -45,7 +45,7 @@ export default function PricingPage() {
                 <tr className="bg-canvas text-left">
                   <th className="px-2.5 py-3 sm:px-4 font-medium text-muted">Feature</th>
                   <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Beta</th>
-                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Pro (planned, ₹1,499 / month)</th>
+                  <th className="px-2.5 py-3 sm:px-4 font-medium text-ink">Pro (planned)</th>
                 </tr>
               </thead>
               <tbody>

@@ -9,6 +9,7 @@ import {
   renderOnly,
   fnv1a,
 } from "./prompt-constants";
+import { framingRule } from "./placement";
 
 // Prompt building for the image engine. Ideogram renders ONLY text-free
 // backgrounds; ALL ad text is drawn deterministically by Sharp
@@ -96,9 +97,9 @@ export function buildBackgroundPrompt(opts: {
   render?: string;
   forRemix?: boolean;
   mood?: string | null;
+  aspectRatio?: string;
 }): string {
   const { bg, accent, textSide, seed, brandLocked, product, render, forRemix, mood } = opts;
-  const heroSide = textSide === "left" ? "right" : "left";
   const hasProduct = !!(product && product.trim());
   // Cinematic abstract vocabulary: richness is always allowed — the ban is on
   // OBJECTS, never on light, gradient, texture, or depth.
@@ -107,12 +108,15 @@ export function buildBackgroundPrompt(opts: {
   // Only render a product when one was EXPLICITLY provided (image / named).
   // Otherwise → an abstract on-brand composition, never an invented product.
   let sceneLine: string;
+  // A pictured subject is framed low so the text has clean space above it.
+  const framed = forRemix || brandLocked || hasProduct;
+  const at = "The subject:";
   if (forRemix) {
-    sceneLine = `On the ${heroSide} side: keep the provided product object exactly as it is, with generous negative space. Behind it, ${atmosphere} in ${bg} and ${accent}.`;
+    sceneLine = `${at} keep the provided product object exactly as it is, with generous negative space. Behind it, ${atmosphere} in ${bg} and ${accent}.`;
   } else if (brandLocked) {
-    sceneLine = `On the ${heroSide} side: ${pickHeroTreatment(fnv1a(seed) >> 5)}.`;
+    sceneLine = `${at} ${pickHeroTreatment(fnv1a(seed) >> 5)}.`;
   } else if (hasProduct) {
-    sceneLine = `On the ${heroSide} side: ${product!.trim()} shown large and photorealistic${
+    sceneLine = `${at} ${product!.trim()} shown large and photorealistic${
       render ? `, ${render}` : ""
     }. ${renderOnly(product!.trim())} Behind it, ${atmosphere} in ${bg} and ${accent}.`;
   } else {
@@ -124,7 +128,7 @@ export function buildBackgroundPrompt(opts: {
     : "Bold, premium, high-contrast, cinematic.";
 
   return `A cinematic brand background for a social-media advertisement — NO text of any kind.
-${bg} background with ${accent} accents. ${sceneLine} Keep the ${textSide} side calmer, with generous negative space for text to be added later.
+${bg} background with ${accent} accents. ${sceneLine} ${framed ? framingRule(opts.aspectRatio) : `Keep the ${textSide} side calmer, with generous negative space for text to be added later.`}
 Render NO text, NO letters, NO words, NO numbers, NO headline, NO captions, NO labels, NO logos, NO UI, and ${NO_FAKE_UI}.
 ${brandLine} Crisp, high quality. Absolutely no text anywhere in the image.`;
 }

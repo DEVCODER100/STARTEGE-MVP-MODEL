@@ -197,10 +197,10 @@ export default function FirstAdFlow() {
   const applyEdit = () =>
     run("Updating the text…", async () => {
       const { cta, ...offer } = draft;
-      const res = await post("/api/onboarding/edit", { state: s.ad!.state, offer, cta: cta || s.ad!.cta });
+      const res = await post("/api/onboarding/edit", { state: s.ad!.state, offer, cta: cta ?? s.ad!.cta });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "We couldn't update the text.");
-      patch({ offer, ad: { ...s.ad!, url: data.url, cta: cta || s.ad!.cta } });
+      patch({ offer, ad: { ...s.ad!, url: data.url, cta: cta ?? s.ad!.cta } });
       setEditing(false);
     });
 
@@ -330,6 +330,7 @@ export default function FirstAdFlow() {
                 <DeskButton onClick={download} disabled={!!busy}>Download</DeskButton>
                 <DeskButton variant="secondary" onClick={startAd} disabled={!!busy}>Try another style</DeskButton>
                 <DeskButton variant="secondary" onClick={() => { setDraft({ ...s.offer, cta: s.ad!.cta }); setEditing(!editing); }} disabled={!!busy}>Edit text</DeskButton>
+                {!s.ad.cta && <DeskButton variant="secondary" onClick={() => { setDraft({ ...s.offer, cta: "" }); setEditing(true); }} disabled={!!busy}>+ Add button</DeskButton>}
               </div>
               {editing && (
                 <div className="mt-4 rounded-card border border-rule bg-white p-4">

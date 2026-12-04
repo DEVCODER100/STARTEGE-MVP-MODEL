@@ -13,6 +13,7 @@ import {
   strategeSubheadFallback,
   strategeCtaFallback,
 } from "./brand-locks";
+import { CTA_RULE, resolveCta } from "./cta";
 
 function smallHash(s: string): number {
   let h = 2166136261;
@@ -128,12 +129,13 @@ export async function describeProduct(
 const COPY_SYSTEM = `You write the on-image text for a clean, modern social-media product ad.
 
 Return STRICT JSON only:
-{"headline": "...", "subhead": "...", "cta": "...", "color": "..."}
+{"headline": "...", "subhead": "...", "cta": null, "color": "..."}
 
 Rules:
 - headline: ${HEADLINE_FULL}, punchy, scroll-stopping. Title case or UPPERCASE feel. No period.
 - subhead: 3 to 8 words, supports the headline.
-- cta: 1 to 3 words button text (e.g. "Shop Now", "Discover", "Order Today").
+- cta: null, or 1 to 3 words of button text.
+- ${CTA_RULE}
 - color: pick ONE of: ${COLOR_COMBO_IDS.join(", ")} — choose what best fits the product/brand mood.
 - Plain, confident English. No emojis. No hashtags. No quotes inside values.`;
 
@@ -141,7 +143,9 @@ Rules:
 const STRATEGE_COPY_SYSTEM = `You write the on-image text for a Stratège self-marketing ad.
 
 Return STRICT JSON only:
-{"headline": "...", "subhead": "...", "cta": "..."}
+{"headline": "...", "subhead": "...", "cta": null}
+
+${CTA_RULE}
 
 ${STRATEGE_HEADLINE_GUIDE}
 
@@ -177,6 +181,7 @@ async function writeStrategeCopy(args: {
   product: string;
   brand: Record<string, unknown>;
   split?: boolean;
+  request: string;
 }): Promise<AdCopy & { suggestedColor?: ColorCombo }> {
   const seed = String(args.brand.brand_name ?? args.product ?? "stratege");
   const h = smallHash(seed);
@@ -195,7 +200,7 @@ async function writeStrategeCopy(args: {
         messages: [
           {
             role: "user",
-            content: `Write a fresh Stratège ad: headline, subhead, CTA.${splitNote}${
+            content: `Write a fresh Stratège ad: headline, subhead, CTA.${args.request ? `\nUser's request: ${args.request}` : ""}${splitNote}${
               attempt
                 ? " Your previous attempt sounded too generic/corporate or was too long — pick a more specific, shorter founder moment."
                 : ""
@@ -209,11 +214,11 @@ async function writeStrategeCopy(args: {
       const obj = JSON.parse(r.text.slice(s, e + 1));
       const headline = cleanStr(obj.headline, 60);
       const subhead = cleanStr(obj.subhead, 90);
-      let cta = cleanStr(obj.cta, 24);
+      let cta = resolveCta(args.request, obj.cta);
 
       if (isBannedHeadline(headline)) continue; // regenerate
       if (split && !isSplitHeadline(headline)) continue; // too long for the split half
-      if (isBannedCta(cta)) cta = strategeCtaFallback(h + attempt);
+      if (cta && isBannedCta(cta)) cta = strategeCtaFallback(h + attempt);
       return {
         headline,
         subhead: subhead || strategeSubheadFallback(h),
@@ -228,7 +233,7 @@ async function writeStrategeCopy(args: {
   return {
     headline: split ? SHORT_STRATEGE_HEADLINES[h % SHORT_STRATEGE_HEADLINES.length] : strategeHeadlineFallback(h),
     subhead: strategeSubheadFallback(h),
-    cta: strategeCtaFallback(h),
+    cta: resolveCta(args.request, strategeCtaFallback(h)),
   };
 }
 
@@ -236,7 +241,9 @@ async function writeStrategeCopy(args: {
 const SCREENSHOT_COPY_SYSTEM = `You write the on-image text for an ad for a SaaS / software product (NOT a physical product).
 
 Return STRICT JSON only:
-{"headline": "...", "subhead": "...", "cta": "..."}
+{"headline": "...", "subhead": "...", "cta": null}
+
+${CTA_RULE}
 
 Headlines must:
 - Speak to user OUTCOMES, not features.
@@ -248,7 +255,7 @@ These ads use a SPLIT-HALF layout: the headline sits in only HALF the canvas wid
 Good examples: "Ship faster." / "Built for founders." / "The desk is open." / "Post in minutes."
 Bad examples (too long): "Turn your business moments into finished marketing" / "Strategy made simple for modern founders"
 
-Lengths: headline ${HEADLINE_SPLIT}; subhead 4-9 words; cta 1-3 words (e.g. "Try it free", "Start building", "See it live"). No emojis, no hashtags, no quotes inside values.`;
+Lengths: headline ${HEADLINE_SPLIT}; subhead 4-9 words; cta null or 1-3 words. No emojis, no hashtags, no quotes inside values.`;
 
 const BANNED_SAAS_WORDS = [
   "ai-powered", "ai powered", "intelligent", "cutting-edge", "cutting edge",
@@ -264,8 +271,9 @@ async function writeScreenshotCopy(args: {
   product: string;
   description?: string;
   brand: Record<string, unknown>;
+  request: string;
 }): Promise<AdCopy & { suggestedColor?: ColorCombo }> {
-  const { product, description, brand } = args;
+  const { product, description, brand, request } = args;
   const ctx = [
     brand.brand_name && `Brand: ${brand.brand_name}`,
     brand.target_audience && `Audience: ${brand.target_audience}`,
@@ -284,7 +292,8 @@ async function writeScreenshotCopy(args: {
         messages: [
           {
             role: "user",
-            content: `Product: ${product}
+            content: `User's request: ${request || "(none)"}
+Product: ${product}
 ${description ? `What the screenshot shows: ${description}\n` : ""}${ctx ? ctx + "\n" : ""}${
               attempt ? "Your previous attempt used banned AI-tool language — avoid it.\n" : ""
             }
@@ -298,7 +307,7 @@ Return the JSON.`,
       const obj = JSON.parse(r.text.slice(s, e + 1));
       const headline = cleanStr(obj.headline, 60);
       const subhead = cleanStr(obj.subhead, 90);
-      const cta = cleanStr(obj.cta, 24) || "Try it free";
+      const cta = resolveCta(request, obj.cta);
       if (!headline) continue;
       if (hasBannedSaasWord(headline) || hasBannedSaasWord(subhead)) continue; // regen
       return { headline, subhead, cta };
@@ -306,7 +315,7 @@ Return the JSON.`,
       continue;
     }
   }
-  return { headline: "Built for builders", subhead: `Meet ${product}`.slice(0, 90), cta: "Try it free" };
+  return { headline: "Built for builders", subhead: `Meet ${product}`.slice(0, 90), cta: null };
 }
 
 // ─── Rich-poster bullets (3 short feature points) ───────────────────────────
@@ -352,15 +361,16 @@ export async function writeAdCopy(args: {
   description?: string;
   brand: Record<string, unknown>;
   screenshot?: boolean;
+  request?: string; // the user's own words: only these can justify a button
 }): Promise<AdCopy & { suggestedColor?: ColorCombo }> {
-  const { product, description, brand, screenshot } = args;
+  const { product, description, brand, screenshot, request = "" } = args;
 
   // Stratège marketing itself → locked voice + validation. On a screenshot
   // (split-half) layout, also enforce the 2-3 word cap.
-  if (isStrategeBrand(brand)) return writeStrategeCopy({ product, brand, split: !!screenshot });
+  if (isStrategeBrand(brand)) return writeStrategeCopy({ product, brand, split: !!screenshot, request });
 
   // SaaS screenshot ad → outcome-driven voice, no AI-tool clichés.
-  if (screenshot) return writeScreenshotCopy({ product, description, brand });
+  if (screenshot) return writeScreenshotCopy({ product, description, brand, request });
   const ctx = [
     brand.brand_name && `Brand: ${brand.brand_name}`,
     brand.product && `Product line: ${brand.product}`,
@@ -380,7 +390,8 @@ export async function writeAdCopy(args: {
       messages: [
         {
           role: "user",
-          content: `Product: ${product}
+          content: `User's request: ${request || "(none)"}
+Product: ${product}
 ${description ? `Product details: ${description}\n` : ""}Startup:
 ${ctx || "(not set)"}
 
@@ -402,7 +413,7 @@ Return the JSON.`,
     return {
       headline,
       subhead: clean(obj.subhead, 90),
-      cta: clean(obj.cta, 24) || "Shop Now",
+      cta: resolveCta(request, obj.cta),
       suggestedColor: suggested,
     };
   } catch {
@@ -415,7 +426,7 @@ function fallbackCopy(product: string): AdCopy {
   return {
     headline: "New Arrival",
     subhead: `Meet the ${name}`.slice(0, 90),
-    cta: "Shop Now",
+    cta: null,
   };
 }
 
@@ -428,7 +439,8 @@ You are given the current JSON and an instruction. Return the FULL updated JSON 
 
 Rules:
 - Change ONLY what the instruction asks; keep the other fields as they were.
-- Keep lengths tight: headline 2-5 words, subhead 3-8 words, cta 1-3 words.
+- Keep lengths tight: headline 2-5 words, subhead 3-8 words, cta 1-3 words, or null for no button.
+- Never invent offers, availability or product claims.
 - No quotes inside values, no emojis, no hashtags.`;
 
 export async function editAdCopy(
@@ -455,14 +467,14 @@ Return the updated JSON.`,
     const e = r.text.lastIndexOf("}");
     if (s === -1 || e === -1) throw new Error("no json");
     const obj = JSON.parse(r.text.slice(s, e + 1));
-    const clean = (v: unknown, max: number, fb: string) => {
+    const clean = (v: unknown, max: number, fb: string): string => {
       const out = String(v ?? "").trim().replace(/^["']|["']$/g, "").slice(0, max);
       return out || fb;
     };
     return {
       headline: clean(obj.headline, 60, current.headline),
       subhead: clean(obj.subhead, 90, current.subhead),
-      cta: clean(obj.cta, 24, current.cta),
+      cta: obj.cta === null ? null : clean(obj.cta, 24, current.cta ?? "") || null,
     };
   } catch {
     return current;

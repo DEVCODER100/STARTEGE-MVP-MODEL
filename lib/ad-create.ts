@@ -124,7 +124,7 @@ async function composeCard(picture: Buffer, zoneFrac: number, color: string): Pr
 
 // Offer → the code-drawn fields. The discount chip sits beside a price; with no
 // price it joins the offer line, so it is never silently left off the ad.
-export function offerToExtras(offer: Offer | undefined, cta: string): PosterExtras {
+export function offerToExtras(offer: Offer | undefined, cta: string | null): PosterExtras {
   const price = offer?.price?.trim() || undefined;
   const discount = offer?.discount?.trim() || undefined;
   const date = offer?.date?.trim() || undefined;
@@ -133,7 +133,7 @@ export function offerToExtras(offer: Offer | undefined, cta: string): PosterExtr
     oldPrice: offer?.oldPrice,
     discount: price ? discount : undefined,
     urgency: price ? date : [discount, date].filter(Boolean).join("  ·  ") || undefined,
-    cta,
+    cta: cta || undefined,
   };
 }
 

@@ -7,7 +7,7 @@ import type { Layers } from "@/lib/text-overlay";
 import AdCanvas, { Placeholder, type Version } from "./AdCanvas";
 
 interface Meta {
-  copy?: { headline?: string; subhead?: string; cta?: string };
+  copy?: { headline?: string; subhead?: string; cta?: string | null };
   caption?: string;
   renderState?: { v: number; backgroundUrl: string; layers?: Layers; price?: string };
 }
@@ -50,6 +50,7 @@ export default function Studio({ initialChatId }: { initialChatId: string | null
   const chatId = useRef<string | null>(initialChatId);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const buttonInput = useRef<HTMLInputElement>(null);
   const started = useRef(false);
   const busy = step !== null;
 
@@ -205,6 +206,11 @@ export default function Studio({ initialChatId }: { initialChatId: string | null
     setPanel(panel === "text" ? null : "text");
   };
 
+  const addButton = () => {
+    if (panel !== "text") openText();
+    window.setTimeout(() => buttonInput.current?.focus(), 0);
+  };
+
   const title = messages.find((m) => m.role === "user")?.content ?? "New ad";
   const caption = captionOf(current);
 
@@ -337,6 +343,11 @@ export default function Studio({ initialChatId }: { initialChatId: string | null
               <button type="button" className={pill} onClick={openText} disabled={!editable || busy} aria-expanded={panel === "text"}>
                 Edit text
               </button>
+              {!current.image_meta?.copy?.cta && (
+                <button type="button" className={pill} onClick={addButton} disabled={!editable || busy}>
+                  + Add button
+                </button>
+              )}
               <button type="button" className={pill} onClick={() => setPanel(panel === "size" ? null : "size")} disabled={!editable || busy} aria-expanded={panel === "size"}>
                 Resize
               </button>
@@ -372,6 +383,7 @@ export default function Studio({ initialChatId }: { initialChatId: string | null
                   <label key={key} className="block text-[13px] text-muted">
                     {label}
                     <input
+                      ref={key === "cta" ? buttonInput : undefined}
                       value={draft[key]}
                       maxLength={max}
                       required={key === "headline"}

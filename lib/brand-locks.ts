@@ -56,7 +56,7 @@ export const STRATEGE_SUBHEAD_GUIDE = `The subhead describes a specific moment o
 - "Three angles. Your voice. Done in five minutes."
 - "Where what you built becomes what you post."`;
 
-export const STRATEGE_CTA_GUIDE = `The CTA must be Stratège-specific, never generic. Use one of:
+export const STRATEGE_CTA_GUIDE = `If a CTA is allowed, it must be Stratège-specific, never generic. Use one of:
 "Open the desk", "Try it free", "Show me", "Start writing", "See it work".
 NEVER use: "Get Started", "Start Now", "Start Free", "Discover", "Learn More", "Sign Up", "Click Here", "Try Now".`;
 

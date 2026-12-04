@@ -11,6 +11,7 @@ import {
   isArchetype,
   stripChecks,
 } from "./resolved-brief";
+import { CTA_RULE, resolveCta } from "./cta";
 import { pickArchetype, isCopyHeavy } from "./layout-archetypes";
 
 // The interpretation layer. One Claude call converts the founder's messy raw
@@ -24,14 +25,14 @@ Rules — absolute:
 - NEVER invent a product. product.source is "uploaded" ONLY if a product_photo upload exists, "named" ONLY if the user's text names a specific product, otherwise "none".
 - The brand name is NOT a product. Do not infer products from the brand.
 - Fill gaps with sensible defaults and record EVERY guess in assumptions[] (short phrases, e.g. "assumed premium mood", "no platform given — defaulted to Instagram post").
-- copy.headline: 2-5 punchy words in the brand's likely voice (or the exact text the user asked for). copy.cta: 1-3 words. copy.benefits: only if the user asked for benefits/checklist/features, max 3, no checkmark characters.
+- copy.headline: 2-5 punchy words in the brand's likely voice (or the exact text the user asked for). copy.cta: null, or 1-3 words. ${CTA_RULE} copy.benefits: only if the user asked for benefits/checklist/features, max 3, no checkmark characters.
 - mood: one of energetic | premium | minimal | warm | bold — infer from the request's tone; default "bold".
 - platform: one of instagram_post | instagram_story | linkedin | twitter | facebook — infer ("insta"/"ig" → instagram_post unless story/reel is implied); default "instagram_post".
 
 Respond with ONLY the JSON, no preamble, no markdown fences:
 {
   "product": { "source": "uploaded|named|none", "name": "string or null" },
-  "copy": { "headline": "...", "subhead": "string or null", "benefits": ["..."] or null, "cta": "...", "price": "string or null", "discount": "string or null" },
+  "copy": { "headline": "...", "subhead": "string or null", "benefits": ["..."] or null, "cta": null, "price": "string or null", "discount": "string or null" },
   "mood": "...",
   "platform": "...",
   "assumptions": ["..."]
@@ -55,7 +56,7 @@ function fallbackBrief(input: InterpretInput, flag: string): ResolvedBrief {
   return finalize(
     {
       product: productPhoto ? { source: "uploaded" } : { source: "none" },
-      copy: { headline: "Made for you", cta: "Learn more" },
+      copy: { headline: "Made for you", cta: null },
       mood: "bold",
       platform: "instagram_post",
       assumptions: [flag],
@@ -156,8 +157,8 @@ export async function interpretBrief(input: InterpretInput): Promise<ResolvedBri
     const o = JSON.parse(cleaned.slice(s, e + 1));
 
     const headline = str(o?.copy?.headline, 60);
-    const cta = str(o?.copy?.cta, 24);
-    if (!headline || !cta) throw new Error("missing copy");
+    const cta = resolveCta(input.text, o?.copy?.cta);
+    if (!headline) throw new Error("missing copy");
 
     const mood: Mood = isMood(o.mood) ? o.mood : "bold";
     const platform: Platform = isPlatform(o.platform) ? o.platform : "instagram_post";
@@ -201,7 +202,7 @@ export async function interpretBrief(input: InterpretInput): Promise<ResolvedBri
 export interface EditableAd {
   headline: string;
   subhead?: string;
-  cta: string;
+  cta: string | null;
   benefits?: string[];
   price?: string;
   discount?: string;
@@ -222,7 +223,7 @@ const EDIT_SYSTEM = `You revise ONE advertisement spec by applying ONLY the chan
 
 Respond with ONLY JSON, no preamble or fences:
 {
-  "next": { "headline": "...", "subhead": "string or null", "cta": "...", "benefits": ["..."] or null, "price": "string or null", "discount": "string or null", "mood": "...", "archetype": "...", "logoCorner": "tl|tr|bl|br|bc or null" },
+  "next": { "headline": "...", "subhead": "string or null", "cta": "string or null", "benefits": ["..."] or null, "price": "string or null", "discount": "string or null", "mood": "...", "archetype": "...", "logoCorner": "tl|tr|bl|br|bc or null" },
   "changes": ["one short phrase per change"]
 }
 
@@ -262,7 +263,7 @@ export async function interpretEdit(current: EditableAd, editRequest: string): P
     const next: EditableAd = {
       headline: str(n.headline, 60) ?? current.headline,
       subhead: str(n.subhead, 90) ?? current.subhead,
-      cta: str(n.cta, 24) ?? current.cta,
+      cta: n.cta === null ? null : str(n.cta, 24) ?? current.cta,
       benefits: Array.isArray(n.benefits)
         ? (n.benefits.map((b: unknown) => stripChecks(str(b, 28) ?? "")).filter(Boolean).slice(0, 3) as string[])
         : current.benefits,

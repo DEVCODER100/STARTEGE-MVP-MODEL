@@ -183,6 +183,14 @@ export default function ChatMessage({
                       Edit text
                     </button>
                   )}
+                  {canEdit && !editing && !cta && (
+                    <button
+                      onClick={() => setEditing(true)}
+                      className="text-xs font-medium text-strategy hover:text-strategy-deep"
+                    >
+                      + Add button
+                    </button>
+                  )}
                 </div>
 
                 {editing && (
