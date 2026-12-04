@@ -1,7 +1,7 @@
 "use client";
 
 import { send } from "@/lib/client-fetch";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -35,19 +35,38 @@ function Field({
   onChange: (v: string) => void;
   autoComplete?: string;
 }) {
+  const id = useId();
+  const isPassword = type === "password";
+  const [shown, setShown] = useState(false);
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-ink">{label}</span>
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">{label}</label>
+      <div className="relative">
       <input
-        type={type}
+        id={id}
+        type={isPassword && shown ? "text" : type}
+        spellCheck={isPassword ? false : undefined}
+        autoCapitalize={isPassword ? "off" : undefined}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         autoComplete={autoComplete}
         required
-        className="h-12 w-full px-4 text-base"
+        className={`h-12 w-full px-4 text-base ${isPassword ? "pr-20" : ""}`}
       />
-    </label>
+      {isPassword && (
+        <button
+          type="button"
+          onClick={() => setShown((v) => !v)}
+          aria-controls={id}
+          aria-label={shown ? "Hide password" : "Show password"}
+          className="absolute inset-y-0 right-0 min-w-16 rounded px-3 text-sm font-medium text-ink underline underline-offset-4"
+        >
+          {shown ? "Hide" : "Show"}
+        </button>
+      )}
+      </div>
+    </div>
   );
 }
 
