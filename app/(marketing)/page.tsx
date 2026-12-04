@@ -30,7 +30,7 @@ export const metadata = pageMeta("/", "Stratège: turn your business link into a
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="site-theme min-h-screen bg-paper">
       <MarketingNav />
 
       <script

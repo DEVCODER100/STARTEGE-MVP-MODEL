@@ -6,10 +6,10 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "accent";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "border border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover",
-  secondary: "border border-rule bg-white text-ink hover:border-ink/40 hover:bg-tint",
+  primary: "border border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover",
+  secondary: "border border-rule bg-paper text-ink hover:border-ink/40 hover:bg-tint",
   ghost: "border border-transparent bg-transparent text-ink hover:bg-ink/[0.05]",
-  accent: "border border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover",
+  accent: "border border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover",
 };
 
 const sizes: Record<ButtonSize, string> = {

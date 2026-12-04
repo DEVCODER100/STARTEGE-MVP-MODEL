@@ -5,6 +5,7 @@ import { MotionPreference } from "@/components/MotionPreference";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 import { SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -26,7 +27,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className={`${instrumentSans.variable} font-sans antialiased`}>
         <a href="#main" className="skip-link">Skip to content</a>
         <SessionProvider>

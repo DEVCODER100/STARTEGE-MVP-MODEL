@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stratege.in";
 export const SITE_NAME = "Stratège";
-// TODO before deploying: set the public contact email. Empty shows a visible TODO on the site.
-export const CONTACT_EMAIL: string = "";
+// Public contact address, shown in the footer and on the contact page.
+export const CONTACT_EMAIL: string = "dg19121912@gmail.com";
 const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Stratège: turn your business link into ad images" };
 
 /** Title, description, canonical and social tags for one public page. */

@@ -19,6 +19,7 @@ const config: Config = {
     extend: {
       colors: {
         ink: fg,
+        "on-accent": token("on-accent"),
         muted,
         rule: line,
         "line-strong": token("line-strong"),
@@ -62,7 +63,7 @@ const config: Config = {
         card: "none",
         artifact: "none",
         raised: "none",
-        elevated: "0 8px 24px -12px rgb(var(--fg) / 0.18)",
+        elevated: "0 8px 24px -12px rgb(var(--shadow) / 0.18)",
         focus: "0 0 0 2px rgb(var(--fg))",
       },
       transitionTimingFunction: {

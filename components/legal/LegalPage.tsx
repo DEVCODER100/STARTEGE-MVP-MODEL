@@ -5,7 +5,7 @@ export type Section = [heading: string, paragraphs: string[]];
 /** Policy layout. Anything in [TO CONFIRM: …] still needs the business owner. */
 export function LegalPage({ title, sections }: { title: string; sections: Section[] }) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="site-theme min-h-screen bg-paper">
       <MarketingNav />
       <main id="main" className="mx-auto max-w-2xl px-5 py-14 sm:px-8">
         <h1 className="font-display text-4xl text-ink">{title}</h1>

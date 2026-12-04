@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { CONSENT_EVENT, OPEN_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const choice = "h-11 flex-1 rounded border border-ink bg-white px-4 text-sm font-medium text-ink hover:bg-tint";
+const choice = "h-11 flex-1 rounded border border-ink bg-paper px-4 text-sm font-medium text-ink hover:bg-tint";
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -57,7 +57,7 @@ export function CookieBanner() {
     <>
       {consent === "granted" && GA_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`} />}
       {open && (
-        <section aria-label="Cookie choices" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-xl rounded-artifact border border-ink bg-white p-4 shadow-elevated">
+        <section aria-label="Cookie choices" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-xl rounded-artifact border border-ink bg-paper p-4 shadow-elevated">
           <p className="text-sm text-ink">
             We use essential cookies to sign you in. With your permission we also use analytics cookies to see how the
             product is used. <Link href="/cookies" className="underline">Cookie policy</Link>

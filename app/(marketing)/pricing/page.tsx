@@ -20,7 +20,7 @@ export const metadata = pageMeta("/pricing", "Pricing | Stratège", "Stratège i
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="site-theme min-h-screen bg-paper">
       <MarketingNav />
       <main id="main" className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
         <h1 className="text-3xl leading-tight sm:text-4xl">Pricing</h1>

@@ -7,7 +7,7 @@ export const metadata = pageMeta("/contact", "Contact Stratège", "Email the Str
 // ContactForm.tsx is kept for later: show it again once lib/contact.ts can deliver messages.
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="site-theme min-h-screen bg-paper">
       <MarketingNav />
       <main id="main" className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
         <h1 className="text-3xl leading-tight sm:text-4xl">Contact us</h1>
