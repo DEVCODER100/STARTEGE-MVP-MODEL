@@ -20,7 +20,7 @@ export default function GlobalError({
           <p className="mb-5 text-muted">Please reload the page.</p>
           <button
             onClick={reset}
-            className="h-11 rounded bg-accent px-5 font-medium text-ink hover:bg-accent-hover"
+            className="h-11 rounded border border-rule bg-white px-5 font-medium text-ink hover:border-ink/40 hover:bg-tint"
           >
             Reload
           </button>

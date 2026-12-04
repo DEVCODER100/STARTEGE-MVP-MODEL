@@ -7,7 +7,6 @@ const limits = [
   ["Generated images", "20 a day, and a shared daily total also applies"],
   ["Brand profiles", "1"],
   ["Campaign history", "Latest 30"],
-  ["Export resolution", "Standard"],
 ];
 
 const faqs = [

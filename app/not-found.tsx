@@ -5,7 +5,7 @@ export default function NotFound() {
     <main id="main" className="mx-auto flex min-h-screen max-w-xl flex-col items-start justify-center bg-white px-6">
       <h1 className="text-3xl leading-tight">Page not found</h1>
       <p className="mt-3 text-muted">The link may be old or the page may have moved. Error 404.</p>
-      <Link href="/" className="mt-6 inline-flex h-11 items-center rounded bg-accent px-5 font-medium text-ink hover:bg-accent-hover">
+      <Link href="/" className="tap mt-6 underline underline-offset-4">
         Go to the home page
       </Link>
     </main>
