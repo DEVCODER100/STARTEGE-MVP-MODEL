@@ -36,8 +36,17 @@ try {
     codes.push((await call("/api/auth/register", { method: "POST", headers: { "x-real-ip": "9.9.9.2" }, body: "{}" })).status);
   }
   check("rapid signups from one address get 429", codes.includes(429), codes.join(","));
-  const bad = await call("/api/auth/register", { method: "POST", headers: { "x-real-ip": "9.9.9.3", "content-type": "application/json" }, body: JSON.stringify({ email: "x", password: " " }) });
-  check("bad input → 400", bad.status === 400, `(got ${bad.status})`);
+  // The server checks the age pass before it reads sign-up details.
+  const badSignup = (ip, cookie = "") => call("/api/auth/register", { method: "POST", headers: { "x-real-ip": ip, "content-type": "application/json", cookie }, body: JSON.stringify({ email: "x", password: " " }) });
+  const age = await call("/api/auth/age", { method: "POST", headers: { "x-real-ip": "9.9.9.3", "content-type": "application/json" }, body: JSON.stringify({ dob: "1990-01-01" }) });
+  const pass = (age.headers.get("set-cookie") ?? "").match(/stratege\.age_ok=[^;]+/)?.[0];
+  check("adult date of birth gets an age pass", age.status === 200 && Boolean(pass), `(got ${age.status})`);
+  const bad = await badSignup("9.9.9.3", pass);
+  check("bad input with a valid age pass → 400", bad.status === 400, `(got ${bad.status})`);
+  const noPass = await badSignup("9.9.9.9");
+  check("sign-up without an age pass → 403", noPass.status === 403 && (await noPass.json()).ageRequired === true, `(got ${noPass.status})`);
+  const forged = await badSignup("9.9.9.10", `stratege.age_ok=${Date.now() + 60_000}.${"0".repeat(64)}`);
+  check("sign-up with a forged age pass → 403", forged.status === 403 && (await forged.json()).ageRequired === true, `(got ${forged.status})`);
   const noLogin = await call("/api/account", { method: "DELETE", headers: { "x-real-ip": "9.9.9.4" } });
   check("account deletion needs login", noLogin.status === 401, `(got ${noLogin.status})`);
   const msg = (body, ip) => call("/api/contact", { method: "POST", headers: { "x-real-ip": ip, "content-type": "application/json" }, body: JSON.stringify(body) });
