@@ -71,15 +71,19 @@ export async function readFromText(text: string): Promise<ReadResult> {
 }
 
 // null = the site could not be read (blocked, empty, unreachable): ask for 2 lines.
-export async function readFromUrl(url: string): Promise<ReadResult | null> {
+export async function readFromUrl(
+  url: string,
+  onSite?: (site: { name: string; colors: string[]; website: string }) => void
+): Promise<ReadResult | null> {
   const r = await extractFromUrl(url, { mode: "auto", vision: !mockMode() });
   if (r.outcome !== "ok" && r.outcome !== "js_rendered") return null;
   const source = [r.brand.name, r.brand.description, ...r.brand.headings, r.brand.product].filter(Boolean).join("\n");
   if (!source.trim()) return null;
-  const facts = await extractFacts(source);
-  if (!facts.name && r.brand.name) facts.name = r.brand.name;
   const p = r.dna.palette;
   const colors = p.primary.source === "assumed" ? [] : [p.primary.value, p.accent.value];
+  onSite?.({ name: r.brand.name ?? "", colors, website: r.finalUrl });
+  const facts = await extractFacts(source);
+  if (!facts.name && r.brand.name) facts.name = r.brand.name;
   return { facts, colors, website: r.finalUrl };
 }
 

@@ -54,7 +54,7 @@ export const AD_STYLES: Record<string, AdStyle> = {
   editorial_magazine: {
     id: "editorial_magazine", label: "Editorial", layout: "panel", presetId: "soft_serif",
     headlineFont: "elegant high-contrast serif", showsProduct: true, panelTone: "light",
-    scene: (s) => `An editorial magazine photograph of ${s}, placed off-centre with wide negative space, like a feature spread`,
+    scene: (s) => `An editorial magazine photograph of ${s}, shown large and slightly off-centre, like a feature spread`,
     light: "diffused daylight, muted contrast",
     background: (a) => `a calm off-white wall with a single ${a} surface`,
   },

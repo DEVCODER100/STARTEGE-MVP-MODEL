@@ -4,6 +4,8 @@ import { getOrCreateUser } from "@/lib/users";
 import { readFromText, readFromUrl, SITE_FAILED } from "@/lib/onboarding";
 import { limits } from "@/lib/security";
 import { errorJson } from "@/lib/http";
+import { ndjson } from "@/lib/ndjson";
+import { descriptionProblem, linkProblem } from "@/lib/first-ad-input";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,10 +27,16 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "Add a website link, or two lines about your business." }, { status: 400 });
     }
-    if ("text" in parsed.data) return NextResponse.json(await readFromText(parsed.data.text));
-    const result = await readFromUrl(parsed.data.url).catch(() => null);
-    if (!result) return NextResponse.json({ error: SITE_FAILED, useText: true }, { status: 422 });
-    return NextResponse.json(result);
+    const input = parsed.data;
+    const problem = "text" in input ? descriptionProblem(input.text) : linkProblem(input.url);
+    if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+
+    // Findings are sent as they are found: first what the site shows, then the details.
+    return ndjson(async (emit) => {
+      if ("text" in input) return emit({ type: "done", ...(await readFromText(input.text)) });
+      const result = await readFromUrl(input.url, (site) => emit({ type: "site", ...site })).catch(() => null);
+      emit(result ? { type: "done", ...result } : { type: "error", error: SITE_FAILED, useText: true });
+    }, "We couldn't read that. Try again.");
   } catch (e: unknown) {
     return errorJson(e);
   }

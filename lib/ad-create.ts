@@ -1,6 +1,5 @@
 import { advisoryNote, isAdvisory } from "./poster-verify";
 import sharp from "sharp";
-import { createCanvas } from "@napi-rs/canvas";
 import { pickStyle, businessKind, AD_STYLES, type AdStyle, type BusinessKind } from "./ad-styles";
 import { buildStyledPrompt, ctaFor, hasOffer, fallbackCopy, writeSafeCopy, type Business, type Goal, type Offer } from "./ad-brief-v3";
 import { drawPosterExtras, requiredZoneFrac, type PosterExtras } from "./poster-extras";
@@ -28,6 +27,8 @@ export interface CreateAdInput {
   seed: string;
   avoidStyles?: string[]; // the user's recent style ids
   styleId?: string; // force a style (tests / "try another")
+  cta?: string; // button text; default comes from the goal
+  reserveOffer?: boolean; // keep room for an offer added after generation
 }
 
 export interface CreatedAd {
@@ -75,6 +76,22 @@ async function band(width: number, height: number, color: string): Promise<Buffe
   return sharp({ create: { width, height, channels: 3, background: { r, g, b } } }).png().toBuffer();
 }
 
+// The longest offer the formatter can print.
+const WORST_OFFER: PosterExtras = { price: "₹99,999", discount: "99% off", urgency: "From 28 Sept" };
+
+// Average colour of the picture's lower edge. The text layer picks black or white to suit it.
+async function edgeColor(picture: Buffer): Promise<string | null> {
+  try {
+    const meta = await sharp(picture).metadata();
+    const h = Math.max(1, Math.round(meta.height! * 0.04));
+    const strip = await sharp(picture).extract({ left: 0, top: meta.height! - h, width: meta.width!, height: h }).toBuffer();
+    const rgb = (await sharp(strip).stats()).channels.slice(0, 3).map((c) => c.mean);
+    return `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  } catch {
+    return null;
+  }
+}
+
 // Square (or shrunken) picture on top, solid band below: the text layer cannot cover the picture.
 async function composePanel(picture: Buffer, color: string): Promise<Buffer> {
   const meta = await sharp(picture).metadata();
@@ -90,7 +107,7 @@ async function composePanel(picture: Buffer, color: string): Promise<Buffer> {
     top = await sharp(scaled).extend({ left: side, right: CANVAS.w - w - side, extendWith: "copy" }).png().toBuffer();
   }
   const bottom = await band(CANVAS.w, PANEL_H, color);
-  const FADE = Math.round(CANVAS.w * 0.1);
+  const FADE = Math.round(CANVAS.w * 0.08);
   const fade = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${CANVAS.w}" height="${FADE}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
       `<stop offset="0" stop-color="${color}" stop-opacity="0"/><stop offset="0.6" stop-color="${color}" stop-opacity="0.65"/>` +
@@ -106,18 +123,19 @@ async function composePanel(picture: Buffer, color: string): Promise<Buffer> {
     .toBuffer();
 }
 
-// Solid rounded card across the reserved zone of a full-bleed picture.
+// Full-bleed picture that fades into a solid colour under the reserved zone.
 async function composeCard(picture: Buffer, zoneFrac: number, color: string): Promise<Buffer> {
   const zoneH = Math.round(CANVAS.h * zoneFrac);
-  const c = createCanvas(CANVAS.w, zoneH);
-  const x = c.getContext("2d");
-  const m = Math.round(CANVAS.w * 0.025), r = 56;
-  x.fillStyle = color;
-  x.beginPath();
-  x.roundRect(m, 0, CANVAS.w - m * 2, zoneH - m, r);
-  x.fill();
+  const fadeH = Math.round(CANVAS.h * 0.07);
+  const h = zoneH + fadeH;
+  const solid = (fadeH / h).toFixed(3);
+  const shade = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${CANVAS.w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0" stop-color="${color}" stop-opacity="0"/><stop offset="${solid}" stop-color="${color}" stop-opacity="0.96"/>` +
+      `<stop offset="1" stop-color="${color}" stop-opacity="1"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`
+  );
   return sharp(picture).resize(CANVAS.w, CANVAS.h, { fit: "cover" })
-    .composite([{ input: c.toBuffer("image/png"), left: 0, top: CANVAS.h - zoneH }])
+    .composite([{ input: shade, left: 0, top: CANVAS.h - h }])
     .jpeg({ quality: 94 })
     .toBuffer();
 }
@@ -139,7 +157,7 @@ export function offerToExtras(offer: Offer | undefined, cta: string | null): Pos
 
 export async function createStyledAd(
   input: CreateAdInput,
-  deps: { render: RenderImage; check?: CheckText; mockCopy?: boolean }
+  deps: { render: RenderImage; check?: CheckText; mockCopy?: boolean; onCopy?: (copy: { headline: string; subhead: string }) => void }
 ): Promise<CreatedAd> {
   const { business, goal, offer, colors, seed } = input;
   const warnings: string[] = [];
@@ -149,9 +167,12 @@ export async function createStyledAd(
 
   const copy = deps.mockCopy ? { ...fallbackCopy(business), source: "facts" as const, rejected: [] } : await writeSafeCopy(business, goal, offer);
 
+  deps.onCopy?.(copy);
+
   // The factual layer: ONLY what the founder typed, plus a goal-based button.
-  const extras = offerToExtras(offer, ctaFor(goal, kind));
-  const zoneFrac = style.layout === "panel" ? PANEL_H / CANVAS.h : requiredZoneFrac(extras, preset, !!input.logo);
+  const extras = offerToExtras(offer, input.cta ?? ctaFor(goal, kind));
+  const room = input.reserveOffer ? { ...WORST_OFFER, cta: extras.cta } : extras;
+  const zoneFrac = style.layout === "panel" ? PANEL_H / CANVAS.h : requiredZoneFrac(room, preset, !!input.logo);
 
   // Render; one retry, only for misspelt text (margin problems are reported, not re-bought).
   let picture: Buffer | undefined;
@@ -173,7 +194,7 @@ export async function createStyledAd(
   }
 
   // Compose the layout so the text layer never sits on the product.
-  const color = panelColor(style.panelTone, colors[0]);
+  const color = (await edgeColor(picture!)) ?? panelColor(style.panelTone, colors[0]);
   let layout = style.layout;
   let base: Buffer;
   if (layout !== "panel" && (await zoneBusyness(picture!, zoneFrac)) > BUSY_LIMIT) {

@@ -7,7 +7,8 @@ import { generateImages } from "./ideogram";
 import { storeImage, loadImageBuffer, isAllowedImageUrl } from "./storage";
 import { drawPosterExtras } from "./poster-extras";
 import { captionFor, mockMode } from "./onboarding";
-import type { Offer } from "./ad-brief-v3";
+import type { Goal, Offer } from "./ad-brief-v3";
+import { ctaForGoal, formatOffer, inferGoal } from "./first-ad-input";
 
 // Server side of the first-ad screen: make an ad, re-draw its text for free.
 
@@ -17,7 +18,7 @@ export const OfferSchema = z.object({ price: line(20), oldPrice: line(20), disco
 export const AdRequest = z.object({
   requestId: z.string().uuid(),
   facts: z.object({ name: z.string().trim().max(60), product: z.string().trim().min(2).max(120), customer: line(120), location: line(60) }),
-  goal: z.enum(["sales", "launch", "enquiries", "followers"]),
+  about: line(600), // the founder's own description, used only to infer the goal
   offer: OfferSchema.default({}),
   colors: z.array(z.string().regex(/^#[0-9a-fA-F]{6}$/)).max(4).default([]),
   avoidStyles: z.array(z.string().max(40)).max(8).default([]),
@@ -34,6 +35,7 @@ export const AdState = z.object({
 });
 
 export interface FirstAd {
+  goal: Goal;
   url: string;
   state: z.infer<typeof AdState>;
   headline: string;
@@ -46,18 +48,26 @@ export interface FirstAd {
 
 const DEFAULT_COLORS: [string, string] = ["#1F4E46", "#E8793B"];
 
-export async function makeFirstAd(body: AdRequestBody, userId: string): Promise<FirstAd> {
+export type CopyPreview = { headline: string; subhead: string; cta: string };
+
+export async function makeFirstAd(body: AdRequestBody, userId: string, onCopy?: (c: CopyPreview) => void): Promise<FirstAd> {
   const mock = mockMode();
   const colors: [string, string] = body.colors.length >= 2 ? [body.colors[0], body.colors[1]] : DEFAULT_COLORS;
+  const goal = inferGoal(body.facts.product, body.about);
+  const button = ctaForGoal(goal, body.facts.product, body.facts.name);
+  const offer = formatOffer(body.offer).offer;
   const input: CreateAdInput = {
     business: { name: body.facts.name || "Our business", product: body.facts.product, audience: body.facts.customer, location: body.facts.location },
-    goal: body.goal,
-    offer: body.offer,
+    goal,
+    offer,
+    cta: button,
+    reserveOffer: true,
     colors,
     seed: `${userId}:${body.requestId}`,
     avoidStyles: body.avoidStyles,
   };
   const ad = await createStyledAd(input, {
+    onCopy: (c) => onCopy?.({ headline: c.headline, subhead: c.subhead, cta: button }),
     mockCopy: mock,
     render: mock
       ? mockRender
@@ -78,11 +88,12 @@ export async function makeFirstAd(body: AdRequestBody, userId: string): Promise<
   const cta = ad.extras.cta ?? "";
   if (ad.warnings.length) console.warn("[ad-warnings]", ad.warnings);
   return {
+    goal,
     url,
     state: { backgroundUrl, presetId: ad.presetId, zoneFrac: ad.zoneFrac, styleId: ad.styleId, accent: ad.accent, ctaLook: ad.ctaLook },
     headline: ad.headline,
     subhead: ad.subhead,
-    caption: captionFor(ad.headline, ad.subhead, body.offer, cta),
+    caption: captionFor(ad.headline, ad.subhead, offer, cta),
     cta,
     // Layout and fitting notes are logged above, never shown.
     warnings: ad.warnings.filter((w) => !isAdvisory(w) && !/reserved area|does not fit|stacked|headline margins|inside the .* margin|misspelled:/i.test(w)),
@@ -91,7 +102,7 @@ export async function makeFirstAd(body: AdRequestBody, userId: string): Promise<
 }
 
 // "Edit text": only the code-drawn layer (offer + button). No image model, no cost.
-export async function editAdText(state: z.infer<typeof AdState>, offer: Offer, cta: string): Promise<string> {
+export async function editAdText(state: z.infer<typeof AdState>, offer: Offer, cta: string): Promise<{ url: string; overflow: boolean }> {
   const base = await loadImageBuffer(state.backgroundUrl);
   const r = await drawPosterExtras(base, {
     extras: offerToExtras(offer, cta),
@@ -100,7 +111,7 @@ export async function editAdText(state: z.infer<typeof AdState>, offer: Offer, c
     accent: state.accent,
     ctaLook: state.ctaLook,
   });
-  return storeImage(r.buffer, "jpg");
+  return { url: await storeImage(r.buffer, "jpg"), overflow: r.warnings.some((w) => /does not fit/i.test(w)) };
 }
 
 // Double click / refresh protection: one result per (user, requestId).

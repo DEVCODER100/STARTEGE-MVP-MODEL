@@ -195,3 +195,14 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea:n
   .ad-wash, .ad-picture, .ad-layer, .ad-final, .ad-fade, .q-slide { animation: none; }
   .ad-layers, .ad-out { display: none; }
 }
+
+/* First-ad loading: the two logo chevrons arrive, lock into the mark, then lift. */
+@keyframes mark-left { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes mark-right { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes mark-lift { from { transform: none; } to { transform: translateY(-5px); } }
+.mark-orange { animation: mark-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mark-black { animation: mark-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+.mark-lift { animation: mark-lift 1.1s ease-in-out 1.1s infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .mark-orange, .mark-black, .mark-lift { animation: none; }
+}
