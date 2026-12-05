@@ -19,6 +19,20 @@ export function sessionStillValid(provider: string | undefined, row: { password_
   return !(provider === "credentials" && !row.password_hash);
 }
 
+export type Restriction = "age" | "suspended";
+
+/** Why a signed-in account may not use the product. Anything but a checked, active adult is refused. */
+export function restriction(row: { age_band?: unknown; status?: unknown }): Restriction | null {
+  if (row.status !== undefined && row.status !== "active") return "suspended";
+  return row.age_band === "18_plus" ? null : "age";
+}
+
+export class AccountRestricted extends Error {
+  constructor(public reason: Restriction) {
+    super(reason === "age" ? "Please confirm your date of birth to continue." : "This account is suspended.");
+  }
+}
+
 /** The only user fields that may be sent to a browser. */
 export function publicUser(u: Record<string, unknown>) {
   return { id: u.id, email: u.email, name: u.name, image: u.image, plan: u.plan };

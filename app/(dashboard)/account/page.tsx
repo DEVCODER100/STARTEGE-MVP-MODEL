@@ -1,8 +1,8 @@
-import { getOrCreateUser } from "@/lib/users";
+import { pageUser } from "@/lib/users";
 import { DeleteAccount } from "./DeleteAccount";
 
 export default async function AccountPage() {
-  const user = await getOrCreateUser();
+  const user = await pageUser();
   return (
     <div className="mx-auto w-full max-w-xl overflow-y-auto px-5 py-10">
       <h1 className="font-display text-3xl text-ink">Your account</h1>

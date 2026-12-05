@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { getOrCreateUser } from "@/lib/users";
+import { pageUser } from "@/lib/users";
 import { listAds } from "@/lib/ads";
 import { Label } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
 
 export default async function LibraryPage() {
-  const user = await getOrCreateUser();
+  const user = await pageUser();
   const rows = await listAds(user.id);
 
   return (

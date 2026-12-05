@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { mayCreateAccount } from "@/lib/age";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { getDb } from "@/lib/db";
@@ -20,6 +22,10 @@ const Body = z.object({
 export async function POST(req: Request) {
   try {
     // Rate limiting happens in middleware (lib/api-guard.ts).
+    // Age first: without a passed check, the details sent are not read or stored.
+    if (!(await mayCreateAccount(cookies()))) {
+      return NextResponse.json({ error: "Please enter your date of birth first.", ageRequired: true }, { status: 403 });
+    }
     const parsed = Body.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {
       return NextResponse.json(
@@ -40,8 +46,8 @@ export async function POST(req: Request) {
     // ON CONFLICT makes the check and the insert one atomic step.
     const sql = getDb();
     const created = await sql`
-      INSERT INTO users (email, name, password_hash)
-      VALUES (${email}, ${name}, ${hash})
+      INSERT INTO users (email, name, password_hash, age_band, age_checked_at)
+      VALUES (${email}, ${name}, ${hash}, '18_plus', now())
       ON CONFLICT (email) DO NOTHING
       RETURNING id
     `;

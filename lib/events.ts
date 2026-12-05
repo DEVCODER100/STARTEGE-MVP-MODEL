@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { CONSENT_KEY } from "./consent";
 import { getDb } from "./db";
 
 // Who can see the /admin dashboard.
@@ -20,23 +22,37 @@ export type EventType =
   | "admin_view"
   | "admin_denied";
 
+// Access records for the admin page: security logs, kept whatever the cookie choice.
+const SECURITY_EVENTS: EventType[] = ["admin_view", "admin_denied"];
+
+/** True only when this request carries an "accept analytics" choice. No answer means no. */
+function requestConsented(): boolean {
+  try {
+    return cookies().get(CONSENT_KEY)?.value === "granted";
+  } catch {
+    return false; // not inside a request
+  }
+}
+
 /**
- * Fire-and-forget behaviour log. Never throws — analytics must not break UX.
+ * Fire-and-forget behaviour log. Written only with analytics consent, and only for a
+ * checked, active adult account. Never throws — analytics must not break UX.
  */
 export async function logEvent(
   userId: string | null,
   type: EventType,
-  metadata?: Record<string, unknown>
+  metadata?: Record<string, unknown>,
+  deps: { consented?: boolean; sql?: ReturnType<typeof getDb> } = {}
 ): Promise<void> {
   try {
-    const sql = getDb();
+    const security = SECURITY_EVENTS.includes(type);
+    if (!security && !(deps.consented ?? requestConsented())) return;
+    const sql = deps.sql ?? getDb();
     await sql`
       INSERT INTO events (user_id, type, metadata)
-      VALUES (
-        ${userId},
-        ${type},
-        ${metadata ? JSON.stringify(metadata) : null}::jsonb
-      )
+      SELECT ${userId}::uuid, ${type}::text, ${metadata ? JSON.stringify(metadata) : null}::jsonb
+      WHERE ${security}::boolean
+         OR EXISTS (SELECT 1 FROM users WHERE id = ${userId}::uuid AND age_band = '18_plus' AND status = 'active')
     `;
   } catch {
     // swallow

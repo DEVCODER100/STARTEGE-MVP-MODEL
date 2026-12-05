@@ -8,6 +8,7 @@ const WEBHOOK = "/api/payment/webhook";
 
 export function ruleFor(method: string, path: string): Rule {
   if (method === "POST" && path === "/api/contact") return { name: "contact", max: 5, seconds: 900 };
+  if (method === "POST" && path === "/api/auth/age") return { name: "age", max: 20, seconds: 3600 };
   if (method === "POST" && path === "/api/auth/register") return { name: "signup", max: 5, seconds: 900 };
   if (method === "POST" && /^\/api\/auth\/(callback|signin)/.test(path)) return { name: "login", max: 10, seconds: 900 };
   if (method === "POST" && AI.test(path)) return { name: "ai", max: 40, seconds: 600 };
@@ -17,7 +18,7 @@ export function ruleFor(method: string, path: string): Rule {
 /** A browser request from another site. NextAuth routes carry their own CSRF token. */
 export function crossSite(req: Request, path: string): boolean {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return false;
-  if (path === WEBHOOK || (path.startsWith("/api/auth/") && path !== "/api/auth/register")) return false;
+  if (path === WEBHOOK || (path.startsWith("/api/auth/") && path !== "/api/auth/register" && path !== "/api/auth/age")) return false;
   const origin = req.headers.get("origin");
   if (!origin) return false; // not a browser cross-site request
   try {

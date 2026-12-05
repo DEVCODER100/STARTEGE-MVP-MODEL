@@ -14,6 +14,7 @@ const PROTECTED = [
   /^\/shipped(\/|$)/,
   /^\/admin(\/|$)/,
   /^\/account(\/|$)/,
+  /^\/age-check(\/|$)/,
 ];
 
 function isProtected(path: string) {

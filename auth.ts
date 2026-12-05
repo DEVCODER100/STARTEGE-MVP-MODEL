@@ -5,6 +5,8 @@ import NextAuth, { type DefaultSession, type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
+import { mayCreateAccount } from "@/lib/age";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { logEvent } from "@/lib/events";
@@ -114,6 +116,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           : await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`;
         let userId = (linked[0]?.user_id ?? existing[0]?.id) as string | undefined;
 
+        // A new account needs the age check first. Nothing from Google is stored without it.
+        if (!userId && !(await mayCreateAccount(cookies()))) return "/signup?age=required";
+
         // FIRST Google sign-in onto an existing email account: passwords here were never
         // email-verified, so whoever set it may not own the address. Google just proved
         // ownership → drop the password so a squatter can't keep access.
@@ -122,8 +127,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
         if (!userId) {
           const inserted = await sql`
-            INSERT INTO users (email, name, image)
-            VALUES (${email}, ${user.name ?? null}, ${user.image ?? null})
+            INSERT INTO users (email, name, image, age_band, age_checked_at)
+            VALUES (${email}, ${user.name ?? null}, ${user.image ?? null}, '18_plus', now())
             RETURNING id
           `;
           userId = inserted[0].id as string;

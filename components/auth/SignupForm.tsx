@@ -6,6 +6,9 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Turnstile from "./Turnstile";
+import { BirthDateForm } from "./BirthDateForm";
+import { saveConsent } from "@/lib/consent";
+import { AGE_REFUSED } from "@/lib/age-message";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { LogoMark } from "@/components/ui/Logo";
 import { DeskButton, Label } from "@/components/ui/primitives";
@@ -117,7 +120,8 @@ function RotatingProof() {
   );
 }
 
-export default function SignupForm() {
+export default function SignupForm({ initialStep }: { initialStep: "age" | "form" | "blocked" }) {
+  const [step, setStep] = useState(initialStep);
   const router = useRouter();
   const hasGoogle = !!process.env.NEXT_PUBLIC_GOOGLE_ENABLED;
 
@@ -146,6 +150,10 @@ export default function SignupForm() {
       });
       const data = await res.json();
       setCaptchaRound((n) => n + 1); // tokens are single-use
+      if (data.ageRequired) {
+        setStep("age");
+        return;
+      }
       if (!res.ok) {
         setError(data.error || "Could not create your account.");
         return;
@@ -180,6 +188,19 @@ export default function SignupForm() {
           <p className="mt-2 text-sm text-muted">
             Tell us about your business and get one ad you would actually post.
           </p>
+          {step === "blocked" && <p role="alert" className="mt-6 text-sm text-ink">{AGE_REFUSED}</p>}
+          {step === "age" && (
+            <BirthDateForm
+              endpoint="/api/auth/age"
+              onDone={() => setStep("form")}
+              onBlocked={() => {
+                setStep("blocked");
+                saveConsent("denied"); // no analytics for a refused visitor
+              }}
+            />
+          )}
+          {step === "form" && (
+            <>
           <form className="mt-6 space-y-4" onSubmit={submit}>
             <Field label="Your name" placeholder="Aarohi Mehta" value={name} onChange={setName} autoComplete="name" />
             <Field label="Work email" type="email" placeholder="you@brand.in" value={email} onChange={setEmail} autoComplete="email" />
@@ -214,6 +235,9 @@ export default function SignupForm() {
               Continuing with Google means you accept the <Link href="/terms" className="underline">terms</Link> and{" "}
               <Link href="/privacy" className="underline">privacy policy</Link>.
             </p>
+          )}
+
+            </>
           )}
 
           <p className="mt-6 text-center text-sm text-muted">

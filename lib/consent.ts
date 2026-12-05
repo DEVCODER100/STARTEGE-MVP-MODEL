@@ -13,7 +13,13 @@ export function readConsent(): Consent {
   }
 }
 
+/** A copy of the choice that the server can read, so it can respect it too. */
+export function mirrorConsent(value: "granted" | "denied") {
+  document.cookie = `${CONSENT_KEY}=${value}; Max-Age=31536000; path=/; SameSite=Lax`;
+}
+
 export function saveConsent(value: "granted" | "denied") {
+  mirrorConsent(value);
   const before = readConsent();
   try {
     localStorage.setItem(CONSENT_KEY, value);

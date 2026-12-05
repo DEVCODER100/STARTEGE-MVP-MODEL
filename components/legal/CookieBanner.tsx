@@ -4,7 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONSENT_EVENT, OPEN_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
+import { CONSENT_EVENT, OPEN_EVENT, mirrorConsent, readConsent, saveConsent, type Consent } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const choice = "h-11 flex-1 rounded border border-ink bg-paper px-4 text-sm font-medium text-ink hover:bg-tint";
@@ -19,6 +19,7 @@ export function CookieBanner() {
 
   useEffect(() => {
     const now = readConsent();
+    if (now) mirrorConsent(now); // choices made before the server could read them
     setConsent(now);
     setOpen(now === null);
     const changed = (e: Event) => setConsent((e as CustomEvent).detail);

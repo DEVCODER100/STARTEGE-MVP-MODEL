@@ -3,6 +3,8 @@ import { z } from "zod";
 import { getOrCreateUser } from "@/lib/users";
 import { extractFromUrl } from "@/lib/dna-extract";
 import { limits } from "@/lib/security";
+import { errorJson } from "@/lib/http";
+import { AccountRestricted } from "@/lib/access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +49,7 @@ export async function POST(req: Request) {
       },
     });
   } catch (e: unknown) {
+    if (e instanceof AccountRestricted) return errorJson(e);
     if (e instanceof Error && e.message === "Unauthenticated") {
       return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
     }

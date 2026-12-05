@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { LimitError } from "./limit-error";
 import { PlacementError } from "./placement";
+import { AccountRestricted } from "./access";
 
 // Central error responder for API routes. Logs the real error server-side and
 // returns a generic message to the client so DB/driver internals never leak.
@@ -11,6 +12,9 @@ export function errorJson(
 ): NextResponse {
   if (e instanceof LimitError) {
     return NextResponse.json({ error: e.message, mvpLimit: true }, { status: 429 });
+  }
+  if (e instanceof AccountRestricted) {
+    return NextResponse.json({ error: e.message, restricted: e.reason }, { status: 403 });
   }
   if (e instanceof PlacementError) {
     return NextResponse.json({ error: e.message }, { status: 422 });

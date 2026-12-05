@@ -19,7 +19,8 @@
     "db:migrate:chatimg": "node scripts/db-migrate-chatimg.mjs",
     "db:migrate:imagemeta": "node scripts/db-migrate-imagemeta.mjs",
     "db:migrate:brief": "node scripts/db-migrate-brief.mjs",
-    "db:migrate:dna": "node scripts/db-migrate-dna.mjs"
+    "db:migrate:dna": "node scripts/db-migrate-dna.mjs",
+    "db:migrate:safety": "node scripts/db-migrate-safety.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "^1.0.0",

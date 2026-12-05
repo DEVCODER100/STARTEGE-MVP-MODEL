@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/lib/db";
 import { isAdmin } from "@/lib/access";
 import { logEvent } from "@/lib/events";
-import { getOrCreateUser } from "@/lib/users";
+import { pageUser } from "@/lib/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,7 +39,7 @@ export default async function AdminPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
   // Also rejects a stale password session (see lib/access.ts).
-  await getOrCreateUser().catch(() => redirect("/login?expired=1"));
+  await pageUser();
   if (!isAdmin(session.user)) {
     await logEvent(session.user.id, "admin_denied");
     return (

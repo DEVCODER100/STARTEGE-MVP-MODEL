@@ -1,4 +1,4 @@
-import { getOrCreateUser } from "@/lib/users";
+import { pageUser } from "@/lib/users";
 import { listAds } from "@/lib/ads";
 import HomeDesk from "@/components/dashboard/HomeDesk";
 
@@ -9,7 +9,7 @@ export default async function DashboardPage({
 }: {
   searchParams: { c?: string };
 }) {
-  const user = await getOrCreateUser();
+  const user = await pageUser();
   const ads = await listAds(user.id, 8);
 
   // Validate `c` looks like a uuid before passing through; ignore otherwise.

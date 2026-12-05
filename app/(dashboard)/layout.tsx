@@ -1,7 +1,7 @@
 import { NOINDEX } from "@/lib/site";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { getOrCreateUser } from "@/lib/users";
+import { pageUser } from "@/lib/users";
 import { getDb } from "@/lib/db";
 import Sidebar from "@/components/dashboard/Sidebar";
 import MobileNav from "@/components/dashboard/MobileNav";
@@ -17,7 +17,7 @@ export default async function DashboardLayout({
   if (!session?.user?.id) redirect("/login");
 
   // Force onboarding until the brand profile is complete.
-  const user = await getOrCreateUser().catch(() => redirect("/login?expired=1"));
+  const user = await pageUser();
   const sql = getDb();
   const rows = await sql`
     SELECT onboarding_complete FROM brand_profiles WHERE user_id = ${user.id} LIMIT 1
